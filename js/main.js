@@ -1,6 +1,43 @@
 // main.js
 
 /* ----------------------------------------------------------
+   LAZY BACKGROUND IMAGES
+   - .hero__slide[data-bg] : 화면 밖(수평)이므로 requestIdleCallback으로 지연 로드
+   - 그 외 [data-bg]       : IntersectionObserver로 뷰포트 진입 시 로드
+   ---------------------------------------------------------- */
+(function () {
+  const allLazy = document.querySelectorAll('[data-bg]');
+  if (!allLazy.length) return;
+
+  // 히어로 슬라이드 2–6: 슬라이더 밖에 있으므로 IO 대신 idle 시 로드
+  const heroLazy = document.querySelectorAll('.hero__slide[data-bg]');
+  const loadHeroSlides = () => {
+    heroLazy.forEach(el => {
+      el.style.backgroundImage = `url('${el.dataset.bg}')`;
+    });
+  };
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(loadHeroSlides, { timeout: 2000 });
+  } else {
+    setTimeout(loadHeroSlides, 300);
+  }
+
+  // 나머지 [data-bg]: IntersectionObserver
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.style.backgroundImage = `url('${el.dataset.bg}')`;
+      obs.unobserve(el);
+    });
+  }, { rootMargin: '200px 0px' });
+
+  allLazy.forEach(el => {
+    if (!el.closest('.hero__track')) io.observe(el);
+  });
+}());
+
+/* ----------------------------------------------------------
    NAV: 스크롤 시 shadow
    ---------------------------------------------------------- */
 const nav = document.querySelector('.nav');
@@ -103,8 +140,68 @@ curTrack.addEventListener('touchend', e => {
 });
 
 /* ----------------------------------------------------------
-   TRANSLATE BUTTON: KO ↔ EN
+   COLLECTION SLIDER
    ---------------------------------------------------------- */
+(function () {
+  const viewport = document.querySelector('.collection__slider-viewport');
+  if (!viewport) return;
+
+  const track   = viewport.querySelector('.collection__slider-track');
+  const cards   = track.querySelectorAll('.card');
+  const prevBtn = document.querySelector('.collection__arrow--prev');
+  const nextBtn = document.querySelector('.collection__arrow--next');
+
+  function getVisible() {
+    return window.innerWidth < 768 ? 2 : 4;
+  }
+
+  function getGap() {
+    return parseFloat(getComputedStyle(track).columnGap) || 32;
+  }
+
+  function setCardWidths() {
+    const visible = getVisible();
+    const gap     = getGap();
+    const cardW   = (viewport.offsetWidth - gap * (visible - 1)) / visible;
+    cards.forEach(card => { card.style.flex = `0 0 ${cardW}px`; });
+  }
+
+  function updateArrows() {
+    const sl    = viewport.scrollLeft;
+    const maxSl = viewport.scrollWidth - viewport.clientWidth;
+    prevBtn.disabled = sl <= 1;
+    nextBtn.disabled = sl >= maxSl - 1;
+  }
+
+  function scrollByOne(dir) {
+    const gap   = getGap();
+    const cardW = parseFloat(cards[0].style.flex.split(' ')[2]) || cards[0].offsetWidth;
+    viewport.scrollBy({ left: dir * (cardW + gap), behavior: 'smooth' });
+  }
+
+  prevBtn.addEventListener('click', () => scrollByOne(-1));
+  nextBtn.addEventListener('click', () => scrollByOne(1));
+  viewport.addEventListener('scroll', updateArrows, { passive: true });
+
+  setCardWidths();
+  updateArrows();
+  window.addEventListener('resize', () => { setCardWidths(); updateArrows(); });
+}());
+
+/* ----------------------------------------------------------
+   WISHLIST (찜하기)
+   ---------------------------------------------------------- */
+document.querySelectorAll('.card__wish').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const wished = btn.classList.toggle('is-wished');
+    btn.setAttribute('aria-label', wished ? '찜 해제' : '찜하기');
+  });
+});
+
+/* ----------------------------------------------------------
+   TRANSLATE BUTTON: KO ↔ EN (임시 비활성화)
+   ---------------------------------------------------------- */
+/*
 const langBtn   = document.querySelector('.nav__lang');
 let   isEnglish = false;
 
@@ -137,3 +234,4 @@ langBtn.addEventListener('click', () => {
   };
   tryTranslate();
 });
+*/

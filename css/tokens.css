@@ -50,7 +50,7 @@
      ---------------------------------------------------------- */
 
   /* 섹션 내부 상하 여백 */
-  --spacing-section-y:      clamp(5rem, 10vw, 9rem);   /* 80px → 144px */
+  --spacing-section-y:      clamp(7rem, 13vw, 12rem);  /* 112px → 192px (BoConcept 수준) */
   --spacing-section-x:      clamp(1.5rem, 6vw, 7rem);  /* 좌우 페이지 패딩 */
 
   /* 카드 그리드 간격 */
