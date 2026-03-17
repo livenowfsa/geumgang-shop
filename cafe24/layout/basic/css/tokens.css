@@ -1,0 +1,85 @@
+/* ============================================================
+   DESIGN TOKENS
+   Tone ref: BoConcept — monotone, generous spacing, wide tracking
+   ============================================================ */
+
+:root {
+
+  /* ----------------------------------------------------------
+     COLOR
+     ---------------------------------------------------------- */
+  --color-primary:      #1a1a1a;   /* 거의 블랙 — CTA, 강조 */
+  --color-text:         #1a1a1a;   /* 본문 기본 텍스트 */
+  --color-text-muted:   #888888;   /* 캡션, 보조 텍스트 */
+  --color-background:   #f5f4f2;   /* 웜 오프화이트 페이지 배경 */
+  --color-surface:      #ffffff;   /* 카드, 모달 등 표면 */
+  --color-border:       #d9d6d0;   /* 구분선, 인풋 테두리 */
+  --color-border-light: #ece9e4;   /* 섹션 구분 등 옅은 선 */
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY
+     ---------------------------------------------------------- */
+  --font-family-sans:   'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-family-serif:  'Georgia', 'Times New Roman', serif; /* 강조 헤딩용 */
+
+  /* 헤딩 */
+  --font-size-h1:   clamp(2.25rem, 4vw, 3.5rem);   /* ~56px at 1400px */
+  --font-size-h2:   clamp(1.625rem, 2.8vw, 2.25rem); /* ~36px */
+  --font-size-h3:   clamp(1.125rem, 1.8vw, 1.5rem);  /* ~24px */
+
+  /* 본문 */
+  --font-size-body:    1rem;        /* 16px */
+  --font-size-small:   0.875rem;    /* 14px */
+  --font-size-caption: 0.75rem;     /* 12px */
+
+  --font-weight-regular: 400;
+  --font-weight-medium:  500;
+  --font-weight-bold:    700;
+
+  --line-height-heading: 1.15;
+  --line-height-body:    1.75;
+
+  /* 자간 — BoConcept 특유의 넓은 트래킹 */
+  --letter-spacing-heading: 0.08em;
+  --letter-spacing-body:    0.04em;
+  --letter-spacing-caption: 0.12em;  /* 캡션·레이블은 더 넓게 */
+  --letter-spacing-button:  0.15em;  /* 버튼 텍스트 최대 오픈 */
+
+  /* ----------------------------------------------------------
+     SPACING
+     ---------------------------------------------------------- */
+
+  /* 섹션 내부 상하 여백 */
+  --spacing-section-y:      clamp(7rem, 13vw, 12rem);  /* 112px → 192px (BoConcept 수준) */
+  --spacing-section-x:      clamp(1.5rem, 6vw, 7rem);  /* 좌우 페이지 패딩 */
+
+  /* 카드 그리드 간격 */
+  --spacing-card-gap-x:     2rem;    /* 32px 가로 */
+  --spacing-card-gap-y:     3rem;    /* 48px 세로 */
+
+  /* 범용 스페이서 */
+  --spacing-xs:  0.5rem;   /*  8px */
+  --spacing-sm:  1rem;     /* 16px */
+  --spacing-md:  1.5rem;   /* 24px */
+  --spacing-lg:  2.5rem;   /* 40px */
+  --spacing-xl:  4rem;     /* 64px */
+  --spacing-2xl: 6rem;     /* 96px */
+
+  /* ----------------------------------------------------------
+     BUTTON
+     ---------------------------------------------------------- */
+  --button-radius:          0px;          /* 직각 — BoConcept 스타일 */
+  --button-padding-y:       0.875rem;     /* 14px */
+  --button-padding-x:       2.25rem;      /* 36px */
+  --button-font-size:       0.75rem;      /* 12px */
+  --button-font-weight:     var(--font-weight-medium);
+  --button-letter-spacing:  var(--letter-spacing-button);
+
+  /* ----------------------------------------------------------
+     MISC
+     ---------------------------------------------------------- */
+  --border-width:       1px;
+  --transition-base:    200ms ease;
+  --transition-slow:    400ms ease;
+  --shadow-card:        0 2px 16px rgba(0, 0, 0, 0.06);
+}
