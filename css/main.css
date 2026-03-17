@@ -321,6 +321,8 @@ button { cursor: pointer; background: none; border: none; padding: 0; }
 
 /* 모바일 */
 @media (max-width: 768px) {
+  .hero { height: 60vh; min-height: unset; }
+  .hero__slide { height: 60vh; }
   .hero__title { letter-spacing: 0.04em; }
   .hero__arrow { display: none; }
 }
@@ -454,6 +456,27 @@ button { cursor: pointer; background: none; border: none; padding: 0; }
 
 .collection__slider-viewport::-webkit-scrollbar {
   display: none;
+}
+
+/* 스크롤 진행 표시줄 (모바일 전용) */
+.collection__progress {
+  display: none;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: var(--spacing-lg) 20px 0;
+  overflow: hidden;
+}
+
+.collection__progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--color-primary);
+  transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@media (max-width: 768px) {
+  .collection__arrows { display: none; }
+  .collection__progress { display: block; }
 }
 
 .collection__slider-track {

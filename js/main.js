@@ -143,13 +143,14 @@ curTrack.addEventListener('touchend', e => {
    COLLECTION SLIDER
    ---------------------------------------------------------- */
 (function () {
-  const viewport = document.querySelector('.collection__slider-viewport');
+  const viewport     = document.querySelector('.collection__slider-viewport');
   if (!viewport) return;
 
-  const track   = viewport.querySelector('.collection__slider-track');
-  const cards   = track.querySelectorAll('.card');
-  const prevBtn = document.querySelector('.collection__arrow--prev');
-  const nextBtn = document.querySelector('.collection__arrow--next');
+  const track        = viewport.querySelector('.collection__slider-track');
+  const cards        = track.querySelectorAll('.card');
+  const prevBtn      = document.querySelector('.collection__arrow--prev');
+  const nextBtn      = document.querySelector('.collection__arrow--next');
+  const progressBar  = document.querySelector('.collection__progress-bar');
 
   function getVisible() {
     return window.innerWidth < 768 ? 2 : 4;
@@ -173,6 +174,19 @@ curTrack.addEventListener('touchend', e => {
     nextBtn.disabled = sl >= maxSl - 1;
   }
 
+  let rafId = null;
+  function updateProgress() {
+    if (!progressBar) return;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(() => {
+      const sl    = viewport.scrollLeft;
+      const maxSl = viewport.scrollWidth - viewport.clientWidth;
+      const pct   = maxSl > 0 ? (sl / maxSl) * 100 : 0;
+      progressBar.style.width = pct + '%';
+      rafId = null;
+    });
+  }
+
   function scrollByOne(dir) {
     const gap   = getGap();
     const cardW = parseFloat(cards[0].style.flex.split(' ')[2]) || cards[0].offsetWidth;
@@ -181,11 +195,12 @@ curTrack.addEventListener('touchend', e => {
 
   prevBtn.addEventListener('click', () => scrollByOne(-1));
   nextBtn.addEventListener('click', () => scrollByOne(1));
-  viewport.addEventListener('scroll', updateArrows, { passive: true });
+  viewport.addEventListener('scroll', () => { updateArrows(); updateProgress(); }, { passive: true });
 
   setCardWidths();
   updateArrows();
-  window.addEventListener('resize', () => { setCardWidths(); updateArrows(); });
+  updateProgress();
+  window.addEventListener('resize', () => { setCardWidths(); updateArrows(); updateProgress(); });
 }());
 
 /* ----------------------------------------------------------
