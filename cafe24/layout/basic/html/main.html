@@ -8,7 +8,7 @@
     <div class="hero__track">
 
       <!-- 슬라이드 1: eager (LCP 대상) -->
-      <div class="hero__slide" data-index="0" style="background-image:url('/web/upload/images/hero-01.jpg');">
+      <div class="hero__slide" data-index="0" style="background-image:url('https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/hero-01.jpg');">
         <div class="hero__overlay">
           <p class="hero__sub">2025 NEW COLLECTION</p>
           <h1 class="hero__title">공간을 채우는<br>단 하나의 선택</h1>
@@ -16,35 +16,35 @@
       </div>
 
       <!-- 슬라이드 2–6: data-bg lazy -->
-      <div class="hero__slide" data-index="1" data-bg="/web/upload/images/hero-02.jpg">
+      <div class="hero__slide" data-index="1" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/hero-02.jpg">
         <div class="hero__overlay">
           <p class="hero__sub">LIVING SERIES</p>
           <h1 class="hero__title">여백이 만드는<br>완벽한 균형</h1>
         </div>
       </div>
 
-      <div class="hero__slide" data-index="2" data-bg="/web/upload/images/hero-03.jpg">
+      <div class="hero__slide" data-index="2" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/hero-03.jpg">
         <div class="hero__overlay">
           <p class="hero__sub">SIGNATURE SOFA</p>
           <h1 class="hero__title">오래 곁에 두고<br>싶은 가구</h1>
         </div>
       </div>
 
-      <div class="hero__slide" data-index="3" data-bg="/web/upload/images/hero-04.jpg">
+      <div class="hero__slide" data-index="3" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/hero-04.jpg">
         <div class="hero__overlay">
           <p class="hero__sub">DINING COLLECTION</p>
           <h1 class="hero__title">함께하는 시간을<br>더 아름답게</h1>
         </div>
       </div>
 
-      <div class="hero__slide" data-index="4" data-bg="/web/upload/images/hero-05.jpg">
+      <div class="hero__slide" data-index="4" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/hero-05.jpg">
         <div class="hero__overlay">
           <p class="hero__sub">BEDROOM SERIES</p>
           <h1 class="hero__title">고요한 공간,<br>깊은 휴식</h1>
         </div>
       </div>
 
-      <div class="hero__slide" data-index="5" data-bg="/web/upload/images/hero-06.jpg">
+      <div class="hero__slide" data-index="5" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/hero-06.jpg">
         <div class="hero__overlay">
           <p class="hero__sub">LIMITED EDITION</p>
           <h1 class="hero__title">당신의 취향을<br>담은 공간</h1>
@@ -53,26 +53,28 @@
 
     </div>
 
-    <!-- 좌/우 화살표 -->
-    <button class="hero__arrow hero__arrow--prev" aria-label="이전 슬라이드">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <polyline points="15 18 9 12 15 6"/>
-      </svg>
-    </button>
-    <button class="hero__arrow hero__arrow--next" aria-label="다음 슬라이드">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <polyline points="9 18 15 12 9 6"/>
-      </svg>
-    </button>
+    <!-- 하단 컨트롤: 화살표 + dot 인디케이터 -->
+    <div class="hero__controls">
+      <button class="hero__arrow hero__arrow--prev" aria-label="이전 슬라이드">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
 
-    <!-- dot 인디케이터 -->
-    <div class="hero__dots" role="tablist" aria-label="슬라이드 선택">
-      <button class="hero__dot is-active" role="tab" aria-label="슬라이드 1" data-dot="0"></button>
-      <button class="hero__dot" role="tab" aria-label="슬라이드 2" data-dot="1"></button>
-      <button class="hero__dot" role="tab" aria-label="슬라이드 3" data-dot="2"></button>
-      <button class="hero__dot" role="tab" aria-label="슬라이드 4" data-dot="3"></button>
-      <button class="hero__dot" role="tab" aria-label="슬라이드 5" data-dot="4"></button>
-      <button class="hero__dot" role="tab" aria-label="슬라이드 6" data-dot="5"></button>
+      <div class="hero__dots" role="tablist" aria-label="슬라이드 선택">
+        <button class="hero__dot is-active" role="tab" aria-label="슬라이드 1" data-dot="0"></button>
+        <button class="hero__dot" role="tab" aria-label="슬라이드 2" data-dot="1"></button>
+        <button class="hero__dot" role="tab" aria-label="슬라이드 3" data-dot="2"></button>
+        <button class="hero__dot" role="tab" aria-label="슬라이드 4" data-dot="3"></button>
+        <button class="hero__dot" role="tab" aria-label="슬라이드 5" data-dot="4"></button>
+        <button class="hero__dot" role="tab" aria-label="슬라이드 6" data-dot="5"></button>
+      </div>
+
+      <button class="hero__arrow hero__arrow--next" aria-label="다음 슬라이드">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
     </div>
 
   </section>
@@ -100,7 +102,7 @@
 
     <!-- 기획 배너 -->
     <div class="collection__banner">
-      <div class="collection__banner-img" data-bg="/web/upload/images/banner-spring.jpg" style="background-size:cover; background-position:center; background-repeat:no-repeat;"></div>
+      <div class="collection__banner-img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/banner-spring.jpg" style="background-size:cover; background-position:center; background-repeat:no-repeat;"></div>
       <div class="collection__banner-text">
         <p class="collection__banner-sub">2025 SPRING / SUMMER</p>
         <h3 class="collection__banner-heading">자연에서 찾은<br>고요한 형태</h3>
@@ -115,7 +117,7 @@
         <article class="card">
           <div class="card__media">
             <a href="#" class="card__img-wrap">
-              <div class="card__img" data-bg="/web/upload/images/product-sofa-01.jpg"></div>
+              <div class="card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-sofa-01.jpg"></div>
             </a>
             <button class="card__wish" aria-label="찜하기">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -133,7 +135,7 @@
         <article class="card">
           <div class="card__media">
             <a href="#" class="card__img-wrap">
-              <div class="card__img" data-bg="/web/upload/images/product-dining-01.jpg"></div>
+              <div class="card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-dining-01.jpg"></div>
             </a>
             <button class="card__wish" aria-label="찜하기">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -151,7 +153,7 @@
         <article class="card">
           <div class="card__media">
             <a href="#" class="card__img-wrap">
-              <div class="card__img" data-bg="/web/upload/images/product-chair-01.jpg"></div>
+              <div class="card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-chair-01.jpg"></div>
             </a>
             <button class="card__wish" aria-label="찜하기">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -169,7 +171,7 @@
         <article class="card">
           <div class="card__media">
             <a href="#" class="card__img-wrap">
-              <div class="card__img" data-bg="/web/upload/images/product-table-01.jpg"></div>
+              <div class="card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-table-01.jpg"></div>
             </a>
             <button class="card__wish" aria-label="찜하기">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -212,28 +214,28 @@
     <div class="category__grid">
 
       <a href="#" class="cat-card">
-        <div class="cat-card__img" data-bg="/web/upload/images/cat-furniture.jpg"></div>
+        <div class="cat-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/cat-furniture.jpg"></div>
         <div class="cat-card__overlay">
           <span class="cat-card__name">Furniture</span>
         </div>
       </a>
 
       <a href="#" class="cat-card">
-        <div class="cat-card__img" data-bg="/web/upload/images/cat-lighting.jpg"></div>
+        <div class="cat-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/cat-lighting.jpg"></div>
         <div class="cat-card__overlay">
           <span class="cat-card__name">Lighting</span>
         </div>
       </a>
 
       <a href="#" class="cat-card">
-        <div class="cat-card__img" data-bg="/web/upload/images/cat-materials.jpg"></div>
+        <div class="cat-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/cat-materials.jpg"></div>
         <div class="cat-card__overlay">
           <span class="cat-card__name">Materials</span>
         </div>
       </a>
 
       <a href="#" class="cat-card">
-        <div class="cat-card__img" data-bg="/web/upload/images/cat-objects.jpg"></div>
+        <div class="cat-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/cat-objects.jpg"></div>
         <div class="cat-card__overlay">
           <span class="cat-card__name">Objects</span>
         </div>
@@ -257,7 +259,7 @@
       <div class="curating__track">
 
         <div class="curating__slide" style="--cur-bg:#312e2a;">
-          <div class="curating__img" data-bg="/web/upload/images/curating-living.jpg"></div>
+          <div class="curating__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/curating-living.jpg"></div>
           <div class="curating__text">
             <p class="curating__label">Living Room</p>
             <p class="curating__desc">빛과 그림자가 만나는 거실</p>
@@ -271,7 +273,7 @@
         </div>
 
         <div class="curating__slide" style="--cur-bg:#3c3830;">
-          <div class="curating__img" data-bg="/web/upload/images/curating-dining.jpg"></div>
+          <div class="curating__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/curating-dining.jpg"></div>
           <div class="curating__text">
             <p class="curating__label">Dining Room</p>
             <p class="curating__desc">함께하는 자리의 품격</p>
@@ -285,7 +287,7 @@
         </div>
 
         <div class="curating__slide" style="--cur-bg:#28282a;">
-          <div class="curating__img" data-bg="/web/upload/images/curating-bedroom.jpg"></div>
+          <div class="curating__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/curating-bedroom.jpg"></div>
           <div class="curating__text">
             <p class="curating__label">Bedroom</p>
             <p class="curating__desc">깊은 고요, 완전한 휴식</p>
@@ -340,9 +342,9 @@
           모든 제품은 국내 장인의 손을 거쳐 완성되며, 지속 가능한 원목 사용과
           친환경 마감재를 통해 사람과 환경 모두를 배려합니다.
         </p>
-        <a href="/html/story.html" class="about__cta">브랜드 스토리 보기</a>
+        <a href="/layout/basic/story.html" class="about__cta">브랜드 스토리 보기</a>
       </div>
-      <div class="about__img" data-bg="/web/upload/images/about.jpg"></div>
+      <div class="about__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/about.jpg"></div>
     </div>
   </section>
 
