@@ -131,15 +131,18 @@ function curGoTo(index) {
 document.querySelector('.curating__arrow--prev').addEventListener('click', () => curGoTo(curIdx - 1));
 document.querySelector('.curating__arrow--next').addEventListener('click', () => curGoTo(curIdx + 1));
 
-// 모바일: 핫스팟 탭 시 툴팁 토글 (hover가 없는 터치 환경)
+// 모바일: 핫스팟 탭 시 툴팁 토글
 document.querySelectorAll('.curating__hotspot').forEach(hotspot => {
+  // click: href="#" 기본 동작 항상 막기
   hotspot.addEventListener('click', e => {
-    if (window.matchMedia('(hover: none)').matches) {
-      e.preventDefault();
-      const isActive = hotspot.classList.contains('is-active');
-      document.querySelectorAll('.curating__hotspot').forEach(h => h.classList.remove('is-active'));
-      if (!isActive) hotspot.classList.add('is-active');
-    }
+    e.preventDefault();
+    const isActive = hotspot.classList.contains('is-active');
+    document.querySelectorAll('.curating__hotspot').forEach(h => h.classList.remove('is-active'));
+    if (!isActive) hotspot.classList.add('is-active');
+  });
+  // touchend: 버블링 차단 → 슬라이더 touchend 도달 방지
+  hotspot.addEventListener('touchend', e => {
+    e.stopPropagation();
   });
 });
 document.addEventListener('click', e => {
@@ -150,10 +153,20 @@ document.addEventListener('click', e => {
 
 // 터치 스와이프
 let curTouchX = 0;
-curTrack.addEventListener('touchstart', e => { curTouchX = e.touches[0].clientX; }, { passive: true });
+let curTouchY = 0;
+curTrack.addEventListener('touchstart', e => {
+  if (e.target.closest('.curating__hotspot')) return;
+  curTouchX = e.touches[0].clientX;
+  curTouchY = e.touches[0].clientY;
+}, { passive: true });
 curTrack.addEventListener('touchend', e => {
-  const diff = curTouchX - e.changedTouches[0].clientX;
-  if (Math.abs(diff) > 50) curGoTo(diff > 0 ? curIdx + 1 : curIdx - 1);
+  if (e.target.closest('.curating__hotspot')) return;
+  const diffX = curTouchX - e.changedTouches[0].clientX;
+  const diffY = curTouchY - e.changedTouches[0].clientY;
+  // 수평 이동이 수직 이동보다 크고 10px 이상일 때만 스와이프
+  if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 10) {
+    curGoTo(diffX > 0 ? curIdx + 1 : curIdx - 1);
+  }
 });
 
 /* ----------------------------------------------------------
