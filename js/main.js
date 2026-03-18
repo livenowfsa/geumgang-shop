@@ -131,6 +131,23 @@ function curGoTo(index) {
 document.querySelector('.curating__arrow--prev').addEventListener('click', () => curGoTo(curIdx - 1));
 document.querySelector('.curating__arrow--next').addEventListener('click', () => curGoTo(curIdx + 1));
 
+// 모바일: 핫스팟 탭 시 툴팁 토글 (hover가 없는 터치 환경)
+document.querySelectorAll('.curating__hotspot').forEach(hotspot => {
+  hotspot.addEventListener('click', e => {
+    if (window.matchMedia('(hover: none)').matches) {
+      e.preventDefault();
+      const isActive = hotspot.classList.contains('is-active');
+      document.querySelectorAll('.curating__hotspot').forEach(h => h.classList.remove('is-active'));
+      if (!isActive) hotspot.classList.add('is-active');
+    }
+  });
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.curating__hotspot')) {
+    document.querySelectorAll('.curating__hotspot').forEach(h => h.classList.remove('is-active'));
+  }
+});
+
 // 터치 스와이프
 let curTouchX = 0;
 curTrack.addEventListener('touchstart', e => { curTouchX = e.touches[0].clientX; }, { passive: true });
