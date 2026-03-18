@@ -8,7 +8,11 @@
       "Skill(update-config)",
       "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); exit\\(0 if ''''cafe24/layout/basic/html/main.html'''' in d.get\\(''''tool_input'''',{}\\).get\\(''''file_path'''',''''''''\\) else 1\\)\")",
       "Bash(printf '{\"\"\"\"tool_name\"\"\"\":\"\"\"\"Edit\"\"\"\",\"\"\"\"tool_input\"\"\"\":{\"\"\"\"file_path\"\"\"\":\"\"\"\"C:/Users/nayeon/Downloads/geumgang-shop/cafe24/layout/basic/html/main.html\"\"\"\"}}')",
-      "Bash(printf '{\"\"\"\"tool_name\"\"\"\":\"\"\"\"Edit\"\"\"\",\"\"\"\"tool_input\"\"\"\":{\"\"\"\"file_path\"\"\"\":\"\"\"\"C:/Users/nayeon/Downloads/geumgang-shop/cafe24/layout/basic/html/other.html\"\"\"\"}}')"
+      "Bash(printf '{\"\"\"\"tool_name\"\"\"\":\"\"\"\"Edit\"\"\"\",\"\"\"\"tool_input\"\"\"\":{\"\"\"\"file_path\"\"\"\":\"\"\"\"C:/Users/nayeon/Downloads/geumgang-shop/cafe24/layout/basic/html/other.html\"\"\"\"}}')",
+      "Bash(find /c/Users/liven/Downloads/geumgang-shop -type f -not -path ./.git/* -not -path ./.claude/*)",
+      "Bash(gh api:*)",
+      "Bash(gh repo:*)",
+      "WebFetch(domain:api.github.com)"
     ]
   }
 }
