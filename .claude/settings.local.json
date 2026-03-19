@@ -12,7 +12,10 @@
       "Bash(find /c/Users/liven/Downloads/geumgang-shop -type f -not -path ./.git/* -not -path ./.claude/*)",
       "Bash(gh api:*)",
       "Bash(gh repo:*)",
-      "WebFetch(domain:api.github.com)"
+      "WebFetch(domain:api.github.com)",
+      "Bash(sed -i 's/letter-spacing: 0\\\\.32em;/letter-spacing: 0.20em;/g' css/main.css)",
+      "Bash(sed -i 's/letter-spacing: 0\\\\.28em;/letter-spacing: 0.16em;/g' css/main.css)",
+      "Bash(sed -i 's/letter-spacing: 0\\\\.25em;/letter-spacing: 0.14em;/g' css/main.css)"
     ]
   }
 }
