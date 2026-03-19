@@ -10,6 +10,10 @@
   <meta property="og:url" content="https://oliveves.cafe24.com" />
   <meta property="og:type" content="website" />
   <meta name="description" content="프리미엄 가구 브랜드 ZAZES 공식 쇼핑몰" />
+  <!-- 한글 폰트: SUIT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=SUIT:wght@200;300&display=swap" />
   <!--@css(/layout/basic/css/tokens.css)-->
   <!--@css(/layout/basic/css/main.css)-->
 </head>
@@ -81,17 +85,64 @@
   ======================================================= -->
   <footer class="footer">
     <div class="footer__inner">
-      <div class="footer__brand">ZAZES</div>
-      <div class="footer__biz">
-        <span>상호명: 주식회사 ZAZES</span>
-        <span>대표자: 홍길동</span>
-        <span>사업자등록번호: 000-00-00000</span>
-        <span>통신판매업신고: 제2025-서울강남-0000호</span>
-        <span>주소: 서울특별시 강남구 도산대로 000, ZAZES빌딩 3F</span>
-        <span>대표전화: 02-000-0000</span>
-        <span>이메일: hello@zazes.kr</span>
+
+      <!-- 상단: ABOUT + CONTACT + SNS -->
+      <div class="footer__top">
+
+        <div class="footer__about">
+          <div class="footer__brand">ZAZES</div>
+          <p class="footer__about-desc">
+            자연 소재의 본질적인 아름다움과<br>
+            오랜 시간이 지나도 변하지 않는 견고함.<br>
+            당신의 공간을 위한 단 하나의 가구.
+          </p>
+          <a href="story.html" class="footer__about-link">ABOUT →</a>
+        </div>
+
+        <div class="footer__contact">
+          <p class="footer__contact-title">CONTACT</p>
+          <ul class="footer__contact-list">
+            <li><span>Tel</span><span>02-000-0000</span></li>
+            <li><span>Email</span><span>hello@zazes.kr</span></li>
+            <li><span>Showroom</span><span>서울특별시 강남구 도산대로 000</span></li>
+            <li><span>Hours</span><span>월–토 10:00–19:00 (일 휴무)</span></li>
+          </ul>
+        </div>
+
+        <div class="footer__sns">
+          <p class="footer__sns-title">FOLLOW US</p>
+          <div class="footer__sns-icons">
+            <a href="#" class="footer__sns-link" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="#" class="footer__sns-link" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
       </div>
-      <p class="footer__copy">© 2026 ZAZES. All rights reserved.</p>
+
+      <!-- 하단: 사업자 정보 + 카피라이트 -->
+      <div class="footer__bottom">
+        <div class="footer__biz">
+          <span>상호명: 주식회사 ZAZES</span>
+          <span>대표자: 홍길동</span>
+          <span>사업자등록번호: 000-00-00000</span>
+          <span>통신판매업신고: 제2025-서울강남-0000호</span>
+          <span>주소: 서울특별시 강남구 도산대로 000, ZAZES빌딩 3F</span>
+          <span>대표전화: 02-000-0000</span>
+          <span>이메일: hello@zazes.kr</span>
+        </div>
+        <p class="footer__copy">© 2026 ZAZES. All rights reserved.</p>
+      </div>
+
     </div>
   </footer>
 

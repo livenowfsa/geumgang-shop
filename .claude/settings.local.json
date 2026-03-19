@@ -15,7 +15,11 @@
       "WebFetch(domain:api.github.com)",
       "Bash(sed -i 's/letter-spacing: 0\\\\.32em;/letter-spacing: 0.20em;/g' css/main.css)",
       "Bash(sed -i 's/letter-spacing: 0\\\\.28em;/letter-spacing: 0.16em;/g' css/main.css)",
-      "Bash(sed -i 's/letter-spacing: 0\\\\.25em;/letter-spacing: 0.14em;/g' css/main.css)"
+      "Bash(sed -i 's/letter-spacing: 0\\\\.25em;/letter-spacing: 0.14em;/g' css/main.css)",
+      "Bash(sed -n '4,$p' \"C:\\\\Users\\\\liven\\\\Downloads\\\\geumgang-shop\\\\cafe24\\\\layout\\\\basic\\\\index.html\")",
+      "Bash(echo \"<!--@layout\\(/layout/basic/layout.html\\)-->\")",
+      "Bash(\"C:\\\\Users\\\\liven\\\\Downloads\\\\geumgang-shop\\\\cafe24\\\\layout\\\\basic\\\\html\\\\main.html\")",
+      "Read(//tmp/**)"
     ]
   }
 }

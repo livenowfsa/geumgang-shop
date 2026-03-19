@@ -1,4 +1,41 @@
 /* ============================================================
+   FONTS
+   ============================================================ */
+
+/* 영문/숫자: Neue Montreal (로컬 woff2) — unicode-range로 한글 제외 */
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/fonts/NeueMontreal-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+0370-03FF, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/fonts/NeueMontreal-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+0370-03FF, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/fonts/NeueMontreal-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+0370-03FF, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/fonts/NeueMontreal-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+0370-03FF, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+/* ============================================================
    DESIGN TOKENS
    Tone ref: BoConcept — monotone, generous spacing, wide tracking
    ============================================================ */
@@ -19,11 +56,10 @@
   /* ----------------------------------------------------------
      TYPOGRAPHY
      ---------------------------------------------------------- */
-  --font-family-sans:   'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-family-serif:  'Georgia', 'Times New Roman', serif; /* 강조 헤딩용 */
+  --font-family-sans:   'Neue Montreal', 'SUIT', sans-serif;
 
   /* 헤딩 */
-  --font-size-h1:   clamp(2.25rem, 4vw, 3.5rem);   /* ~56px at 1400px */
+  --font-size-h1:   clamp(2.2rem, 4vw, 3.5rem);
   --font-size-h2:   clamp(1.625rem, 2.8vw, 2.25rem); /* ~36px */
   --font-size-h3:   clamp(1.125rem, 1.8vw, 1.5rem);  /* ~24px */
 
@@ -32,18 +68,28 @@
   --font-size-small:   0.875rem;    /* 14px */
   --font-size-caption: 0.75rem;     /* 12px */
 
+  --font-weight-light:   200;
   --font-weight-regular: 400;
   --font-weight-medium:  500;
-  --font-weight-bold:    700;
 
   --line-height-heading: 1.15;
   --line-height-body:    1.75;
 
-  /* 자간 — BoConcept 특유의 넓은 트래킹 */
-  --letter-spacing-heading: 0.08em;
-  --letter-spacing-body:    0.04em;
-  --letter-spacing-caption: 0.12em;  /* 캡션·레이블은 더 넓게 */
-  --letter-spacing-button:  0.15em;  /* 버튼 텍스트 최대 오픈 */
+  /* 자간
+     heading       : 한글 대형 카피 (-0.03em)
+     body          : 한글 기본 (-0.02em)
+     korean-sm     : 소형 한글 본문 (-0.01em)
+     caption       : 영문 대문자 레이블 (0.08em)
+     nav           : 네비게이션 (0.05em)
+     section-title : 섹션 타이틀 (0.12em)
+     brand         : 카드 브랜드 (0.03em)              */
+  --letter-spacing-heading:       -0.03em;
+  --letter-spacing-body:          -0.02em;
+  --letter-spacing-korean-sm:     -0.01em;
+  --letter-spacing-caption:        0.08em;
+  --letter-spacing-nav:            0.05em;
+  --letter-spacing-section-title:  0.12em;
+  --letter-spacing-brand:          0.03em;
 
   /* ----------------------------------------------------------
      SPACING
@@ -55,7 +101,6 @@
 
   /* 카드 그리드 간격 */
   --spacing-card-gap-x:     2rem;    /* 32px 가로 */
-  --spacing-card-gap-y:     3rem;    /* 48px 세로 */
 
   /* 범용 스페이서 */
   --spacing-xs:  0.5rem;   /*  8px */
@@ -69,11 +114,9 @@
      BUTTON
      ---------------------------------------------------------- */
   --button-radius:          0px;          /* 직각 — BoConcept 스타일 */
-  --button-padding-y:       0.875rem;     /* 14px */
-  --button-padding-x:       2.25rem;      /* 36px */
   --button-font-size:       0.75rem;      /* 12px */
   --button-font-weight:     var(--font-weight-medium);
-  --button-letter-spacing:  var(--letter-spacing-button);
+  --button-letter-spacing:  var(--letter-spacing-caption);
 
   /* ----------------------------------------------------------
      MISC
@@ -81,5 +124,4 @@
   --border-width:       1px;
   --transition-base:    200ms ease;
   --transition-slow:    400ms ease;
-  --shadow-card:        0 2px 16px rgba(0, 0, 0, 0.06);
 }

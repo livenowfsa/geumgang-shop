@@ -59,7 +59,7 @@
   --font-family-sans:   'Neue Montreal', 'SUIT', sans-serif;
 
   /* 헤딩 */
-  --font-size-h1:   clamp(1.8rem, 4vw, 3.5rem);
+  --font-size-h1:   clamp(2.2rem, 4vw, 3.5rem);
   --font-size-h2:   clamp(1.625rem, 2.8vw, 2.25rem); /* ~36px */
   --font-size-h3:   clamp(1.125rem, 1.8vw, 1.5rem);  /* ~24px */
 
@@ -68,7 +68,7 @@
   --font-size-small:   0.875rem;    /* 14px */
   --font-size-caption: 0.75rem;     /* 12px */
 
-  --font-weight-light:   300;
+  --font-weight-light:   200;
   --font-weight-regular: 400;
   --font-weight-medium:  500;
 
