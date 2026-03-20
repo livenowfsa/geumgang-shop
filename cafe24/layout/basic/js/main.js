@@ -83,7 +83,8 @@ if (heroTrack) {
 
   function goTo(index) {
     current = (index + total) % total;
-    heroTrack.style.transform = `translateX(-${current * 100}%)`;
+    slides.forEach(s => s.classList.remove('is-active'));
+    slides[current].classList.add('is-active');
     dots.forEach(d => d.classList.remove('is-active'));
     dots[current].classList.add('is-active');
   }
@@ -248,3 +249,46 @@ document.querySelectorAll('.card__wish').forEach(btn => {
     btn.setAttribute('aria-label', wished ? '찜 해제' : '찜하기');
   });
 });
+
+
+/* ----------------------------------------------------------
+   STORY FILTER (story.html) — 드롭다운 멀티셀렉트 AND 필터
+   ---------------------------------------------------------- */
+(function () {
+  const toggle  = document.getElementById('storyFilterToggle');
+  const panel   = document.getElementById('storyFilterPanel');
+  const countEl = document.getElementById('storyFilterCount');
+  if (!toggle || !panel) return;
+
+  const cards      = panel.closest('.story-grid__inner').querySelectorAll('.story-card[data-type]');
+  const checkboxes = panel.querySelectorAll('input[type="checkbox"]');
+
+  toggle.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', !isOpen);
+    panel.hidden = isOpen;
+  });
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#storyFilter')) {
+      toggle.setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+    }
+  });
+
+  function applyFilter() {
+    const checkedType = [...panel.querySelectorAll('input[data-group="type"]:checked')].map(c => c.value);
+    const checkedArea = [...panel.querySelectorAll('input[data-group="area"]:checked')].map(c => c.value);
+    const total = checkedType.length + checkedArea.length;
+
+    countEl.textContent = total > 0 ? total : '';
+
+    cards.forEach(card => {
+      const typeMatch = checkedType.length === 0 || checkedType.includes(card.dataset.type);
+      const areaMatch = checkedArea.length === 0 || checkedArea.includes(card.dataset.area);
+      card.classList.toggle('is-hidden', !(typeMatch && areaMatch));
+    });
+  }
+
+  checkboxes.forEach(cb => cb.addEventListener('change', applyFilter));
+}());

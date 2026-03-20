@@ -18,115 +18,152 @@
        PORTFOLIO GRID
   ======================================================= -->
   <section class="story-grid" aria-label="포트폴리오">
-    <div class="story-grid__inner">
+    <div class="story-grid__inner" style="display:block;">
 
-      <a class="story-card" href="#" target="_blank" rel="noopener noreferrer">
-        <div class="story-card__img-wrap">
-          <div class="story-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/curating-living.jpg"></div>
-          <div class="story-card__hover">
-            <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
-            <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-              <polyline points="15 3 21 3 21 9"/>
-              <line x1="10" y1="14" x2="21" y2="3"/>
-            </svg>
+      <!-- 드롭다운 필터 -->
+      <div class="story-filter" id="storyFilter">
+        <button class="story-filter__toggle" id="storyFilterToggle" aria-expanded="false" aria-controls="storyFilterPanel">
+          FILTER <span class="story-filter__count" id="storyFilterCount"></span>
+          <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.5">
+            <polyline points="1 1 5 5 1 9"/>
+          </svg>
+        </button>
+        <div class="story-filter__panel" id="storyFilterPanel" hidden>
+          <div class="story-filter__group">
+            <p class="story-filter__group-label">공간 유형</p>
+            <div class="story-filter__options">
+              <label class="story-filter__option"><input type="checkbox" data-group="type" value="리빙"><span>리빙</span></label>
+              <label class="story-filter__option"><input type="checkbox" data-group="type" value="다이닝"><span>다이닝</span></label>
+              <label class="story-filter__option"><input type="checkbox" data-group="type" value="침실"><span>침실</span></label>
+              <label class="story-filter__option"><input type="checkbox" data-group="type" value="홈오피스"><span>홈오피스</span></label>
+              <label class="story-filter__option"><input type="checkbox" data-group="type" value="상업공간"><span>상업공간</span></label>
+            </div>
+          </div>
+          <div class="story-filter__group">
+            <p class="story-filter__group-label">지역</p>
+            <div class="story-filter__options">
+              <label class="story-filter__option"><input type="checkbox" data-group="area" value="제주"><span>제주</span></label>
+              <label class="story-filter__option"><input type="checkbox" data-group="area" value="완주"><span>완주</span></label>
+              <label class="story-filter__option"><input type="checkbox" data-group="area" value="한남"><span>한남</span></label>
+              <label class="story-filter__option"><input type="checkbox" data-group="area" value="마포"><span>마포</span></label>
+              <label class="story-filter__option"><input type="checkbox" data-group="area" value="성수"><span>성수</span></label>
+              <label class="story-filter__option"><input type="checkbox" data-group="area" value="강릉"><span>강릉</span></label>
+            </div>
           </div>
         </div>
-        <div class="story-card__info">
-          <h2 class="story-card__title">리빙 공간</h2>
-          <p class="story-card__desc">소파와 사이드 테이블이 빚어내는 여백의 미학</p>
-        </div>
-      </a>
+      </div>
 
-      <a class="story-card" href="#" target="_blank" rel="noopener noreferrer">
-        <div class="story-card__img-wrap">
-          <div class="story-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/curating-dining.jpg"></div>
-          <div class="story-card__hover">
-            <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
-            <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-              <polyline points="15 3 21 3 21 9"/>
-              <line x1="10" y1="14" x2="21" y2="3"/>
-            </svg>
+      <!-- 카드 그리드 -->
+      <div class="story-grid__cards">
+
+        <a class="story-card" href="#" data-area="제주" data-type="리빙" target="_blank" rel="noopener noreferrer">
+          <div class="story-card__img-wrap">
+            <div class="story-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/curating-living.jpg"></div>
+            <div class="story-card__hover">
+              <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
+              <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </div>
           </div>
-        </div>
-        <div class="story-card__info">
-          <h2 class="story-card__title">다이닝 공간</h2>
-          <p class="story-card__desc">함께하는 식탁을 위한 정갈한 공간 연출</p>
-        </div>
-      </a>
-
-      <a class="story-card" href="#" target="_blank" rel="noopener noreferrer">
-        <div class="story-card__img-wrap">
-          <div class="story-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/curating-bedroom.jpg"></div>
-          <div class="story-card__hover">
-            <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
-            <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-              <polyline points="15 3 21 3 21 9"/>
-              <line x1="10" y1="14" x2="21" y2="3"/>
-            </svg>
+          <div class="story-card__info">
+            <h2 class="story-card__title">레이어드 스테이</h2>
+            <p class="story-card__desc">제주 — 소나무와 린넨이 어우러진 조용한 거실</p>
           </div>
-        </div>
-        <div class="story-card__info">
-          <h2 class="story-card__title">침실 공간</h2>
-          <p class="story-card__desc">하루의 끝, 깊은 안식을 위한 감각적인 구성</p>
-        </div>
-      </a>
+        </a>
 
-      <a class="story-card" href="#" target="_blank" rel="noopener noreferrer">
-        <div class="story-card__img-wrap">
-          <div class="story-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/cat-furniture.jpg"></div>
-          <div class="story-card__hover">
-            <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
-            <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-              <polyline points="15 3 21 3 21 9"/>
-              <line x1="10" y1="14" x2="21" y2="3"/>
-            </svg>
+        <a class="story-card" href="#" data-area="완주" data-type="상업공간" target="_blank" rel="noopener noreferrer">
+          <div class="story-card__img-wrap">
+            <div class="story-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/cat-furniture.jpg"></div>
+            <div class="story-card__hover">
+              <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
+              <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </div>
           </div>
-        </div>
-        <div class="story-card__info">
-          <h2 class="story-card__title">가구 컬렉션</h2>
-          <p class="story-card__desc">1983년부터 이어온 ZAZES의 제품 아카이브</p>
-        </div>
-      </a>
-
-      <a class="story-card" href="#" target="_blank" rel="noopener noreferrer">
-        <div class="story-card__img-wrap">
-          <div class="story-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/cat-lighting.jpg"></div>
-          <div class="story-card__hover">
-            <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
-            <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-              <polyline points="15 3 21 3 21 9"/>
-              <line x1="10" y1="14" x2="21" y2="3"/>
-            </svg>
+          <div class="story-card__info">
+            <h2 class="story-card__title">브릭 앤 우드</h2>
+            <p class="story-card__desc">완주 — 브랜드의 시그니처 가구를 한자리에서</p>
           </div>
-        </div>
-        <div class="story-card__info">
-          <h2 class="story-card__title">조명 & 오브젝트</h2>
-          <p class="story-card__desc">공간의 분위기를 완성하는 마지막 디테일</p>
-        </div>
-      </a>
+        </a>
 
-      <a class="story-card" href="#" target="_blank" rel="noopener noreferrer">
-        <div class="story-card__img-wrap">
-          <div class="story-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/hero-02.jpg"></div>
-          <div class="story-card__hover">
-            <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
-            <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-              <polyline points="15 3 21 3 21 9"/>
-              <line x1="10" y1="14" x2="21" y2="3"/>
-            </svg>
+        <a class="story-card" href="#" data-area="한남" data-type="다이닝" target="_blank" rel="noopener noreferrer">
+          <div class="story-card__img-wrap">
+            <div class="story-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/curating-dining.jpg"></div>
+            <div class="story-card__hover">
+              <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
+              <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </div>
           </div>
-        </div>
-        <div class="story-card__info">
-          <h2 class="story-card__title">쇼룸 서울</h2>
-          <p class="story-card__desc">도산대로 ZAZES 플래그십 스토어의 실제 공간</p>
-        </div>
-      </a>
+          <div class="story-card__info">
+            <h2 class="story-card__title">한남 브런치 하우스</h2>
+            <p class="story-card__desc">서울 한남 — 빈티지 원목과 따뜻한 조명이 만드는 식사 공간</p>
+          </div>
+        </a>
 
+        <a class="story-card" href="#" data-area="마포" data-type="침실" target="_blank" rel="noopener noreferrer">
+          <div class="story-card__img-wrap">
+            <div class="story-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/curating-bedroom.jpg"></div>
+            <div class="story-card__hover">
+              <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
+              <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </div>
+          </div>
+          <div class="story-card__info">
+            <h2 class="story-card__title">연남 조용한 방</h2>
+            <p class="story-card__desc">서울 마포 — 아침 햇살이 스미는 부드러운 침실 구성</p>
+          </div>
+        </a>
+
+        <a class="story-card" href="#" data-area="성수" data-type="홈오피스" target="_blank" rel="noopener noreferrer">
+          <div class="story-card__img-wrap">
+            <div class="story-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/hero-02.jpg"></div>
+            <div class="story-card__hover">
+              <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
+              <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </div>
+          </div>
+          <div class="story-card__info">
+            <h2 class="story-card__title">성수 작업실</h2>
+            <p class="story-card__desc">서울 성수 — 정돈된 책상과 간결한 선이 만드는 집중 공간</p>
+          </div>
+        </a>
+
+        <a class="story-card" href="#" data-area="강릉" data-type="리빙" target="_blank" rel="noopener noreferrer">
+          <div class="story-card__img-wrap">
+            <div class="story-card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/cat-lighting.jpg"></div>
+            <div class="story-card__hover">
+              <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
+              <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </div>
+          </div>
+          <div class="story-card__info">
+            <h2 class="story-card__title">오션 스위트</h2>
+            <p class="story-card__desc">강릉 — 공간의 온도를 바꾸는 소품과 조명</p>
+          </div>
+        </a>
+
+      </div>
     </div>
   </section>

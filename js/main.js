@@ -72,102 +72,102 @@ drawer.querySelectorAll('.nav__drawer-link').forEach(link => {
 /* ----------------------------------------------------------
    HERO SLIDER
    ---------------------------------------------------------- */
-const track  = document.querySelector('.hero__track');
-const dots   = document.querySelectorAll('.hero__dot');
-const slides = document.querySelectorAll('.hero__slide');
-const total  = slides.length;
-let current  = 0;
-let autoTimer;
+(function () {
+  const track  = document.querySelector('.hero__track');
+  if (!track) return;
 
-function goTo(index) {
-  current = (index + total) % total;
-  track.style.transform = `translateX(-${current * 100}%)`;
-  dots.forEach(d => d.classList.remove('is-active'));
-  dots[current].classList.add('is-active');
-}
+  const dots   = document.querySelectorAll('.hero__dot');
+  const slides = document.querySelectorAll('.hero__slide');
+  const total  = slides.length;
+  let current  = 0;
+  let autoTimer;
 
-function startAuto() {
-  autoTimer = setInterval(() => goTo(current + 1), 5000);
-}
+  function goTo(index) {
+    current = (index + total) % total;
+    slides.forEach(s => s.classList.remove('is-active'));
+    slides[current].classList.add('is-active');
+    dots.forEach(d => d.classList.remove('is-active'));
+    dots[current].classList.add('is-active');
+  }
 
-function resetAuto() {
-  clearInterval(autoTimer);
+  function startAuto() {
+    autoTimer = setInterval(() => goTo(current + 1), 5000);
+  }
+
+  function resetAuto() {
+    clearInterval(autoTimer);
+    startAuto();
+  }
+
+  document.querySelector('.hero__arrow--prev').addEventListener('click', () => { goTo(current - 1); resetAuto(); });
+  document.querySelector('.hero__arrow--next').addEventListener('click', () => { goTo(current + 1); resetAuto(); });
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => { goTo(+dot.dataset.dot); resetAuto(); });
+  });
+
+  let touchStartX = 0;
+  track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) { goTo(diff > 0 ? current + 1 : current - 1); resetAuto(); }
+  });
+
   startAuto();
-}
-
-// 화살표
-document.querySelector('.hero__arrow--prev').addEventListener('click', () => { goTo(current - 1); resetAuto(); });
-document.querySelector('.hero__arrow--next').addEventListener('click', () => { goTo(current + 1); resetAuto(); });
-
-// dots
-dots.forEach(dot => {
-  dot.addEventListener('click', () => { goTo(+dot.dataset.dot); resetAuto(); });
-});
-
-// 터치 스와이프 (모바일)
-let touchStartX = 0;
-track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-track.addEventListener('touchend', e => {
-  const diff = touchStartX - e.changedTouches[0].clientX;
-  if (Math.abs(diff) > 50) { goTo(diff > 0 ? current + 1 : current - 1); resetAuto(); }
-});
-
-startAuto();
+}());
 
 /* ----------------------------------------------------------
    CURATING SLIDER (수동)
    ---------------------------------------------------------- */
-const curTrack   = document.querySelector('.curating__track');
-const curTotal   = document.querySelectorAll('.curating__slide').length;
-const curCurrent = document.querySelector('.curating__current');
-let curIdx = 0;
+(function () {
+  const curTrack   = document.querySelector('.curating__track');
+  if (!curTrack) return;
 
-function curGoTo(index) {
-  curIdx = (index + curTotal) % curTotal;
-  curTrack.style.transform = `translateX(-${curIdx * 100}%)`;
-  curCurrent.textContent = String(curIdx + 1).padStart(2, '0');
-}
+  const curTotal   = document.querySelectorAll('.curating__slide').length;
+  const curCurrent = document.querySelector('.curating__current');
+  let curIdx = 0;
 
-document.querySelector('.curating__arrow--prev').addEventListener('click', () => curGoTo(curIdx - 1));
-document.querySelector('.curating__arrow--next').addEventListener('click', () => curGoTo(curIdx + 1));
-
-// 모바일: 핫스팟 탭 시 툴팁 토글
-document.querySelectorAll('.curating__hotspot').forEach(hotspot => {
-  // click: href="#" 기본 동작 항상 막기
-  hotspot.addEventListener('click', e => {
-    e.preventDefault();
-    const isActive = hotspot.classList.contains('is-active');
-    document.querySelectorAll('.curating__hotspot').forEach(h => h.classList.remove('is-active'));
-    if (!isActive) hotspot.classList.add('is-active');
-  });
-  // touchend: 버블링 차단 → 슬라이더 touchend 도달 방지
-  hotspot.addEventListener('touchend', e => {
-    e.stopPropagation();
-  });
-});
-document.addEventListener('click', e => {
-  if (!e.target.closest('.curating__hotspot')) {
-    document.querySelectorAll('.curating__hotspot').forEach(h => h.classList.remove('is-active'));
+  function curGoTo(index) {
+    curIdx = (index + curTotal) % curTotal;
+    curTrack.style.transform = `translateX(-${curIdx * 100}%)`;
+    curCurrent.textContent = String(curIdx + 1).padStart(2, '0');
   }
-});
 
-// 터치 스와이프
-let curTouchX = 0;
-let curTouchY = 0;
-curTrack.addEventListener('touchstart', e => {
-  if (e.target.closest('.curating__hotspot')) return;
-  curTouchX = e.touches[0].clientX;
-  curTouchY = e.touches[0].clientY;
-}, { passive: true });
-curTrack.addEventListener('touchend', e => {
-  if (e.target.closest('.curating__hotspot')) return;
-  const diffX = curTouchX - e.changedTouches[0].clientX;
-  const diffY = curTouchY - e.changedTouches[0].clientY;
-  // 수평 이동이 수직 이동보다 크고 10px 이상일 때만 스와이프
-  if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 10) {
-    curGoTo(diffX > 0 ? curIdx + 1 : curIdx - 1);
-  }
-});
+  document.querySelector('.curating__arrow--prev').addEventListener('click', () => curGoTo(curIdx - 1));
+  document.querySelector('.curating__arrow--next').addEventListener('click', () => curGoTo(curIdx + 1));
+
+  document.querySelectorAll('.curating__hotspot').forEach(hotspot => {
+    hotspot.addEventListener('click', e => {
+      e.preventDefault();
+      const isActive = hotspot.classList.contains('is-active');
+      document.querySelectorAll('.curating__hotspot').forEach(h => h.classList.remove('is-active'));
+      if (!isActive) hotspot.classList.add('is-active');
+    });
+    hotspot.addEventListener('touchend', e => { e.stopPropagation(); });
+  });
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.curating__hotspot')) {
+      document.querySelectorAll('.curating__hotspot').forEach(h => h.classList.remove('is-active'));
+    }
+  });
+
+  let curTouchX = 0;
+  let curTouchY = 0;
+  curTrack.addEventListener('touchstart', e => {
+    if (e.target.closest('.curating__hotspot')) return;
+    curTouchX = e.touches[0].clientX;
+    curTouchY = e.touches[0].clientY;
+  }, { passive: true });
+  curTrack.addEventListener('touchend', e => {
+    if (e.target.closest('.curating__hotspot')) return;
+    const diffX = curTouchX - e.changedTouches[0].clientX;
+    const diffY = curTouchY - e.changedTouches[0].clientY;
+    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 10) {
+      curGoTo(diffX > 0 ? curIdx + 1 : curIdx - 1);
+    }
+  });
+}());
 
 /* ----------------------------------------------------------
    COLLECTION SLIDER
@@ -242,6 +242,52 @@ document.querySelectorAll('.card__wish').forEach(btn => {
     btn.setAttribute('aria-label', wished ? '찜 해제' : '찜하기');
   });
 });
+
+/* ----------------------------------------------------------
+   STORY FILTER (story.html) — 드롭다운 멀티셀렉트 AND 필터
+   ---------------------------------------------------------- */
+(function () {
+  const toggle    = document.getElementById('storyFilterToggle');
+  const panel     = document.getElementById('storyFilterPanel');
+  const countEl   = document.getElementById('storyFilterCount');
+  if (!toggle || !panel) return;
+
+  const cards      = document.querySelectorAll('.story-card[data-type]');
+  const checkboxes = panel.querySelectorAll('input[type="checkbox"]');
+
+  // 패널 열기/닫기
+  toggle.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', !isOpen);
+    panel.hidden = isOpen;
+  });
+
+  // 바깥 클릭 시 닫기
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#storyFilter')) {
+      toggle.setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+    }
+  });
+
+  // 필터 적용
+  function applyFilter() {
+    const checkedType = [...panel.querySelectorAll('input[data-group="type"]:checked')].map(c => c.value);
+    const checkedArea = [...panel.querySelectorAll('input[data-group="area"]:checked')].map(c => c.value);
+    const total = checkedType.length + checkedArea.length;
+
+    // 뱃지 업데이트
+    countEl.textContent = total > 0 ? total : '';
+
+    cards.forEach(card => {
+      const typeMatch = checkedType.length === 0 || checkedType.includes(card.dataset.type);
+      const areaMatch = checkedArea.length === 0 || checkedArea.includes(card.dataset.area);
+      card.classList.toggle('is-hidden', !(typeMatch && areaMatch));
+    });
+  }
+
+  checkboxes.forEach(cb => cb.addEventListener('change', applyFilter));
+}());
 
 /* ----------------------------------------------------------
    TRANSLATE BUTTON: KO ↔ EN (임시 비활성화)

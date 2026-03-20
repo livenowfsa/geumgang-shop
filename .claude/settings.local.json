@@ -19,7 +19,8 @@
       "Bash(sed -n '4,$p' \"C:\\\\Users\\\\liven\\\\Downloads\\\\geumgang-shop\\\\cafe24\\\\layout\\\\basic\\\\index.html\")",
       "Bash(echo \"<!--@layout\\(/layout/basic/layout.html\\)-->\")",
       "Bash(\"C:\\\\Users\\\\liven\\\\Downloads\\\\geumgang-shop\\\\cafe24\\\\layout\\\\basic\\\\html\\\\main.html\")",
-      "Read(//tmp/**)"
+      "Read(//tmp/**)",
+      "Bash(find /c/Users/liven/Downloads/geumgang-shop -type f -not -path */node_modules/*)"
     ]
   }
 }
