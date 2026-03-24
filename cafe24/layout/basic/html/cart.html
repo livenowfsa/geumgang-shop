@@ -1,0 +1,124 @@
+<!--@layout(/layout/basic/layout.html)-->
+
+  <!-- ======================================================
+       CART
+  ======================================================= -->
+  <main class="cart-page">
+    <div class="cart-page__inner">
+
+      <!-- ── 좌: 상품 리스트 ── -->
+      <section class="cart-items">
+
+        <header class="cart-items__header">
+          <h1 class="cart-items__title">CART</h1>
+          <span class="cart-items__count">2 items</span>
+        </header>
+
+        <ul class="cart-list">
+
+          <!-- 상품 1 -->
+          <li class="cart-item">
+            <a href="#" class="cart-item__thumb">
+              <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-sofa-01.jpg" alt="3인용 패브릭 소파" />
+            </a>
+            <div class="cart-item__info">
+              <p class="cart-item__brand">ZAZES</p>
+              <p class="cart-item__name">3인용 패브릭 소파</p>
+              <p class="cart-item__option">색상: 내추럴 베이지</p>
+              <div class="cart-item__qty">
+                <button class="cart-item__qty-btn" aria-label="수량 감소">−</button>
+                <span class="cart-item__qty-val">1</span>
+                <button class="cart-item__qty-btn" aria-label="수량 증가">+</button>
+              </div>
+            </div>
+            <div class="cart-item__right">
+              <button class="cart-item__remove" aria-label="삭제">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+              <p class="cart-item__price">2,890,000원</p>
+            </div>
+          </li>
+
+          <!-- 상품 2 -->
+          <li class="cart-item">
+            <a href="#" class="cart-item__thumb">
+              <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-chair-01.jpg" alt="원목 다이닝 체어" />
+            </a>
+            <div class="cart-item__info">
+              <p class="cart-item__brand">ZAZES</p>
+              <p class="cart-item__name">원목 다이닝 체어</p>
+              <p class="cart-item__option">색상: 다크 월넛</p>
+              <div class="cart-item__qty">
+                <button class="cart-item__qty-btn" aria-label="수량 감소">−</button>
+                <span class="cart-item__qty-val">2</span>
+                <button class="cart-item__qty-btn" aria-label="수량 증가">+</button>
+              </div>
+            </div>
+            <div class="cart-item__right">
+              <button class="cart-item__remove" aria-label="삭제">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+              <p class="cart-item__price">1,240,000원</p>
+            </div>
+          </li>
+
+        </ul>
+
+        <a href="/#shop" class="cart-continue">← 쇼핑 계속하기</a>
+
+      </section>
+
+      <!-- ── 우: 주문 요약 ── -->
+      <aside class="cart-summary">
+        <h2 class="cart-summary__title">주문 요약</h2>
+
+        <ul class="cart-summary__list">
+          <li class="cart-summary__row">
+            <span class="cart-summary__label">상품 금액</span>
+            <span class="cart-summary__value">4,130,000원</span>
+          </li>
+          <li class="cart-summary__row">
+            <span class="cart-summary__label">배송비</span>
+            <span class="cart-summary__value cart-summary__value--free">무료</span>
+          </li>
+        </ul>
+
+        <div class="cart-summary__total">
+          <span class="cart-summary__total-label">합계</span>
+          <span class="cart-summary__total-value">4,130,000원</span>
+        </div>
+
+        <p class="cart-summary__shipping-note">50,000원 이상 구매 시 무료 배송</p>
+
+        <button class="cart-summary__checkout">구매하기</button>
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    // 수량 +/- UI
+    document.querySelectorAll('.cart-item__qty').forEach(qty => {
+      const val = qty.querySelector('.cart-item__qty-val');
+      qty.querySelector('[aria-label="수량 감소"]').addEventListener('click', () => {
+        const n = parseInt(val.textContent);
+        if (n > 1) val.textContent = n - 1;
+      });
+      qty.querySelector('[aria-label="수량 증가"]').addEventListener('click', () => {
+        val.textContent = parseInt(val.textContent) + 1;
+      });
+    });
+
+    // 삭제 버튼 UI
+    document.querySelectorAll('.cart-item__remove').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.closest('.cart-item').style.transition = 'opacity 0.25s ease';
+        btn.closest('.cart-item').style.opacity = '0';
+        setTimeout(() => btn.closest('.cart-item').remove(), 250);
+      });
+    });
+  </script>
