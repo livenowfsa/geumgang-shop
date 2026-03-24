@@ -47,6 +47,46 @@ window.addEventListener('scroll', () => {
 });
 
 /* ----------------------------------------------------------
+   NAV: 검색창 (전체 바 전환)
+   ---------------------------------------------------------- */
+(function () {
+  const nav        = document.querySelector('.nav');
+  const searchBtn  = document.querySelector('.nav__icon-btn[aria-label="검색"]');
+  const searchBar  = document.querySelector('.nav__search-bar');
+  const searchInput = document.querySelector('.nav__search-input');
+  const searchClose = document.querySelector('.nav__search-close');
+  if (!searchBtn || !searchBar) return;
+
+  function openSearch() {
+    nav.classList.add('is-search');
+    searchBar.setAttribute('aria-hidden', 'false');
+    // transition 끝난 후 focus
+    setTimeout(() => searchInput.focus(), 180);
+  }
+
+  function closeSearch() {
+    nav.classList.remove('is-search');
+    searchBar.setAttribute('aria-hidden', 'true');
+    searchInput.value = '';
+  }
+
+  searchBtn.addEventListener('click', e => { e.stopPropagation(); openSearch(); });
+  searchClose.addEventListener('click', closeSearch);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeSearch();
+  });
+
+  document.addEventListener('click', e => {
+    if (nav.classList.contains('is-search') &&
+        !e.target.closest('.nav__search-bar') &&
+        !e.target.closest('.nav__icon-btn[aria-label="검색"]')) {
+      closeSearch();
+    }
+  });
+}());
+
+/* ----------------------------------------------------------
    NAV: 햄버거 토글
    ---------------------------------------------------------- */
 const hamburger = document.querySelector('.nav__hamburger');
@@ -70,27 +110,45 @@ drawer.querySelectorAll('.nav__drawer-link').forEach(link => {
 });
 
 /* ----------------------------------------------------------
-   HERO SLIDER (메인 페이지 전용)
+   HERO SLIDER
    ---------------------------------------------------------- */
-const heroTrack = document.querySelector('.hero__track');
+(function () {
+  const track  = document.querySelector('.hero__track');
+  if (!track) return;
 
-if (heroTrack) {
   const dots   = document.querySelectorAll('.hero__dot');
   const slides = document.querySelectorAll('.hero__slide');
   const total  = slides.length;
   let current  = 0;
   let autoTimer;
 
+  const FADE_OUT_MS = 900;
+
   function goTo(index) {
+    const prevIdx = current;
     current = (index + total) % total;
-    slides.forEach(s => s.classList.remove('is-active'));
-    slides[current].classList.add('is-active');
+
+    // 도트 즉시 업데이트
     dots.forEach(d => d.classList.remove('is-active'));
     dots[current].classList.add('is-active');
+
+    // 다음 슬라이드를 아래 레이어에 즉시 노출 (빈 배경 차단)
+    slides[current].classList.add('is-next');
+
+    // 현재 슬라이드 최상위에서 fade out
+    slides[prevIdx].classList.add('is-leaving');
+    slides[prevIdx].classList.remove('is-active');
+
+    // fade out 완료 후 상태 정리
+    setTimeout(() => {
+      slides[prevIdx].classList.remove('is-leaving');
+      slides[current].classList.remove('is-next');
+      slides[current].classList.add('is-active');
+    }, FADE_OUT_MS);
   }
 
   function startAuto() {
-    autoTimer = setInterval(() => goTo(current + 1), 5000);
+    autoTimer = setInterval(() => goTo(current + 1), 7000);
   }
 
   function resetAuto() {
@@ -98,32 +156,30 @@ if (heroTrack) {
     startAuto();
   }
 
-  // 화살표
   document.querySelector('.hero__arrow--prev').addEventListener('click', () => { goTo(current - 1); resetAuto(); });
   document.querySelector('.hero__arrow--next').addEventListener('click', () => { goTo(current + 1); resetAuto(); });
 
-  // dots
   dots.forEach(dot => {
     dot.addEventListener('click', () => { goTo(+dot.dataset.dot); resetAuto(); });
   });
 
-  // 터치 스와이프 (모바일)
   let touchStartX = 0;
-  heroTrack.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-  heroTrack.addEventListener('touchend', e => {
+  track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
     const diff = touchStartX - e.changedTouches[0].clientX;
     if (Math.abs(diff) > 50) { goTo(diff > 0 ? current + 1 : current - 1); resetAuto(); }
   });
 
   startAuto();
-}
+}());
 
 /* ----------------------------------------------------------
-   CURATING SLIDER (메인 페이지 전용)
+   CURATING SLIDER (수동)
    ---------------------------------------------------------- */
-const curTrack = document.querySelector('.curating__track');
+(function () {
+  const curTrack   = document.querySelector('.curating__track');
+  if (!curTrack) return;
 
-if (curTrack) {
   const curTotal   = document.querySelectorAll('.curating__slide').length;
   const curCurrent = document.querySelector('.curating__current');
   let curIdx = 0;
@@ -137,47 +193,75 @@ if (curTrack) {
   document.querySelector('.curating__arrow--prev').addEventListener('click', () => curGoTo(curIdx - 1));
   document.querySelector('.curating__arrow--next').addEventListener('click', () => curGoTo(curIdx + 1));
 
-  // 모바일: 핫스팟 탭 시 툴팁 토글
-  document.querySelectorAll('.curating__hotspot').forEach(hotspot => {
-    // click: href="#" 기본 동작 항상 막기
-    hotspot.addEventListener('click', e => {
+  // 핫스팟: wrapper 단위로 mouseenter/leave + 딜레이 (dot→tooltip 이동 시 닫히지 않음)
+  document.querySelectorAll('.curating__hs-wrap').forEach(wrap => {
+    let leaveTimer;
+    const wraps = document.querySelectorAll('.curating__hs-wrap');
+
+    const show = () => {
+      clearTimeout(leaveTimer);
+      wraps.forEach(w => { if (w !== wrap) w.classList.remove('is-active'); });
+      wrap.classList.add('is-active');
+    };
+    const hide = () => {
+      leaveTimer = setTimeout(() => wrap.classList.remove('is-active'), 150);
+    };
+
+    wrap.addEventListener('mouseenter', show);
+    wrap.addEventListener('mouseleave', hide);
+
+    const tooltip = wrap.querySelector('.curating__hotspot-tooltip');
+    if (tooltip) {
+      tooltip.addEventListener('mouseenter', () => clearTimeout(leaveTimer));
+      tooltip.addEventListener('mouseleave', hide);
+    }
+
+    // 터치: 탭 토글
+    wrap.querySelector('.curating__hotspot').addEventListener('touchend', e => {
       e.preventDefault();
-      const isActive = hotspot.classList.contains('is-active');
-      document.querySelectorAll('.curating__hotspot').forEach(h => h.classList.remove('is-active'));
-      if (!isActive) hotspot.classList.add('is-active');
-    });
-    // touchend: 버블링 차단 → 슬라이더 touchend 도달 방지
-    hotspot.addEventListener('touchend', e => {
       e.stopPropagation();
+      const isActive = wrap.classList.contains('is-active');
+      wraps.forEach(w => w.classList.remove('is-active'));
+      if (!isActive) wrap.classList.add('is-active');
     });
   });
+
+  // 찜 버튼 토글
+  document.querySelectorAll('.tooltip__wish').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      btn.classList.toggle('is-wished');
+      btn.setAttribute('aria-label', btn.classList.contains('is-wished') ? '찜 해제' : '찜하기');
+    });
+  });
+
+  // 바깥 클릭 시 닫기
   document.addEventListener('click', e => {
-    if (!e.target.closest('.curating__hotspot')) {
-      document.querySelectorAll('.curating__hotspot').forEach(h => h.classList.remove('is-active'));
+    if (!e.target.closest('.curating__hs-wrap')) {
+      document.querySelectorAll('.curating__hs-wrap').forEach(w => w.classList.remove('is-active'));
     }
   });
 
-  // 터치 스와이프
   let curTouchX = 0;
   let curTouchY = 0;
   curTrack.addEventListener('touchstart', e => {
-    if (e.target.closest('.curating__hotspot')) return;
+    if (e.target.closest('.curating__hs-wrap')) return;
     curTouchX = e.touches[0].clientX;
     curTouchY = e.touches[0].clientY;
   }, { passive: true });
   curTrack.addEventListener('touchend', e => {
-    if (e.target.closest('.curating__hotspot')) return;
+    if (e.target.closest('.curating__hs-wrap')) return;
     const diffX = curTouchX - e.changedTouches[0].clientX;
     const diffY = curTouchY - e.changedTouches[0].clientY;
-    // 수평 이동이 수직 이동보다 크고 10px 이상일 때만 스와이프
     if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 10) {
       curGoTo(diffX > 0 ? curIdx + 1 : curIdx - 1);
     }
   });
-}
+}());
 
 /* ----------------------------------------------------------
-   COLLECTION SLIDER (메인 페이지 전용)
+   COLLECTION SLIDER
    ---------------------------------------------------------- */
 (function () {
   const viewport     = document.querySelector('.collection__slider-viewport');
@@ -250,25 +334,26 @@ document.querySelectorAll('.card__wish').forEach(btn => {
   });
 });
 
-
 /* ----------------------------------------------------------
    STORY FILTER (story.html) — 드롭다운 멀티셀렉트 AND 필터
    ---------------------------------------------------------- */
 (function () {
-  const toggle  = document.getElementById('storyFilterToggle');
-  const panel   = document.getElementById('storyFilterPanel');
-  const countEl = document.getElementById('storyFilterCount');
+  const toggle    = document.getElementById('storyFilterToggle');
+  const panel     = document.getElementById('storyFilterPanel');
+  const countEl   = document.getElementById('storyFilterCount');
   if (!toggle || !panel) return;
 
-  const cards      = panel.closest('.story-grid__inner').querySelectorAll('.story-card[data-type]');
+  const cards      = document.querySelectorAll('.story-card[data-type]');
   const checkboxes = panel.querySelectorAll('input[type="checkbox"]');
 
+  // 패널 열기/닫기
   toggle.addEventListener('click', () => {
     const isOpen = toggle.getAttribute('aria-expanded') === 'true';
     toggle.setAttribute('aria-expanded', !isOpen);
     panel.hidden = isOpen;
   });
 
+  // 바깥 클릭 시 닫기
   document.addEventListener('click', e => {
     if (!e.target.closest('#storyFilter')) {
       toggle.setAttribute('aria-expanded', 'false');
@@ -276,11 +361,13 @@ document.querySelectorAll('.card__wish').forEach(btn => {
     }
   });
 
+  // 필터 적용
   function applyFilter() {
     const checkedType = [...panel.querySelectorAll('input[data-group="type"]:checked')].map(c => c.value);
     const checkedArea = [...panel.querySelectorAll('input[data-group="area"]:checked')].map(c => c.value);
     const total = checkedType.length + checkedArea.length;
 
+    // 뱃지 업데이트
     countEl.textContent = total > 0 ? total : '';
 
     cards.forEach(card => {
@@ -292,3 +379,41 @@ document.querySelectorAll('.card__wish').forEach(btn => {
 
   checkboxes.forEach(cb => cb.addEventListener('change', applyFilter));
 }());
+
+/* ----------------------------------------------------------
+   TRANSLATE BUTTON: KO ↔ EN (임시 비활성화)
+   ---------------------------------------------------------- */
+/*
+const langBtn   = document.querySelector('.nav__lang');
+let   isEnglish = false;
+
+langBtn.addEventListener('click', () => {
+  // 위젯이 아직 초기화 안 됐을 수 있으므로 재시도
+  const tryTranslate = (attempt = 0) => {
+    const select = document.querySelector('.goog-te-combo');
+    if (!select && attempt < 10) {
+      setTimeout(() => tryTranslate(attempt + 1), 300);
+      return;
+    }
+    if (!select) return;
+
+    if (!isEnglish) {
+      select.value = 'en';
+      select.dispatchEvent(new Event('change'));
+      langBtn.textContent = 'EN';
+      isEnglish = true;
+    } else {
+      // 원문 복원
+      const restore = document.querySelector('.goog-te-menu-value') ||
+                      document.querySelector('#\:1\.restore');
+      if (restore) restore.click();
+      // fallback: value 초기화
+      select.value = '';
+      select.dispatchEvent(new Event('change'));
+      langBtn.textContent = 'KO';
+      isEnglish = false;
+    }
+  };
+  tryTranslate();
+});
+*/
