@@ -35,31 +35,45 @@
         <ul class="nav__list">
           <li><a href="index.html#shop"  class="nav__link">SHOP</a></li>
           <li><a href="story.html"       class="nav__link">STORY</a></li>
-          <li><a href="index.html#about" class="nav__link">ABOUT</a></li>
+          <li><a href="about.html"       class="nav__link">ABOUT</a></li>
           <li><a href="contact.html"     class="nav__link nav__link--active">CONTACT</a></li>
         </ul>
       </nav>
 
       <div class="nav__actions">
-        <a href="#login" class="nav__login">LOGIN</a>
+        <a href="login.html" class="nav__login">LOGIN</a>
         <button class="nav__icon-btn" aria-label="검색">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/>
           </svg>
         </button>
-        <button class="nav__icon-btn" aria-label="장바구니">
+        <a href="cart.html" class="nav__icon-btn" aria-label="장바구니">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
             <line x1="3" y1="6" x2="21" y2="6"/>
             <path d="M16 10a4 4 0 0 1-8 0"/>
           </svg>
-        </button>
+        </a>
         <button class="nav__lang" aria-label="언어 전환">KO</button>
       </div>
 
       <button class="nav__hamburger" aria-label="메뉴 열기" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
+
+      <!-- 검색바 오버레이 -->
+      <div class="nav__search-bar" aria-hidden="true"><div class="nav__search-inner">
+        <svg class="nav__search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/>
+        </svg>
+        <input class="nav__search-input" type="search" placeholder="검색어를 입력하세요" autocomplete="off" />
+        <button class="nav__search-close" aria-label="검색 닫기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
 
     </div>
   </header>
@@ -68,9 +82,9 @@
     <ul class="nav__drawer-list">
       <li><a href="index.html#shop"  class="nav__drawer-link">SHOP</a></li>
       <li><a href="story.html"       class="nav__drawer-link">STORY</a></li>
-      <li><a href="index.html#about" class="nav__drawer-link">ABOUT</a></li>
+      <li><a href="about.html"       class="nav__drawer-link">ABOUT</a></li>
       <li><a href="contact.html"     class="nav__drawer-link">CONTACT</a></li>
-      <li><a href="#login"           class="nav__drawer-link">LOGIN</a></li>
+      <li><a href="login.html"           class="nav__drawer-link">LOGIN</a></li>
     </ul>
   </div>
 
@@ -80,31 +94,14 @@
   <main class="contact-page">
     <div class="contact-page__inner">
 
-      <!-- 좌: 타이틀 + 연락처 정보 -->
+      <!-- 좌: 브랜드 + 연락처 정보 -->
       <div class="contact-page__left">
-        <p class="contact-page__label">CONTACT</p>
-        <h1 class="contact-page__heading">무엇이든<br>물어보세요</h1>
-        <p class="contact-page__sub">
-          제품 문의부터 쇼룸 방문 예약까지<br>편하게 연락해 주세요.
-        </p>
-
-        <div class="contact-info">
-          <div class="contact-info__row">
-            <p class="contact-info__label">Tel</p>
-            <p class="contact-info__value">02-000-0000</p>
-          </div>
-          <div class="contact-info__row">
-            <p class="contact-info__label">Email</p>
-            <p class="contact-info__value">hello@zazes.kr</p>
-          </div>
-          <div class="contact-info__row">
-            <p class="contact-info__label">Showroom</p>
-            <p class="contact-info__value">서울특별시 강남구<br>도산대로 000, ZAZES빌딩 3F</p>
-          </div>
-          <div class="contact-info__row">
-            <p class="contact-info__label">Hours</p>
-            <p class="contact-info__value">월–토 10:00–19:00<br>일요일 휴무</p>
-          </div>
+        <p class="contact-page__brand">ZAZES</p>
+        <hr class="contact-page__divider">
+        <div class="contact-page__info">
+          <p class="contact-page__info-line">02-000-0000 · hello@zazes.kr</p>
+          <p class="contact-page__info-line">서울특별시 강남구 도산대로 000, ZAZES Building 3F</p>
+          <p class="contact-page__info-line">Mon–Fri 10:00–19:00 · Sat-Sun Closed</p>
         </div>
       </div>
 
@@ -127,6 +124,12 @@
             </div>
           </div>
 
+          <div class="contact-form__field">
+            <label class="contact-form__label" for="subject">제목</label>
+            <input class="contact-form__input" type="text" id="subject" name="subject"
+                   placeholder="문의 제목을 입력해 주세요." required />
+          </div>
+
           <div class="contact-form__row">
             <div class="contact-form__field">
               <label class="contact-form__label" for="name">이름</label>
@@ -141,9 +144,31 @@
           </div>
 
           <div class="contact-form__field">
+            <label class="contact-form__label" for="email">이메일</label>
+            <input class="contact-form__input" type="email" id="email" name="email"
+                   placeholder="hello@email.com" autocomplete="email" />
+          </div>
+
+          <div class="contact-form__field">
             <label class="contact-form__label" for="message">문의 내용</label>
-            <textarea class="contact-form__textarea" id="message" name="message"
+            <textarea class="contact-form__textarea contact-form__textarea--lg" id="message" name="message"
                       placeholder="문의하실 내용을 자유롭게 작성해 주세요." required></textarea>
+          </div>
+
+          <div class="contact-form__field">
+            <label class="contact-form__label">첨부파일 <span class="contact-form__label-opt">(선택)</span></label>
+            <label class="contact-form__file-area" for="attachment">
+              <input class="contact-form__file-input" type="file" id="attachment" name="attachment" accept="image/*,.pdf">
+              <span class="contact-form__file-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </span>
+              <span class="contact-form__file-text">파일을 선택하거나 여기에 끌어다 놓으세요</span>
+              <span class="contact-form__file-hint">JPG, PNG, PDF / 최대 10MB</span>
+            </label>
           </div>
 
           <div class="contact-form__footer">

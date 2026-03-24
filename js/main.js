@@ -47,6 +47,46 @@ window.addEventListener('scroll', () => {
 });
 
 /* ----------------------------------------------------------
+   NAV: 검색창 (전체 바 전환)
+   ---------------------------------------------------------- */
+(function () {
+  const nav        = document.querySelector('.nav');
+  const searchBtn  = document.querySelector('.nav__icon-btn[aria-label="검색"]');
+  const searchBar  = document.querySelector('.nav__search-bar');
+  const searchInput = document.querySelector('.nav__search-input');
+  const searchClose = document.querySelector('.nav__search-close');
+  if (!searchBtn || !searchBar) return;
+
+  function openSearch() {
+    nav.classList.add('is-search');
+    searchBar.setAttribute('aria-hidden', 'false');
+    // transition 끝난 후 focus
+    setTimeout(() => searchInput.focus(), 180);
+  }
+
+  function closeSearch() {
+    nav.classList.remove('is-search');
+    searchBar.setAttribute('aria-hidden', 'true');
+    searchInput.value = '';
+  }
+
+  searchBtn.addEventListener('click', e => { e.stopPropagation(); openSearch(); });
+  searchClose.addEventListener('click', closeSearch);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeSearch();
+  });
+
+  document.addEventListener('click', e => {
+    if (nav.classList.contains('is-search') &&
+        !e.target.closest('.nav__search-bar') &&
+        !e.target.closest('.nav__icon-btn[aria-label="검색"]')) {
+      closeSearch();
+    }
+  });
+}());
+
+/* ----------------------------------------------------------
    NAV: 햄버거 토글
    ---------------------------------------------------------- */
 const hamburger = document.querySelector('.nav__hamburger');
@@ -82,16 +122,33 @@ drawer.querySelectorAll('.nav__drawer-link').forEach(link => {
   let current  = 0;
   let autoTimer;
 
+  const FADE_OUT_MS = 900;
+
   function goTo(index) {
+    const prevIdx = current;
     current = (index + total) % total;
-    slides.forEach(s => s.classList.remove('is-active'));
-    slides[current].classList.add('is-active');
+
+    // 도트 즉시 업데이트
     dots.forEach(d => d.classList.remove('is-active'));
     dots[current].classList.add('is-active');
+
+    // 다음 슬라이드를 아래 레이어에 즉시 노출 (빈 배경 차단)
+    slides[current].classList.add('is-next');
+
+    // 현재 슬라이드 최상위에서 fade out
+    slides[prevIdx].classList.add('is-leaving');
+    slides[prevIdx].classList.remove('is-active');
+
+    // fade out 완료 후 상태 정리
+    setTimeout(() => {
+      slides[prevIdx].classList.remove('is-leaving');
+      slides[current].classList.remove('is-next');
+      slides[current].classList.add('is-active');
+    }, FADE_OUT_MS);
   }
 
   function startAuto() {
-    autoTimer = setInterval(() => goTo(current + 1), 5000);
+    autoTimer = setInterval(() => goTo(current + 1), 7000);
   }
 
   function resetAuto() {
@@ -136,31 +193,65 @@ drawer.querySelectorAll('.nav__drawer-link').forEach(link => {
   document.querySelector('.curating__arrow--prev').addEventListener('click', () => curGoTo(curIdx - 1));
   document.querySelector('.curating__arrow--next').addEventListener('click', () => curGoTo(curIdx + 1));
 
-  document.querySelectorAll('.curating__hotspot').forEach(hotspot => {
-    hotspot.addEventListener('click', e => {
+  // 핫스팟: wrapper 단위로 mouseenter/leave + 딜레이 (dot→tooltip 이동 시 닫히지 않음)
+  document.querySelectorAll('.curating__hs-wrap').forEach(wrap => {
+    let leaveTimer;
+    const wraps = document.querySelectorAll('.curating__hs-wrap');
+
+    const show = () => {
+      clearTimeout(leaveTimer);
+      wraps.forEach(w => { if (w !== wrap) w.classList.remove('is-active'); });
+      wrap.classList.add('is-active');
+    };
+    const hide = () => {
+      leaveTimer = setTimeout(() => wrap.classList.remove('is-active'), 150);
+    };
+
+    wrap.addEventListener('mouseenter', show);
+    wrap.addEventListener('mouseleave', hide);
+
+    const tooltip = wrap.querySelector('.curating__hotspot-tooltip');
+    if (tooltip) {
+      tooltip.addEventListener('mouseenter', () => clearTimeout(leaveTimer));
+      tooltip.addEventListener('mouseleave', hide);
+    }
+
+    // 터치: 탭 토글
+    wrap.querySelector('.curating__hotspot').addEventListener('touchend', e => {
       e.preventDefault();
-      const isActive = hotspot.classList.contains('is-active');
-      document.querySelectorAll('.curating__hotspot').forEach(h => h.classList.remove('is-active'));
-      if (!isActive) hotspot.classList.add('is-active');
+      e.stopPropagation();
+      const isActive = wrap.classList.contains('is-active');
+      wraps.forEach(w => w.classList.remove('is-active'));
+      if (!isActive) wrap.classList.add('is-active');
     });
-    hotspot.addEventListener('touchend', e => { e.stopPropagation(); });
   });
 
+  // 찜 버튼 토글
+  document.querySelectorAll('.tooltip__wish').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      btn.classList.toggle('is-wished');
+      btn.setAttribute('aria-label', btn.classList.contains('is-wished') ? '찜 해제' : '찜하기');
+    });
+  });
+
+  // 바깥 클릭 시 닫기
   document.addEventListener('click', e => {
-    if (!e.target.closest('.curating__hotspot')) {
-      document.querySelectorAll('.curating__hotspot').forEach(h => h.classList.remove('is-active'));
+    if (!e.target.closest('.curating__hs-wrap')) {
+      document.querySelectorAll('.curating__hs-wrap').forEach(w => w.classList.remove('is-active'));
     }
   });
 
   let curTouchX = 0;
   let curTouchY = 0;
   curTrack.addEventListener('touchstart', e => {
-    if (e.target.closest('.curating__hotspot')) return;
+    if (e.target.closest('.curating__hs-wrap')) return;
     curTouchX = e.touches[0].clientX;
     curTouchY = e.touches[0].clientY;
   }, { passive: true });
   curTrack.addEventListener('touchend', e => {
-    if (e.target.closest('.curating__hotspot')) return;
+    if (e.target.closest('.curating__hs-wrap')) return;
     const diffX = curTouchX - e.changedTouches[0].clientX;
     const diffY = curTouchY - e.changedTouches[0].clientY;
     if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 10) {
