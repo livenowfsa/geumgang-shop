@@ -108,7 +108,7 @@
 
         <article class="card">
           <div class="card__media">
-            <a href="#" class="card__img-wrap">
+            <a href="/layout/basic/product.html" class="card__img-wrap">
               <div class="card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-sofa-01.jpg"></div>
             </a>
             <button class="card__wish" aria-label="찜하기">
@@ -117,16 +117,16 @@
               </svg>
             </button>
           </div>
-          <div class="card__body">
+          <a href="/layout/basic/product.html" class="card__body">
             <p class="card__brand">ZAZES</p>
             <p class="card__name">소파 — 3인용 패브릭</p>
             <p class="card__price">2,890,000원</p>
-          </div>
+          </a>
         </article>
 
         <article class="card">
           <div class="card__media">
-            <a href="#" class="card__img-wrap">
+            <a href="/layout/basic/product.html" class="card__img-wrap">
               <div class="card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-dining-01.jpg"></div>
             </a>
             <button class="card__wish" aria-label="찜하기">
@@ -135,16 +135,16 @@
               </svg>
             </button>
           </div>
-          <div class="card__body">
+          <a href="/layout/basic/product.html" class="card__body">
             <p class="card__brand">ZAZES</p>
             <p class="card__name">다이닝 테이블 — 오크</p>
             <p class="card__price">1,450,000원</p>
-          </div>
+          </a>
         </article>
 
         <article class="card">
           <div class="card__media">
-            <a href="#" class="card__img-wrap">
+            <a href="/layout/basic/product.html" class="card__img-wrap">
               <div class="card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-chair-01.jpg"></div>
             </a>
             <button class="card__wish" aria-label="찜하기">
@@ -153,16 +153,16 @@
               </svg>
             </button>
           </div>
-          <div class="card__body">
+          <a href="/layout/basic/product.html" class="card__body">
             <p class="card__brand">ZAZES</p>
             <p class="card__name">암체어 — 가죽</p>
             <p class="card__price">980,000원</p>
-          </div>
+          </a>
         </article>
 
         <article class="card">
           <div class="card__media">
-            <a href="#" class="card__img-wrap">
+            <a href="/layout/basic/product.html" class="card__img-wrap">
               <div class="card__img" data-bg="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-table-01.jpg"></div>
             </a>
             <button class="card__wish" aria-label="찜하기">
@@ -171,11 +171,11 @@
               </svg>
             </button>
           </div>
-          <div class="card__body">
+          <a href="/layout/basic/product.html" class="card__body">
             <p class="card__brand">ZAZES</p>
             <p class="card__name">사이드 테이블 — 월넛</p>
             <p class="card__price">380,000원</p>
-          </div>
+          </a>
         </article>
 
       </div>
@@ -193,7 +193,7 @@
     <div class="story-banner__content">
       <p class="story-banner__label">ZAZES STORY</p>
       <h2 class="story-banner__heading">좋은 가구는<br>오래된 친구처럼<br>곁에 남습니다</h2>
-      <a href="/layout/basic/html/story.html" class="story-banner__btn">더 알아보기</a>
+      <a href="/layout/basic/story.html" class="story-banner__btn">더 알아보기</a>
     </div>
   </section>
 
@@ -249,7 +249,15 @@
       <h2 class="curating__title">ZAZES CURATING</h2>
     </div>
 
-    <div class="curating__viewport">
+    <div class="curating__body">
+
+      <button class="curating__arrow curating__arrow--prev" aria-label="이전">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+
+      <div class="curating__viewport">
 
       <div class="curating__track">
 
@@ -259,24 +267,34 @@
             <p class="curating__label">Living Room</p>
             <p class="curating__desc">빛과 그림자가 만나는 거실</p>
           </div>
-          <a href="#" class="curating__hotspot" style="--hs-x:28%;--hs-y:42%;" aria-label="소파 상품 보기">
-            <span class="curating__hotspot-dot"></span>
-            <div class="curating__hotspot-tooltip">
-              <p class="tooltip__brand">ZAZES</p>
+          <div class="curating__hs-wrap" style="--hs-x:28%;--hs-y:42%;">
+            <a href="#" class="curating__hotspot" aria-label="소파 상품 보기">
+              <span class="curating__hotspot-dot"></span>
+            </a>
+            <a href="/layout/basic/product.html" class="curating__hotspot-tooltip">
+              <button class="tooltip__wish" aria-label="찜하기">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <div class="tooltip__img"><img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/hotspot-01.png" class="tooltip__img-el" alt=""></div>
               <p class="tooltip__name">소파 — 3인용 패브릭</p>
               <p class="tooltip__price">2,890,000원</p>
               <p class="tooltip__cta">자세히 보기 →</p>
-            </div>
-          </a>
-          <a href="#" class="curating__hotspot" style="--hs-x:58%;--hs-y:32%;" aria-label="조명 상품 보기">
-            <span class="curating__hotspot-dot"></span>
-            <div class="curating__hotspot-tooltip">
-              <p class="tooltip__brand">ZAZES</p>
+            </a>
+          </div>
+          <div class="curating__hs-wrap" style="--hs-x:58%;--hs-y:32%;">
+            <a href="#" class="curating__hotspot" aria-label="조명 상품 보기">
+              <span class="curating__hotspot-dot"></span>
+            </a>
+            <a href="/layout/basic/product.html" class="curating__hotspot-tooltip">
+              <button class="tooltip__wish" aria-label="찜하기">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <div class="tooltip__img"><img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/hotspot-02.png" class="tooltip__img-el" alt=""></div>
               <p class="tooltip__name">플로어 조명</p>
               <p class="tooltip__price">890,000원</p>
               <p class="tooltip__cta">자세히 보기 →</p>
-            </div>
-          </a>
+            </a>
+          </div>
         </div>
 
         <div class="curating__slide" style="--cur-bg:#3c3830;">
@@ -285,24 +303,34 @@
             <p class="curating__label">Dining Room</p>
             <p class="curating__desc">함께하는 자리의 품격</p>
           </div>
-          <a href="#" class="curating__hotspot" style="--hs-x:38%;--hs-y:48%;" aria-label="다이닝 테이블 상품 보기">
-            <span class="curating__hotspot-dot"></span>
-            <div class="curating__hotspot-tooltip">
-              <p class="tooltip__brand">ZAZES</p>
+          <div class="curating__hs-wrap" style="--hs-x:38%;--hs-y:48%;">
+            <a href="#" class="curating__hotspot" aria-label="다이닝 테이블 상품 보기">
+              <span class="curating__hotspot-dot"></span>
+            </a>
+            <a href="/layout/basic/product.html" class="curating__hotspot-tooltip">
+              <button class="tooltip__wish" aria-label="찜하기">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <div class="tooltip__img"><img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/hotspot-03.png" class="tooltip__img-el" alt=""></div>
               <p class="tooltip__name">다이닝 테이블 — 6인용</p>
               <p class="tooltip__price">3,200,000원</p>
               <p class="tooltip__cta">자세히 보기 →</p>
-            </div>
-          </a>
-          <a href="#" class="curating__hotspot" style="--hs-x:62%;--hs-y:38%;" aria-label="의자 상품 보기">
-            <span class="curating__hotspot-dot"></span>
-            <div class="curating__hotspot-tooltip">
-              <p class="tooltip__brand">ZAZES</p>
+            </a>
+          </div>
+          <div class="curating__hs-wrap" style="--hs-x:62%;--hs-y:38%;">
+            <a href="#" class="curating__hotspot" aria-label="의자 상품 보기">
+              <span class="curating__hotspot-dot"></span>
+            </a>
+            <a href="/layout/basic/product.html" class="curating__hotspot-tooltip">
+              <button class="tooltip__wish" aria-label="찜하기">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <div class="tooltip__img"><img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/hotspot-01.png" class="tooltip__img-el" alt=""></div>
               <p class="tooltip__name">다이닝 체어</p>
               <p class="tooltip__price">620,000원</p>
               <p class="tooltip__cta">자세히 보기 →</p>
-            </div>
-          </a>
+            </a>
+          </div>
         </div>
 
         <div class="curating__slide" style="--cur-bg:#28282a;">
@@ -311,40 +339,38 @@
             <p class="curating__label">Bedroom</p>
             <p class="curating__desc">깊은 고요, 완전한 휴식</p>
           </div>
-          <a href="#" class="curating__hotspot" style="--hs-x:22%;--hs-y:52%;" aria-label="침대 상품 보기">
-            <span class="curating__hotspot-dot"></span>
-            <div class="curating__hotspot-tooltip">
-              <p class="tooltip__brand">ZAZES</p>
+          <div class="curating__hs-wrap" style="--hs-x:22%;--hs-y:52%;">
+            <a href="#" class="curating__hotspot" aria-label="침대 상품 보기">
+              <span class="curating__hotspot-dot"></span>
+            </a>
+            <a href="/layout/basic/product.html" class="curating__hotspot-tooltip">
+              <button class="tooltip__wish" aria-label="찜하기">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <div class="tooltip__img"><img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/hotspot-02.png" class="tooltip__img-el" alt=""></div>
               <p class="tooltip__name">침대 — 퀸 사이즈</p>
               <p class="tooltip__price">4,500,000원</p>
               <p class="tooltip__cta">자세히 보기 →</p>
-            </div>
-          </a>
-          <a href="#" class="curating__hotspot" style="--hs-x:68%;--hs-y:40%;" aria-label="사이드 테이블 상품 보기">
-            <span class="curating__hotspot-dot"></span>
-            <div class="curating__hotspot-tooltip">
-              <p class="tooltip__brand">ZAZES</p>
+            </a>
+          </div>
+          <div class="curating__hs-wrap" style="--hs-x:68%;--hs-y:40%;">
+            <a href="#" class="curating__hotspot" aria-label="사이드 테이블 상품 보기">
+              <span class="curating__hotspot-dot"></span>
+            </a>
+            <a href="/layout/basic/product.html" class="curating__hotspot-tooltip">
+              <button class="tooltip__wish" aria-label="찜하기">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <div class="tooltip__img"><img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/hotspot-03.png" class="tooltip__img-el" alt=""></div>
               <p class="tooltip__name">사이드 테이블</p>
               <p class="tooltip__price">480,000원</p>
               <p class="tooltip__cta">자세히 보기 →</p>
-            </div>
-          </a>
+            </a>
+          </div>
         </div>
 
       </div>
 
-
-      <!-- 화살표 -->
-      <button class="curating__arrow curating__arrow--prev" aria-label="이전">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <polyline points="15 18 9 12 15 6"/>
-        </svg>
-      </button>
-      <button class="curating__arrow curating__arrow--next" aria-label="다음">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <polyline points="9 18 15 12 9 6"/>
-        </svg>
-      </button>
 
       <!-- 슬라이드 카운터 -->
       <div class="curating__counter">
@@ -353,7 +379,15 @@
         <span class="curating__total">03</span>
       </div>
 
-    </div>
+      </div><!-- /curating__viewport -->
+
+      <button class="curating__arrow curating__arrow--next" aria-label="다음">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+
+    </div><!-- /curating__body -->
 
   </section>
 
