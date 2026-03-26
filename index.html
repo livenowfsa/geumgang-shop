@@ -4,10 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZAZES</title>
-  <!-- 한글 폰트: SUIT -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=SUIT:wght@200;300&display=swap" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/main.css" />
   <link rel="preload" as="image" href="images/hero-01.jpg" fetchpriority="high" />
@@ -65,7 +61,13 @@
             <path d="M16 10a4 4 0 0 1-8 0"/>
           </svg>
         </a>
-        <button class="nav__lang" aria-label="언어 전환">KO</button>
+        <button class="nav__lang" aria-label="언어 전환">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </button>
       </div>
 
       <!-- 햄버거 (모바일) -->
@@ -188,6 +190,7 @@
 
     <div class="collection__header">
       <h2 class="collection__title">ZAZES COLLECTION</h2>
+      <a href="#" class="collection__more">더 알아보기</a>
     </div>
 
     <div class="collection__body">
