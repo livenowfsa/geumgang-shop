@@ -980,6 +980,7 @@ input[type="search"]::-ms-clear {
 
 .curating__label {
   font-size: var(--font-size-caption);
+  font-weight: 100;
   letter-spacing: var(--letter-spacing-caption);
   text-transform: uppercase;
   margin-bottom: var(--spacing-xs);
@@ -1018,9 +1019,12 @@ input[type="search"]::-ms-clear {
   gap: 6px;
   color: #ffffff;
   font-size: var(--font-size-caption);
+  font-weight: 200;
   letter-spacing: var(--letter-spacing-caption);
   opacity: 0.7;
 }
+
+.curating__counter * { font-weight: 200; }
 
 .curating__sep { opacity: 0.4; }
 
