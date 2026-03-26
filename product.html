@@ -151,8 +151,6 @@
         <h2 class="pdp-info__name">루나 라운지 체어</h2>
         <p class="pdp-info__price">1,290,000원</p>
 
-        <hr class="pdp-info__divider" />
-
         <!-- 색상 옵션 -->
         <div class="pdp-option">
           <p class="pdp-option__label">COLOR</p>
@@ -174,9 +172,15 @@
         </div>
 
         <!-- 구매 버튼 -->
-        <button class="pdp-buy-btn" type="button">구매하기</button>
-
-        <hr class="pdp-info__divider" />
+        <div class="pdp-buy-group">
+          <button class="pdp-buy-btn pdp-buy-btn--primary" type="button">구매하기</button>
+          <button class="pdp-buy-btn pdp-buy-btn--cart" type="button">장바구니</button>
+          <button class="pdp-buy-btn pdp-buy-btn--wish" type="button" aria-label="찜하기">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+        </div>
 
         <!-- 간략 설명 -->
         <p class="pdp-info__desc">
@@ -185,52 +189,29 @@
           어떤 공간에도 조화롭게 어우러지는 조용한 존재감을 지닙니다.
         </p>
 
-        <!-- 아코디언 -->
-        <div class="pdp-accordion">
-
-          <div class="pdp-accordion__item">
-            <button class="pdp-accordion__trigger" aria-expanded="false">
-              <span>배송안내</span>
-              <svg class="pdp-accordion__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                <polyline points="6 9 12 15 18 9"/>
-              </svg>
-            </button>
-            <div class="pdp-accordion__body" hidden>
-              <p>주문 확인 후 영업일 기준 3–5일 이내 출고됩니다.</p>
-              <p>도서산간 지역은 추가 배송비가 발생할 수 있습니다.</p>
-              <p>배송 전 담당자가 별도 연락 후 일정을 조율합니다.</p>
-            </div>
+        <!-- 상세 정보 -->
+        <div class="pdp-info-sections">
+          <div class="pdp-info-section">
+            <p class="pdp-info-section__title">제품관리정보</p>
+            <p class="pdp-info-section__body">부드러운 천으로 가볍게 닦아 주세요. 직사광선 및 과습한 환경을 피해 보관하세요.</p>
           </div>
-
-          <div class="pdp-accordion__item">
-            <button class="pdp-accordion__trigger" aria-expanded="false">
-              <span>반품·교환</span>
-              <svg class="pdp-accordion__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                <polyline points="6 9 12 15 18 9"/>
-              </svg>
-            </button>
-            <div class="pdp-accordion__body" hidden>
-              <p>수령일로부터 7일 이내 미사용·미개봉 상품에 한해 반품·교환이 가능합니다.</p>
-              <p>고객 변심으로 인한 반품 시 왕복 배송비가 고객 부담입니다.</p>
-              <p>제품 불량 또는 오배송의 경우 ZAZES에서 배송비 전액을 부담합니다.</p>
-            </div>
+          <div class="pdp-info-section">
+            <p class="pdp-info-section__title">배송정보</p>
+            <p class="pdp-info-section__body">주문 확인 후 영업일 기준 3–5일 이내 출고됩니다. 도서산간 지역은 추가 배송비가 발생할 수 있습니다. 배송 전 담당자가 별도 연락 후 일정을 조율합니다.</p>
           </div>
-
-          <div class="pdp-accordion__item">
-            <button class="pdp-accordion__trigger" aria-expanded="false">
-              <span>제품문의</span>
-              <svg class="pdp-accordion__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                <polyline points="6 9 12 15 18 9"/>
-              </svg>
-            </button>
-            <div class="pdp-accordion__body" hidden>
-              <p>제품에 관한 궁금한 사항은 <a href="contact.html">문의 페이지</a>를 이용해 주세요.</p>
-              <p>Tel: 02-000-0000 / hello@zazes.kr</p>
-              <p>운영 시간: 월–토 10:00–19:00 (일 휴무)</p>
-            </div>
+          <div class="pdp-info-section">
+            <p class="pdp-info-section__title">교환 및 반품정보</p>
+            <p class="pdp-info-section__body">수령일로부터 7일 이내 미사용·미개봉 상품에 한해 반품·교환이 가능합니다. 고객 변심으로 인한 반품 시 왕복 배송비가 고객 부담입니다.</p>
           </div>
-
-        </div><!-- /pdp-accordion -->
+          <div class="pdp-info-section">
+            <p class="pdp-info-section__title">고객확인사항</p>
+            <p class="pdp-info-section__body">본 제품은 주문 제작 상품으로 취소 및 환불이 제한될 수 있습니다. 색상은 모니터 환경에 따라 다소 차이가 있을 수 있습니다.</p>
+          </div>
+          <div class="pdp-info-section">
+            <p class="pdp-info-section__title">상품고시정보</p>
+            <p class="pdp-info-section__body">품명: 루나 라운지 체어 / 소재: 울 블렌드 패브릭, 화이트 오크 원목 / KC 인증: 안전확인 인증 취득 제품</p>
+          </div>
+        </div>
 
       </div><!-- /pdp-info -->
 
@@ -238,7 +219,30 @@
   </section>
 
   <!-- ======================================================
-       SECTION 2 — 공간 적용 사례 (풀와이드)
+       SECTION 2 — 상세 이미지 (풀와이드 세로 나열)
+  ======================================================= -->
+  <section class="pdp-detail">
+    <div class="pdp-detail__images">
+      <img src="images/product-detail-01.jpg" alt="상품 상세 이미지 1" class="pdp-detail__img" />
+      <img src="images/product-detail-02.jpg" alt="상품 상세 이미지 2" class="pdp-detail__img" />
+    </div>
+    <div class="pdp-spec">
+      <h3 class="pdp-spec__title">SPECIFICATIONS</h3>
+      <table class="pdp-spec__table">
+        <tbody>
+          <tr><th>소재</th><td>시트: 울 블렌드 패브릭 / 프레임: 화이트 오크 원목</td></tr>
+          <tr><th>크기</th><td>W 760 × D 820 × H 740 mm / 좌면고 390 mm</td></tr>
+          <tr><th>색상</th><td>오트밀 / 차콜 / 테라코타</td></tr>
+          <tr><th>무게</th><td>약 14 kg</td></tr>
+          <tr><th>원산지</th><td>대한민국</td></tr>
+          <tr><th>KC 인증</th><td>KC 안전확인 인증 취득 제품</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       SECTION 3 — 공간 사진 (풀와이드 가로형)
   ======================================================= -->
   <section class="pdp-scene">
     <div class="pdp-scene__img-wrap">
@@ -251,123 +255,54 @@
   </section>
 
   <!-- ======================================================
-       SECTION 3 — 상품 상세 + 스펙
-  ======================================================= -->
-  <section class="pdp-detail">
-
-    <!-- 상세 이미지 풀와이드 나열 -->
-    <div class="pdp-detail__images">
-      <img src="images/product-detail-01.jpg" alt="상품 상세 이미지 1" class="pdp-detail__img" />
-      <img src="images/product-detail-02.jpg" alt="상품 상세 이미지 2" class="pdp-detail__img" />
-    </div>
-
-    <!-- 스펙 테이블 -->
-    <div class="pdp-spec">
-      <h3 class="pdp-spec__title">SPECIFICATIONS</h3>
-      <table class="pdp-spec__table">
-        <tbody>
-          <tr>
-            <th>소재</th>
-            <td>시트: 울 블렌드 패브릭 / 프레임: 화이트 오크 원목</td>
-          </tr>
-          <tr>
-            <th>크기</th>
-            <td>W 760 × D 820 × H 740 mm / 좌면고 390 mm</td>
-          </tr>
-          <tr>
-            <th>색상</th>
-            <td>오트밀 / 차콜 / 테라코타</td>
-          </tr>
-          <tr>
-            <th>무게</th>
-            <td>약 14 kg</td>
-          </tr>
-          <tr>
-            <th>원산지</th>
-            <td>대한민국</td>
-          </tr>
-          <tr>
-            <th>KC 인증</th>
-            <td>KC 안전확인 인증 취득 제품</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-  </section>
-
-  <!-- ======================================================
-       SECTION 4 — 추천 상품 슬라이드
+       SECTION 4 — 추천 상품
   ======================================================= -->
   <section class="pdp-rec">
     <div class="pdp-rec__inner">
-
-      <!-- 비슷한 제품 -->
       <div class="pdp-rec__block">
-        <h3 class="pdp-rec__heading">비슷한 제품</h3>
+        <h3 class="pdp-rec__heading">In the Same Mood</h3>
         <div class="pdp-rec__track-wrap">
           <div class="pdp-rec__track">
 
-            <article class="card">
+            <article class="card pdp-rec__card">
               <div class="card__img-wrap">
                 <div class="card__img" style="background-image:url('images/product-rec-01.jpg')"></div>
-                <button class="card__wish" aria-label="찜하기">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                </button>
               </div>
               <div class="card__body">
-                <p class="card__brand">ZAZES</p>
                 <p class="card__name">노르드 암체어</p>
-                <p class="card__price">980,000원</p>
               </div>
             </article>
 
-            <article class="card">
+            <article class="card pdp-rec__card">
               <div class="card__img-wrap">
                 <div class="card__img" style="background-image:url('images/product-rec-02.jpg')"></div>
-                <button class="card__wish" aria-label="찜하기">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                </button>
               </div>
               <div class="card__body">
-                <p class="card__brand">ZAZES</p>
                 <p class="card__name">베이직 리딩 체어</p>
-                <p class="card__price">870,000원</p>
               </div>
             </article>
 
-            <article class="card">
+            <article class="card pdp-rec__card">
               <div class="card__img-wrap">
                 <div class="card__img" style="background-image:url('images/product-rec-03.jpg')"></div>
-                <button class="card__wish" aria-label="찜하기">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                </button>
               </div>
               <div class="card__body">
-                <p class="card__brand">ZAZES</p>
                 <p class="card__name">핀 라운지 체어</p>
-                <p class="card__price">1,150,000원</p>
               </div>
             </article>
 
-            <article class="card">
+            <article class="card pdp-rec__card">
               <div class="card__img-wrap">
                 <div class="card__img" style="background-image:url('images/product-rec-04.jpg')"></div>
-                <button class="card__wish" aria-label="찜하기">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                </button>
               </div>
               <div class="card__body">
-                <p class="card__brand">ZAZES</p>
                 <p class="card__name">폼 오토만</p>
-                <p class="card__price">560,000원</p>
               </div>
             </article>
 
           </div>
         </div>
       </div>
-
     </div>
   </section>
 

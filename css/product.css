@@ -1,6 +1,5 @@
 /* ============================================================
    product.css — 상품 상세 페이지 전용 스타일
-   Tone ref: BoConcept — generous whitespace, minimal, image-first
    ============================================================ */
 
 /* ============================================================
@@ -8,6 +7,7 @@
    ============================================================ */
 .pdp-breadcrumb {
   padding: 1.25rem var(--spacing-section-x) 0;
+  margin-top: 80px;
 }
 
 .pdp-breadcrumb__list {
@@ -50,12 +50,12 @@
    SECTION 1 — 2단 레이아웃
    ============================================================ */
 .pdp-main {
-  padding: var(--spacing-lg) var(--spacing-section-x) var(--spacing-section-y);
+  padding: var(--spacing-lg) clamp(3rem, 8vw, 10rem) var(--spacing-section-y);
 }
 
 .pdp-main__inner {
   display: grid;
-  grid-template-columns: 55fr 45fr;
+  grid-template-columns: 52fr 48fr;
   gap: clamp(2.5rem, 5vw, 5rem);
   align-items: start;
 }
@@ -122,44 +122,39 @@
   letter-spacing: var(--letter-spacing-section-title);
   color: var(--color-text);
   text-transform: uppercase;
-  margin-bottom: 0.625rem;
+  margin-bottom: 0.5rem;
 }
 
 .pdp-info__name {
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
   font-weight: var(--font-weight-light);
   letter-spacing: var(--letter-spacing-heading);
-  line-height: var(--line-height-heading);
+  line-height: 1.35;
   color: var(--color-text);
-  margin-bottom: 0.875rem;
+  margin-bottom: 0.75rem;
 }
 
 .pdp-info__price {
-  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-body);
   color: var(--color-text);
-}
-
-.pdp-info__divider {
-  border: none;
-  border-top: var(--border-width) solid var(--color-border);
-  margin: 1.75rem 0;
+  margin-bottom: 1.5rem;
 }
 
 .pdp-info__desc {
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-light);
-  line-height: var(--line-height-body);
+  line-height: 1.75;
   letter-spacing: var(--letter-spacing-korean-sm);
   color: var(--color-text);
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 
 /* --- 색상 옵션 --- */
 .pdp-option {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
 }
 
 .pdp-option__label {
@@ -190,9 +185,7 @@
   transition: border-color var(--transition-base), background var(--transition-base), color var(--transition-base);
 }
 
-.pdp-option__btn:hover {
-  border-color: var(--color-primary);
-}
+.pdp-option__btn:hover { border-color: var(--color-primary); }
 
 .pdp-option__btn.is-selected {
   border-color: var(--color-primary);
@@ -203,7 +196,7 @@
 
 /* --- 수량 --- */
 .pdp-qty {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
 }
 
 .pdp-qty__label {
@@ -253,13 +246,15 @@
 }
 
 
-/* --- 구매 버튼 --- */
+/* --- 구매 버튼 그룹 --- */
+.pdp-buy-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
 .pdp-buy-btn {
-  width: 100%;
-  padding: 1rem;
-  background: var(--color-primary);
-  color: #fff;
-  border: none;
+  height: 52px;
   border-radius: var(--button-radius);
   font-family: var(--font-family-sans);
   font-size: var(--font-size-small);
@@ -267,139 +262,87 @@
   letter-spacing: var(--letter-spacing-section-title);
   text-transform: uppercase;
   cursor: pointer;
-  transition: background var(--transition-base);
-  margin-bottom: 1.75rem;
-}
-
-.pdp-buy-btn:hover { background: #333; }
-
-
-/* --- 아코디언 --- */
-.pdp-accordion {
-  border-top: var(--border-width) solid var(--color-border);
-}
-
-.pdp-accordion__item {
-  border-bottom: var(--border-width) solid var(--color-border);
-}
-
-.pdp-accordion__trigger {
-  width: 100%;
+  transition: background var(--transition-base), border-color var(--transition-base);
+  border: var(--border-width) solid transparent;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 1.125rem 0;
+  justify-content: center;
+}
+
+.pdp-buy-btn--primary {
+  flex: 1;
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+.pdp-buy-btn--primary:hover { background: #333; border-color: #333; }
+
+.pdp-buy-btn--cart {
+  flex: 0 0 auto;
+  padding: 0 1.25rem;
   background: transparent;
-  border: none;
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-regular);
-  letter-spacing: var(--letter-spacing-caption);
   color: var(--color-text);
-  text-transform: uppercase;
-  cursor: pointer;
-  text-align: left;
+  border-color: var(--color-border);
 }
 
-.pdp-accordion__icon {
-  flex-shrink: 0;
-  transition: transform var(--transition-base);
-}
+.pdp-buy-btn--cart:hover { border-color: var(--color-primary); }
 
-.pdp-accordion__trigger[aria-expanded="true"] .pdp-accordion__icon {
-  transform: rotate(180deg);
-}
-
-.pdp-accordion__body {
-  padding-bottom: 1.25rem;
-}
-
-.pdp-accordion__body p {
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-light);
-  line-height: var(--line-height-body);
-  letter-spacing: var(--letter-spacing-korean-sm);
+.pdp-buy-btn--wish {
+  flex: 0 0 52px;
+  background: transparent;
   color: var(--color-text);
-  margin-bottom: 0.375rem;
+  border-color: var(--color-border);
 }
 
-.pdp-accordion__body p:last-child { margin-bottom: 0; }
-
-.pdp-accordion__body a {
-  color: var(--color-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
+.pdp-buy-btn--wish:hover { border-color: var(--color-primary); }
+.pdp-buy-btn--wish.is-wished { color: #e05; border-color: #e05; }
+.pdp-buy-btn--wish.is-wished svg { fill: #e05; }
 
 
-/* ============================================================
-   SECTION 2 — 공간 적용 사례
-   ============================================================ */
-.pdp-scene {
-  margin-top: var(--spacing-section-y);
-}
-
-.pdp-scene__img-wrap {
-  width: 100%;
-  aspect-ratio: 16 / 7;
-  overflow: hidden;
-  background: var(--color-border-light);
-}
-
-.pdp-scene__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.pdp-scene__caption {
+/* --- 정보 섹션 (바로 노출) --- */
+.pdp-info-sections {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 1.25rem var(--spacing-section-x);
-  background: #E8E6E2;
-  border-bottom: var(--border-width) solid var(--color-border-light);
+  flex-direction: column;
+  gap: 1rem;
+  border-top: var(--border-width) solid var(--color-border-light);
+  padding-top: 1.25rem;
 }
 
-.pdp-scene__caption-text {
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-light);
-  letter-spacing: var(--letter-spacing-korean-sm);
-  color: var(--color-text);
-}
-
-.pdp-scene__caption-link {
+.pdp-info-section__title {
   font-size: var(--font-size-caption);
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-caption);
   color: var(--color-text);
-  text-decoration: none;
   text-transform: uppercase;
-  transition: opacity var(--transition-base);
+  margin-bottom: 0.375rem;
 }
 
-.pdp-scene__caption-link:hover { opacity: 0.6; }
+.pdp-info-section__body {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-light);
+  line-height: 1.7;
+  letter-spacing: var(--letter-spacing-korean-sm);
+  color: var(--color-text);
+  opacity: 0.75;
+}
 
 
 /* ============================================================
-   SECTION 3 — 상품 상세 + 스펙
+   SECTION 2 — 상세 이미지 (풀와이드 세로 나열)
    ============================================================ */
 .pdp-detail {
   padding: var(--spacing-section-y) 0 var(--spacing-xl);
 }
 
 .pdp-detail__images {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
 }
 
 .pdp-detail__img {
   width: 100%;
   display: block;
-  aspect-ratio: 3 / 4;
   object-fit: cover;
 }
 
@@ -456,18 +399,68 @@
 
 
 /* ============================================================
-   SECTION 4 — 추천 상품 슬라이드
+   SECTION 3 — 공간 사진 (풀와이드 가로형)
+   ============================================================ */
+.pdp-scene {
+  margin-top: 0;
+}
+
+.pdp-scene__img-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  background: var(--color-border-light);
+}
+
+.pdp-scene__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pdp-scene__caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1.25rem var(--spacing-section-x);
+  background: #E8E6E2;
+  border-bottom: var(--border-width) solid var(--color-border-light);
+}
+
+.pdp-scene__caption-text {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-light);
+  letter-spacing: var(--letter-spacing-korean-sm);
+  color: var(--color-text);
+}
+
+.pdp-scene__caption-link {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-caption);
+  color: var(--color-text);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: opacity var(--transition-base);
+}
+
+.pdp-scene__caption-link:hover { opacity: 0.6; }
+
+
+/* ============================================================
+   SECTION 4 — 추천 상품
    ============================================================ */
 .pdp-rec {
-  padding: var(--spacing-lg) 0 calc(var(--spacing-section-y) / 3);
+  padding: var(--spacing-section-y) 0 var(--spacing-section-y);
   border-top: var(--border-width) solid var(--color-border-light);
-  background: #F9F8F6;
 }
 
 .pdp-rec__inner {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-2xl);
 }
 
 .pdp-rec__block {
@@ -475,11 +468,10 @@
 }
 
 .pdp-rec__heading {
-  font-size: var(--font-size-caption);
-  font-weight: var(--font-weight-regular);
-  letter-spacing: var(--letter-spacing-section-title);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-heading);
   color: var(--color-text);
-  text-transform: uppercase;
   margin-bottom: 1.75rem;
 }
 
@@ -497,16 +489,31 @@
   width: max-content;
 }
 
-.pdp-rec__track .card {
-  width: clamp(200px, 22vw, 280px);
+/* 추천 카드 — 정사각형 + 크기 축소 */
+.pdp-rec__card {
+  width: clamp(140px, 16vw, 200px);
   flex-shrink: 0;
 }
 
-.pdp-rec__track .card__img-wrap {
+.pdp-rec__card .card__img-wrap {
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   background: var(--color-border-light);
+}
+
+.pdp-rec__card .card__body {
+  padding: 0.625rem 0 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.pdp-rec__card .card__name {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-korean-sm);
+  color: var(--color-text);
 }
 
 
@@ -514,6 +521,10 @@
    RESPONSIVE — 모바일
    ============================================================ */
 @media (max-width: 768px) {
+
+  .pdp-breadcrumb {
+    margin-top: 80px;
+  }
 
   .pdp-main {
     padding: var(--spacing-md) var(--spacing-section-x) var(--spacing-lg);
@@ -536,23 +547,15 @@
     aspect-ratio: 4 / 3;
   }
 
-  .pdp-detail__images {
-    grid-template-columns: 1fr;
-  }
-
-  .pdp-detail__img {
-    aspect-ratio: 4 / 3;
-  }
-
-  .pdp-rec__track .card {
-    width: clamp(160px, 60vw, 220px);
-  }
-
   .pdp-spec {
     padding: 0 var(--spacing-section-x);
   }
 
   .pdp-spec__table th {
     width: 5.5rem;
+  }
+
+  .pdp-rec__card {
+    width: clamp(120px, 50vw, 160px);
   }
 }

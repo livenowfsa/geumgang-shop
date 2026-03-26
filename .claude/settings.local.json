@@ -20,7 +20,17 @@
       "Bash(echo \"<!--@layout\\(/layout/basic/layout.html\\)-->\")",
       "Bash(\"C:\\\\Users\\\\liven\\\\Downloads\\\\geumgang-shop\\\\cafe24\\\\layout\\\\basic\\\\html\\\\main.html\")",
       "Read(//tmp/**)",
-      "Bash(find /c/Users/liven/Downloads/geumgang-shop -type f -not -path */node_modules/*)"
+      "Bash(find /c/Users/liven/Downloads/geumgang-shop -type f -not -path */node_modules/*)",
+      "Bash(for f:*)",
+      "Bash(do)",
+      "Bash(sed -i 's|href=\"\"#login\"\"|href=\"\"login.html\"\"|g' \"$f\")",
+      "Bash(done)",
+      "Bash(sed -i 's|<button class=\"\"nav__icon-btn\"\" aria-label=\"\"장바구니\"\">|<a href=\"\"cart.html\"\" class=\"\"nav__icon-btn\"\" aria-label=\"\"장바구니\"\">|g' \"$f\")",
+      "Bash(sed -i 's|</svg>\\\\n        </button>\\\\n        <button class=\"\"nav__lang\"\"||g' \"$f\")",
+      "Bash(sed -i 's|<div class=\"\"nav__search-bar\"\" aria-hidden=\"\"true\"\">|<div class=\"\"nav__search-bar\"\" aria-hidden=\"\"true\"\"><div class=\"\"nav__search-inner\"\">|g' \"$f\")",
+      "Bash(sed -i 's|        </button>\\\\n      </div>||g' \"$f\")",
+      "Bash(find C:UserslivenDownloadsgeumgang-shopcafe24layoutbasichtml -type f -name *.html)",
+      "Bash(ls *.html)"
     ]
   }
 }
