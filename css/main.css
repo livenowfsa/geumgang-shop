@@ -871,7 +871,7 @@ input[type="search"]::-ms-clear {
 .cat-card__name {
   font-size: var(--font-size-h3);
   font-family: var(--font-family-sans);
-  font-weight: var(--font-weight-light);
+  font-weight: 100;
   letter-spacing: var(--letter-spacing-caption);
   color: #ffffff;
   padding-left: 10px;
@@ -1540,7 +1540,7 @@ a.curating__hotspot-tooltip {
 }
 
 .footer__contact-list span {
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
 }
 
 .footer__contact-list li span:first-child {
@@ -1622,7 +1622,7 @@ a.curating__hotspot-tooltip {
   row-gap: var(--spacing-xs);
   font-size: 11px;
   color: #ffffff;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   line-height: 1.8;
 }
 

@@ -18,7 +18,7 @@
   flex-wrap: wrap;
 }
 
-.pdp-breadcrumb__list li + li::before {
+.pdp-breadcrumb__list li+li::before {
   content: '/';
   color: var(--color-text);
   font-size: var(--font-size-caption);
@@ -35,7 +35,9 @@
   transition: color var(--transition-base);
 }
 
-.pdp-breadcrumb__link:hover { color: var(--color-text); }
+.pdp-breadcrumb__link:hover {
+  color: var(--color-text);
+}
 
 .pdp-breadcrumb__current {
   font-size: var(--font-size-caption);
@@ -106,9 +108,17 @@
   transition: opacity var(--transition-base);
 }
 
-.pdp-gallery__thumb:not(.is-active) img { opacity: 0.55; }
-.pdp-gallery__thumb.is-active { border-color: var(--color-primary); }
-.pdp-gallery__thumb:hover img { opacity: 1; }
+.pdp-gallery__thumb:not(.is-active) img {
+  opacity: 0.55;
+}
+
+.pdp-gallery__thumb.is-active {
+  border-color: var(--color-primary);
+}
+
+.pdp-gallery__thumb:hover img {
+  opacity: 1;
+}
 
 
 /* --- 상품 정보 --- */
@@ -131,7 +141,8 @@
   letter-spacing: var(--letter-spacing-heading);
   line-height: var(--line-height-heading);
   color: var(--color-text);
-  margin-bottom: 0.875rem;
+  margin-bottom: 1rem;
+  margin-left: -1rem;
 }
 
 .pdp-info__price {
@@ -237,7 +248,9 @@
   justify-content: center;
 }
 
-.pdp-qty__btn:hover { background: var(--color-border-light); }
+.pdp-qty__btn:hover {
+  background: var(--color-border-light);
+}
 
 .pdp-qty__val {
   width: 44px;
@@ -271,7 +284,9 @@
   margin-bottom: 1.75rem;
 }
 
-.pdp-buy-btn:hover { background: #333; }
+.pdp-buy-btn:hover {
+  background: #333;
+}
 
 
 /* --- 아코디언 --- */
@@ -323,7 +338,9 @@
   margin-bottom: 0.375rem;
 }
 
-.pdp-accordion__body p:last-child { margin-bottom: 0; }
+.pdp-accordion__body p:last-child {
+  margin-bottom: 0;
+}
 
 .pdp-accordion__body a {
   color: var(--color-text);
@@ -381,7 +398,9 @@
   transition: opacity var(--transition-base);
 }
 
-.pdp-scene__caption-link:hover { opacity: 0.6; }
+.pdp-scene__caption-link:hover {
+  opacity: 0.6;
+}
 
 
 /* ============================================================
@@ -489,7 +508,9 @@
   scrollbar-width: none;
 }
 
-.pdp-rec__track-wrap::-webkit-scrollbar { display: none; }
+.pdp-rec__track-wrap::-webkit-scrollbar {
+  display: none;
+}
 
 .pdp-rec__track {
   display: flex;

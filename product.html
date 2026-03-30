@@ -34,7 +34,7 @@
 
       <nav class="nav__menu" aria-label="주 메뉴">
         <ul class="nav__list">
-          <li><a href="index.html#shop"  class="nav__link nav__link--active">SHOP</a></li>
+          <li><a href="shop.html"  class="nav__link nav__link--active">SHOP</a></li>
           <li><a href="story.html"       class="nav__link">STORY</a></li>
           <li><a href="about.html"       class="nav__link">ABOUT</a></li>
           <li><a href="contact.html"     class="nav__link">CONTACT</a></li>
@@ -55,7 +55,13 @@
             <path d="M16 10a4 4 0 0 1-8 0"/>
           </svg>
         </a>
-        <button class="nav__lang" aria-label="언어 전환">KO</button>
+        <button class="nav__lang" aria-label="언어 전환">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </button>
       </div>
 
       <button class="nav__hamburger" aria-label="메뉴 열기" aria-expanded="false">
@@ -81,7 +87,7 @@
 
   <div class="nav__drawer" aria-hidden="true">
     <ul class="nav__drawer-list">
-      <li><a href="index.html#shop"  class="nav__drawer-link">SHOP</a></li>
+      <li><a href="shop.html"  class="nav__drawer-link">SHOP</a></li>
       <li><a href="story.html"       class="nav__drawer-link">STORY</a></li>
       <li><a href="about.html"       class="nav__drawer-link">ABOUT</a></li>
       <li><a href="contact.html"     class="nav__drawer-link">CONTACT</a></li>
@@ -89,63 +95,40 @@
     </ul>
   </div>
 
-  <!-- ======================================================
-       BREADCRUMB
+<!-- ======================================================
+       PDP LAYOUT — 좌우 2단
+       좌(60%): 이미지 세로 나열  |  우(40%): sticky 정보
   ======================================================= -->
-  <nav class="pdp-breadcrumb" aria-label="경로">
-    <ol class="pdp-breadcrumb__list">
-      <li><a href="index.html" class="pdp-breadcrumb__link">Home</a></li>
-      <li><a href="index.html#shop" class="pdp-breadcrumb__link">Shop</a></li>
-      <li><span class="pdp-breadcrumb__current">루나 라운지 체어</span></li>
-    </ol>
-  </nav>
+  <div class="pdp-layout">
 
-  <!-- ======================================================
-       SECTION 1 — 2단 레이아웃: 이미지 + 상품 정보
-  ======================================================= -->
-  <section class="pdp-main">
-    <div class="pdp-main__inner">
+    <!-- ── 좌: 이미지 컬럼 ── -->
+    <div class="pdp-col-images">
 
-      <!-- 좌: 이미지 -->
-      <div class="pdp-gallery">
-        <div class="pdp-gallery__main">
-          <img
-            id="pdp-main-img"
-            src="images/product-01.jpg"
-            alt="루나 라운지 체어 메인 이미지"
-            class="pdp-gallery__main-img"
-          />
+      <!-- 제품 이미지 (메인 3장) -->
+      <img src="images/product-01.jpg" alt="루나 라운지 체어 이미지 1" class="pdp-col-images__img" loading="eager" />
+      <img src="images/product-02.jpg" alt="루나 라운지 체어 이미지 2" class="pdp-col-images__img" loading="lazy" />
+      <img src="images/product-03.jpg" alt="루나 라운지 체어 이미지 3" class="pdp-col-images__img" loading="lazy" />
+
+      <!-- 상세 이미지 -->
+      <img src="images/product-detail-01.jpg" alt="상품 상세 이미지 1" class="pdp-col-images__img" loading="lazy" />
+      <img src="images/product-detail-02.jpg" alt="상품 상세 이미지 2" class="pdp-col-images__img" loading="lazy" />
+
+      <!-- 공간 사진 (가로형, 마지막) -->
+      <div class="pdp-scene-inline">
+        <div class="pdp-scene-inline__caption">
+          <p class="pdp-scene-inline__caption-text">이 제품이 실제 적용된 공간</p>
+          <a href="#" class="pdp-scene-inline__caption-link" target="_blank">공간 스토리 보기 →</a>
         </div>
-        <div class="pdp-gallery__thumbs" role="list">
-          <button
-            class="pdp-gallery__thumb is-active"
-            aria-label="이미지 1 보기"
-            data-src="images/product-01.jpg"
-            role="listitem"
-          >
-            <img src="images/product-01.jpg" alt="썸네일 1" />
-          </button>
-          <button
-            class="pdp-gallery__thumb"
-            aria-label="이미지 2 보기"
-            data-src="images/product-02.jpg"
-            role="listitem"
-          >
-            <img src="images/product-02.jpg" alt="썸네일 2" />
-          </button>
-          <button
-            class="pdp-gallery__thumb"
-            aria-label="이미지 3 보기"
-            data-src="images/product-03.jpg"
-            role="listitem"
-          >
-            <img src="images/product-03.jpg" alt="썸네일 3" />
-          </button>
+        <div class="pdp-scene-inline__img-wrap">
+          <img src="images/product-scene.jpg" alt="루나 라운지 체어 공간 적용 이미지" class="pdp-scene-inline__img" loading="lazy" />
         </div>
       </div>
 
-      <!-- 우: 상품 정보 -->
-      <div class="pdp-info">
+    </div><!-- /pdp-col-images -->
+
+    <!-- ── 우: sticky 정보 컬럼 ── -->
+    <div class="pdp-col-info">
+      <div class="pdp-info-sticky">
 
         <p class="pdp-info__brand">ZAZES</p>
         <h2 class="pdp-info__name">루나 라운지 체어</h2>
@@ -153,109 +136,113 @@
 
         <!-- 색상 옵션 -->
         <div class="pdp-option">
-          <p class="pdp-option__label">COLOR</p>
-          <div class="pdp-option__list" role="radiogroup" aria-label="색상 선택">
-            <button class="pdp-option__btn is-selected" data-option="오트밀" aria-pressed="true">오트밀</button>
-            <button class="pdp-option__btn" data-option="차콜" aria-pressed="false">차콜</button>
-            <button class="pdp-option__btn" data-option="테라코타" aria-pressed="false">테라코타</button>
-          </div>
+          <label class="pdp-option__label" for="color-select">COLOR</label>
+          <select class="pdp-option__select" id="color-select">
+            <option value="오트밀">오트밀</option>
+            <option value="차콜">차콜</option>
+            <option value="테라코타">테라코타</option>
+          </select>
         </div>
 
-        <!-- 수량 -->
-        <div class="pdp-qty">
-          <p class="pdp-qty__label">QTY</p>
+        <!-- 수량 + 구매 버튼 (한 줄) -->
+        <div class="pdp-buy-row">
           <div class="pdp-qty__ctrl">
             <button class="pdp-qty__btn" id="qty-minus" aria-label="수량 줄이기">−</button>
             <span class="pdp-qty__val" id="qty-val" aria-live="polite">1</span>
             <button class="pdp-qty__btn" id="qty-plus" aria-label="수량 늘리기">+</button>
           </div>
-        </div>
-
-        <!-- 구매 버튼 -->
-        <div class="pdp-buy-group">
           <button class="pdp-buy-btn pdp-buy-btn--primary" type="button">구매하기</button>
           <button class="pdp-buy-btn pdp-buy-btn--cart" type="button">장바구니</button>
           <button class="pdp-buy-btn pdp-buy-btn--wish" type="button" aria-label="찜하기">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
             </svg>
           </button>
         </div>
 
-        <!-- 간략 설명 -->
-        <p class="pdp-info__desc">
-          루나 라운지 체어는 자연 소재 패브릭과 견고한 원목 프레임으로 완성된 의자입니다.<br>
-          부드러운 곡선과 깊은 좌판이 오랜 시간 앉아 있어도 편안한 착석감을 제공하며,<br>
-          어떤 공간에도 조화롭게 어우러지는 조용한 존재감을 지닙니다.
-        </p>
+        <!-- 아코디언 정보 -->
+        <div class="pdp-accordion">
 
-        <!-- 상세 정보 -->
-        <div class="pdp-info-sections">
-          <div class="pdp-info-section">
-            <p class="pdp-info-section__title">제품관리정보</p>
-            <p class="pdp-info-section__body">부드러운 천으로 가볍게 닦아 주세요. 직사광선 및 과습한 환경을 피해 보관하세요.</p>
+          <div class="pdp-accordion__item">
+            <button class="pdp-accordion__trigger" aria-expanded="false">
+              <span>제품 설명</span>
+              <svg class="pdp-accordion__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="pdp-accordion__body" hidden>
+              <p>루나 라운지 체어는 자연 소재 패브릭과 견고한 원목 프레임으로 완성된 의자입니다. 부드러운 곡선과 깊은 좌판이 오랜 시간 앉아 있어도 편안한 착석감을 제공하며, 어떤 공간에도 조화롭게 어우러지는 조용한 존재감을 지닙니다.</p>
+            </div>
           </div>
-          <div class="pdp-info-section">
-            <p class="pdp-info-section__title">배송정보</p>
-            <p class="pdp-info-section__body">주문 확인 후 영업일 기준 3–5일 이내 출고됩니다. 도서산간 지역은 추가 배송비가 발생할 수 있습니다. 배송 전 담당자가 별도 연락 후 일정을 조율합니다.</p>
-          </div>
-          <div class="pdp-info-section">
-            <p class="pdp-info-section__title">교환 및 반품정보</p>
-            <p class="pdp-info-section__body">수령일로부터 7일 이내 미사용·미개봉 상품에 한해 반품·교환이 가능합니다. 고객 변심으로 인한 반품 시 왕복 배송비가 고객 부담입니다.</p>
-          </div>
-          <div class="pdp-info-section">
-            <p class="pdp-info-section__title">고객확인사항</p>
-            <p class="pdp-info-section__body">본 제품은 주문 제작 상품으로 취소 및 환불이 제한될 수 있습니다. 색상은 모니터 환경에 따라 다소 차이가 있을 수 있습니다.</p>
-          </div>
-          <div class="pdp-info-section">
-            <p class="pdp-info-section__title">상품고시정보</p>
-            <p class="pdp-info-section__body">품명: 루나 라운지 체어 / 소재: 울 블렌드 패브릭, 화이트 오크 원목 / KC 인증: 안전확인 인증 취득 제품</p>
-          </div>
-        </div>
 
-      </div><!-- /pdp-info -->
+          <div class="pdp-accordion__item">
+            <button class="pdp-accordion__trigger" aria-expanded="false">
+              <span>제품세부정보</span>
+              <svg class="pdp-accordion__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="pdp-accordion__body" hidden>
+              <table class="pdp-spec__table">
+                <tbody>
+                  <tr><th>소재</th><td>시트: 울 블렌드 패브릭 / 프레임: 화이트 오크 원목</td></tr>
+                  <tr><th>크기</th><td>W 760 × D 820 × H 740 mm / 좌면고 390 mm</td></tr>
+                  <tr><th>색상</th><td>오트밀 / 차콜 / 테라코타</td></tr>
+                  <tr><th>무게</th><td>약 14 kg</td></tr>
+                  <tr><th>원산지</th><td>대한민국</td></tr>
+                  <tr><th>KC 인증</th><td>KC 안전확인 인증 취득 제품</td></tr>
+                </tbody>
+              </table>
+              <p class="pdp-spec__care">부드러운 천으로 가볍게 닦아 주세요. 직사광선 및 과습한 환경을 피해 보관하세요.</p>
+            </div>
+          </div>
 
-    </div>
-  </section>
+          <div class="pdp-accordion__item">
+            <button class="pdp-accordion__trigger" aria-expanded="false">
+              <span>배송정보</span>
+              <svg class="pdp-accordion__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="pdp-accordion__body" hidden>
+              <p>주문 확인 후 영업일 기준 3–5일 이내 출고됩니다. 도서산간 지역은 추가 배송비가 발생할 수 있습니다. 배송 전 담당자가 별도 연락 후 일정을 조율합니다.</p>
+            </div>
+          </div>
+
+          <div class="pdp-accordion__item">
+            <button class="pdp-accordion__trigger" aria-expanded="false">
+              <span>교환 및 반품정보</span>
+              <svg class="pdp-accordion__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="pdp-accordion__body" hidden>
+              <p>수령일로부터 7일 이내 미사용·미개봉 상품에 한해 반품·교환이 가능합니다. 고객 변심으로 인한 반품 시 왕복 배송비가 고객 부담입니다.</p>
+            </div>
+          </div>
+
+          <div class="pdp-accordion__item">
+            <button class="pdp-accordion__trigger" aria-expanded="false">
+              <span>고객확인사항</span>
+              <svg class="pdp-accordion__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="pdp-accordion__body" hidden>
+              <p>본 제품은 주문 제작 상품으로 취소 및 환불이 제한될 수 있습니다. 색상은 모니터 환경에 따라 다소 차이가 있을 수 있습니다.</p>
+            </div>
+          </div>
+
+
+        </div><!-- /pdp-accordion -->
+
+      </div><!-- /pdp-info-sticky -->
+    </div><!-- /pdp-col-info -->
+
+  </div><!-- /pdp-layout -->
 
   <!-- ======================================================
-       SECTION 2 — 상세 이미지 (풀와이드 세로 나열)
-  ======================================================= -->
-  <section class="pdp-detail">
-    <div class="pdp-detail__images">
-      <img src="images/product-detail-01.jpg" alt="상품 상세 이미지 1" class="pdp-detail__img" />
-      <img src="images/product-detail-02.jpg" alt="상품 상세 이미지 2" class="pdp-detail__img" />
-    </div>
-    <div class="pdp-spec">
-      <h3 class="pdp-spec__title">SPECIFICATIONS</h3>
-      <table class="pdp-spec__table">
-        <tbody>
-          <tr><th>소재</th><td>시트: 울 블렌드 패브릭 / 프레임: 화이트 오크 원목</td></tr>
-          <tr><th>크기</th><td>W 760 × D 820 × H 740 mm / 좌면고 390 mm</td></tr>
-          <tr><th>색상</th><td>오트밀 / 차콜 / 테라코타</td></tr>
-          <tr><th>무게</th><td>약 14 kg</td></tr>
-          <tr><th>원산지</th><td>대한민국</td></tr>
-          <tr><th>KC 인증</th><td>KC 안전확인 인증 취득 제품</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ======================================================
-       SECTION 3 — 공간 사진 (풀와이드 가로형)
-  ======================================================= -->
-  <section class="pdp-scene">
-    <div class="pdp-scene__img-wrap">
-      <img src="images/product-scene.jpg" alt="루나 라운지 체어 공간 적용 이미지" class="pdp-scene__img" />
-    </div>
-    <div class="pdp-scene__caption">
-      <p class="pdp-scene__caption-text">이 제품이 실제 적용된 공간</p>
-      <a href="#" class="pdp-scene__caption-link" target="_blank">공간 스토리 보기 →</a>
-    </div>
-  </section>
-
-  <!-- ======================================================
-       SECTION 4 — 추천 상품
+       SECTION — 추천 상품
   ======================================================= -->
   <section class="pdp-rec">
     <div class="pdp-rec__inner">
