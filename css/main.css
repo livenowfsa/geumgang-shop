@@ -361,7 +361,7 @@ input[type="search"]::-ms-clear {
 
 .hero__sub {
   font-size: var(--font-size-caption);
-  font-weight: var(--font-weight-light);
+  font-weight: 100;
   letter-spacing: var(--letter-spacing-caption);
   text-transform: uppercase;
   margin-bottom: 8px;
@@ -872,7 +872,7 @@ input[type="search"]::-ms-clear {
   font-size: var(--font-size-h3);
   font-family: var(--font-family-sans);
   font-weight: 100;
-  letter-spacing: var(--letter-spacing-caption);
+  letter-spacing: 0.05rem;
   color: #ffffff;
   padding-left: 10px;
 }
@@ -981,7 +981,7 @@ input[type="search"]::-ms-clear {
 .curating__label {
   font-size: var(--font-size-caption);
   font-weight: 100;
-  letter-spacing: var(--letter-spacing-caption);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-bottom: var(--spacing-xs);
 }
@@ -2309,17 +2309,18 @@ a.curating__hotspot-tooltip {
 
 .about-page-hero__desc {
   font-size: var(--font-size-small);
-  font-weight: var(--font-weight-light);
+  font-weight: var(--font-weight-regular);
   line-height: 1.8;
   letter-spacing: var(--letter-spacing-korean-sm);
-  opacity: 0.88;
+  opacity: 1;
 }
 
 .about-page-hero__desc--en {
   font-size: var(--font-size-caption);
+  font-weight: 100;
   margin-top: var(--spacing-sm);
-  letter-spacing: 0.08em;
-  opacity: 0.65;
+  letter-spacing: 0.01em;
+  opacity: 1;
 }
 
 .about-page-hero__about-us {
@@ -3006,7 +3007,7 @@ body {
 .nav__mega-heading {
   font-size: var(--font-size-caption);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-caption);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-text);
   margin-bottom: var(--spacing-sm);
