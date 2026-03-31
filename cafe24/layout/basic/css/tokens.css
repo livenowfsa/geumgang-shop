@@ -5,10 +5,18 @@
    FONTS
    ============================================================ */
 
-/* 영문/숫자: Neue Montreal (Cafe24 CDN) — unicode-range로 한글 제외 */
+/* 영문/숫자: Neue Montreal (로컬 woff2) — unicode-range로 한글 제외 */
 @font-face {
   font-family: 'Neue Montreal';
-  src: url('https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/fonts/NeueMontreal-Light.woff2') format('woff2');
+  src: url('../fonts/NeueMontreal-Light.woff2') format('woff2');
+  font-weight: 100;
+  font-style: normal;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+0370-03FF, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('../fonts/NeueMontreal-Book.woff2') format('woff2');
   font-weight: 300;
   font-style: normal;
   unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+0370-03FF, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
@@ -16,7 +24,7 @@
 
 @font-face {
   font-family: 'Neue Montreal';
-  src: url('https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/fonts/NeueMontreal-Book.woff2') format('woff2');
+  src: url('../fonts/NeueMontreal-Book.woff2') format('woff2');
   font-weight: 350;
   font-style: normal;
   unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+0370-03FF, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
@@ -24,7 +32,7 @@
 
 @font-face {
   font-family: 'Neue Montreal';
-  src: url('https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/fonts/NeueMontreal-Book.woff2') format('woff2');
+  src: url('../fonts/NeueMontreal-Book.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+0370-03FF, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
@@ -32,7 +40,7 @@
 
 @font-face {
   font-family: 'Neue Montreal';
-  src: url('https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/fonts/NeueMontreal-Medium.woff2') format('woff2');
+  src: url('../fonts/NeueMontreal-Medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+0370-03FF, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
@@ -78,16 +86,16 @@
   --line-height-body:    1.75;
 
   /* 자간
-     heading       : 한글 대형 카피 (-0.03em)
-     body          : 한글 기본 (-0.02em)
-     korean-sm     : 소형 한글 본문 (-0.01em)
-     caption       : 영문 대문자 레이블 (0.08em)
+     heading       : 한글 대형 카피 (-0.04em)
+     body          : 한글 기본 (-0.03em)
+     korean-sm     : 소형 한글 본문 (-0.03em)
+     caption       : 영문 대문자 레이블 (0.12em)
      nav           : 네비게이션 (0.05em)
      section-title : 섹션 타이틀 (0.12em)
-     brand         : 카드 브랜드 (0.03em)              */
-  --letter-spacing-heading:       -0.03em;
-  --letter-spacing-body:          -0.02em;
-  --letter-spacing-korean-sm:     -0.02em;
+     brand         : 카드 브랜드 (0.10em)              */
+  --letter-spacing-heading:       -0.04em;
+  --letter-spacing-body:          -0.03em;
+  --letter-spacing-korean-sm:     -0.03em;
   --letter-spacing-caption:        0.12em;
   --letter-spacing-nav:            0.05em;
   --letter-spacing-section-title:  0.12em;
@@ -98,7 +106,7 @@
      ---------------------------------------------------------- */
 
   /* 섹션 내부 상하 여백 */
-  --spacing-section-y:      clamp(7rem, 13vw, 12rem);  /* 112px → 192px (BoConcept 수준) */
+  --spacing-section-y:      clamp(2rem, 4vw, 3.5rem);
   --spacing-section-x:      clamp(1.5rem, 6vw, 7rem);  /* 좌우 페이지 패딩 */
 
   /* 카드 그리드 간격 */

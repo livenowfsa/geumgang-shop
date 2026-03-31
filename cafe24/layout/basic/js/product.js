@@ -82,12 +82,14 @@
       const isOpen = trigger.getAttribute('aria-expanded') === 'true';
       const body   = trigger.nextElementSibling;
 
+      // 다른 항목 닫기
       triggers.forEach(t => {
         t.setAttribute('aria-expanded', 'false');
         const b = t.nextElementSibling;
         if (b) b.hidden = true;
       });
 
+      // 현재 항목 토글
       if (!isOpen) {
         trigger.setAttribute('aria-expanded', 'true');
         if (body) body.hidden = false;

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Materials — ZAZES</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/shop.css" />
+</head>
+<body>
+
+  <!-- ======================================================
+       NAVIGATION
+  ======================================================= -->
+  <header class="nav">
+    <div class="nav__inner">
+
+      <a href="index.html" class="nav__logo">ZAZES</a>
+
+      <nav class="nav__menu" aria-label="주 메뉴">
+        <ul class="nav__list">
+          <li class="nav__item--shop">
+            <a href="collection-list.html" class="nav__link nav__link--active">SHOP</a>
+            <div class="nav__mega">
+              <div class="nav__mega-col">
+                <a href="new-collection-list.html" class="nav__mega-heading">New Collection</a>
+              </div>
+              <div class="nav__mega-col">
+                <a href="collection-list.html" class="nav__mega-heading">Furniture</a>
+                <ul class="nav__mega-list">
+                  <li><a href="collection-list.html" class="nav__mega-link">Sofa</a></li>
+                  <li><a href="collection-list.html" class="nav__mega-link">Chair</a></li>
+                  <li><a href="collection-list.html" class="nav__mega-link">Table</a></li>
+                  <li><a href="collection-list.html" class="nav__mega-link">Storage</a></li>
+                </ul>
+              </div>
+              <div class="nav__mega-col">
+                <a href="lighting-list.html" class="nav__mega-heading">Lighting</a>
+                <ul class="nav__mega-list">
+                  <li><a href="lighting-list.html" class="nav__mega-link">Pendant</a></li>
+                  <li><a href="lighting-list.html" class="nav__mega-link">Wall</a></li>
+                  <li><a href="lighting-list.html" class="nav__mega-link">Stand</a></li>
+                </ul>
+              </div>
+              <div class="nav__mega-col">
+                <a href="materials-list.html" class="nav__mega-heading">Materials</a>
+                <ul class="nav__mega-list">
+                  <li><a href="materials-list.html" class="nav__mega-link">Flooring</a></li>
+                  <li><a href="materials-list.html" class="nav__mega-link">Wall Materials</a></li>
+                  <li><a href="materials-list.html" class="nav__mega-link">Fabric</a></li>
+                  <li><a href="materials-list.html" class="nav__mega-link">Stone</a></li>
+                  <li><a href="materials-list.html" class="nav__mega-link">Tile</a></li>
+                </ul>
+              </div>
+              <div class="nav__mega-col">
+                <a href="objects-list.html" class="nav__mega-heading">Objects</a>
+                <ul class="nav__mega-list">
+                  <li><a href="objects-list.html" class="nav__mega-link">Vase</a></li>
+                  <li><a href="objects-list.html" class="nav__mega-link">Diffuser</a></li>
+                  <li><a href="objects-list.html" class="nav__mega-link">Candle</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li><a href="story.html"   class="nav__link">STORY</a></li>
+          <li><a href="about.html"   class="nav__link">ABOUT</a></li>
+          <li><a href="contact.html" class="nav__link">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav__actions">
+        <a href="login.html" class="nav__login">LOGIN</a>
+        <button class="nav__icon-btn" aria-label="검색">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/>
+          </svg>
+        </button>
+        <a href="cart.html" class="nav__icon-btn" aria-label="장바구니">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </a>
+        <button class="nav__lang" aria-label="언어 전환">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </button>
+      </div>
+
+      <button class="nav__hamburger" aria-label="메뉴 열기" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav__search-bar" aria-hidden="true"><div class="nav__search-inner">
+        <svg class="nav__search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/>
+        </svg>
+        <input class="nav__search-input" type="search" placeholder="검색어를 입력하세요" autocomplete="off" />
+        <button class="nav__search-close" aria-label="검색 닫기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div></div>
+
+    </div>
+  </header>
+
+  <div class="nav__drawer" aria-hidden="true">
+    <ul class="nav__drawer-list">
+      <li><a href="collection-list.html" class="nav__drawer-link">SHOP</a></li>
+      <li><a href="story.html"           class="nav__drawer-link">STORY</a></li>
+      <li><a href="about.html"           class="nav__drawer-link">ABOUT</a></li>
+      <li><a href="contact.html"         class="nav__drawer-link">CONTACT</a></li>
+      <li><a href="login.html"           class="nav__drawer-link">LOGIN</a></li>
+    </ul>
+  </div>
+
+  <!-- ======================================================
+       SHOP HEADER — 타이틀 + 카테고리 탭
+  ======================================================= -->
+  <div class="shop-header">
+    <div class="shop-header__inner">
+      <h2 class="shop-header__title">MATERIALS</h2>
+      <nav class="shop-tabs" aria-label="카테고리">
+        <ul class="shop-tabs__list">
+          <li><button class="shop-tabs__btn is-active" data-cat="all">ALL</button></li>
+          <li><label class="shop-tabs__label"><input type="checkbox" class="shop-tabs__check" data-cat="flooring" /><span>Flooring</span></label></li>
+          <li><label class="shop-tabs__label"><input type="checkbox" class="shop-tabs__check" data-cat="wall-materials" /><span>Wall Materials</span></label></li>
+          <li><label class="shop-tabs__label"><input type="checkbox" class="shop-tabs__check" data-cat="fabric" /><span>Fabric</span></label></li>
+          <li><label class="shop-tabs__label"><input type="checkbox" class="shop-tabs__check" data-cat="stone" /><span>Stone</span></label></li>
+          <li><label class="shop-tabs__label"><input type="checkbox" class="shop-tabs__check" data-cat="tile" /><span>Tile</span></label></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       PRODUCT GRID
+  ======================================================= -->
+  <div class="shop-grid-wrap">
+
+      <div class="shop-grid">
+
+        <article class="shop-card" data-cat="flooring">
+          <a href="product.html" class="shop-card__img-wrap">
+            <img src="images/product-01.jpg" alt="루나 라운지 체어" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">루나 라운지 체어</p>
+            <p class="shop-card__price">1,290,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="flooring">
+          <a href="product.html" class="shop-card__img-wrap">
+            <img src="images/product-02.jpg" alt="노르드 암체어" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">노르드 암체어</p>
+            <p class="shop-card__price">980,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="flooring">
+          <a href="product.html" class="shop-card__img-wrap">
+            <img src="images/product-03.jpg" alt="핀 라운지 체어" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">핀 라운지 체어</p>
+            <p class="shop-card__price">1,150,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="wall-materials">
+          <a href="product.html" class="shop-card__img-wrap">
+            <img src="images/product-rec-01.jpg" alt="베이직 리딩 체어" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">베이직 리딩 체어</p>
+            <p class="shop-card__price">720,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="wall-materials">
+          <a href="product.html" class="shop-card__img-wrap">
+            <img src="images/product-rec-02.jpg" alt="폼 오토만" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">폼 오토만</p>
+            <p class="shop-card__price">430,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="fabric">
+          <a href="product.html" class="shop-card__img-wrap">
+            <img src="images/product-rec-03.jpg" alt="오크 다이닝 체어" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">오크 다이닝 체어</p>
+            <p class="shop-card__price">560,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="fabric">
+          <a href="product.html" class="shop-card__img-wrap">
+            <img src="images/product-rec-04.jpg" alt="월넛 사이드 테이블" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">월넛 사이드 테이블</p>
+            <p class="shop-card__price">680,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="fabric">
+          <a href="product.html" class="shop-card__img-wrap">
+            <img src="images/product-detail-01.jpg" alt="세라믹 플로어 램프" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">세라믹 플로어 램프</p>
+            <p class="shop-card__price">890,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="stone">
+          <a href="product.html" class="shop-card__img-wrap">
+            <img src="images/product-detail-02.jpg" alt="페이퍼 펜던트 라이트" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">페이퍼 펜던트 라이트</p>
+            <p class="shop-card__price">340,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="stone">
+          <a href="product.html" class="shop-card__img-wrap">
+            <img src="images/product-01.jpg" alt="린넨 쿠션 세트" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">린넨 쿠션 세트</p>
+            <p class="shop-card__price">128,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="tile">
+          <a href="product.html" class="shop-card__img-wrap">
+            <img src="images/product-02.jpg" alt="울 블렌드 러그" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">울 블렌드 러그</p>
+            <p class="shop-card__price">480,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="tile">
+          <a href="product.html" class="shop-card__img-wrap">
+            <img src="images/product-03.jpg" alt="스톤웨어 화병" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">스톤웨어 화병</p>
+            <p class="shop-card__price">96,000원</p>
+          </div>
+        </article>
+
+      </div><!-- /shop-grid -->
+
+      <!-- 페이지네이션 -->
+      <nav class="shop-pagination" aria-label="페이지 탐색">
+        <button class="shop-pagination__btn shop-pagination__btn--prev" aria-label="이전 페이지" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <button class="shop-pagination__page is-active" aria-current="page">1</button>
+        <button class="shop-pagination__page">2</button>
+        <button class="shop-pagination__page">3</button>
+        <button class="shop-pagination__btn shop-pagination__btn--next" aria-label="다음 페이지">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </nav>
+
+  </div><!-- /shop-grid-wrap -->
+
+  <!-- ======================================================
+       FOOTER
+  ======================================================= -->
+  <footer class="footer">
+    <div class="footer__inner">
+
+      <div class="footer__top">
+
+        <div class="footer__about">
+          <div class="footer__brand">ZAZES</div>
+          <p class="footer__about-desc">
+            자연 소재의 본질적인 아름다움과<br>
+            오랜 시간이 지나도 변하지 않는 견고함.<br>
+            당신의 공간을 위한 단 하나의 가구.
+          </p>
+          <a href="story.html" class="footer__about-link">ABOUT →</a>
+        </div>
+
+        <div class="footer__contact">
+          <p class="footer__contact-title">CONTACT</p>
+          <ul class="footer__contact-list">
+            <li><span>Tel</span><span>02-000-0000</span></li>
+            <li><span>Email</span><span>hello@zazes.kr</span></li>
+            <li><span>Hours</span><span>월–토 10:00–19:00 (일 휴무)</span></li>
+          </ul>
+          <div class="footer__sns-icons">
+            <a href="#" class="footer__sns-link" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="#" class="footer__sns-link" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__info">
+          <p class="footer__info-title">INFO</p>
+          <ul class="footer__info-list">
+            <li><a href="#" class="footer__info-link">이용약관</a></li>
+            <li><a href="#" class="footer__info-link">개인정보처리방침</a></li>
+            <li><a href="#" class="footer__info-link">이용안내</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <div class="footer__biz">
+          <span>상호명: 주식회사 ZAZES</span>
+          <span>대표자: 홍길동</span>
+          <span>사업자등록번호: 000-00-00000</span>
+          <span>통신판매업신고: 제2025-서울강남-0000호</span>
+          <span>주소: 서울특별시 강남구 도산대로 000, ZAZES빌딩 3F</span>
+          <span>대표전화: 02-000-0000</span>
+          <span>이메일: hello@zazes.kr</span>
+        </div>
+        <p class="footer__copy">© 2026 ZAZES. All rights reserved.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/shop.js" defer></script>
+</body>
+</html>

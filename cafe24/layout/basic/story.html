@@ -5,12 +5,15 @@
   ======================================================= -->
   <section class="story-header">
     <div class="story-header__inner">
-      <p class="story-header__label">STORY / PORTFOLIO</p>
       <h1 class="story-header__title">ZAZES가<br>만들어온 공간들</h1>
-      <p class="story-header__desc">
-        1983년부터 이어온 ZAZES의 공간 기록입니다.<br>
-        각 프로젝트는 고객의 일상과 함께 오래 남아있습니다.
-      </p>
+      <div class="story-filter-tabs">
+        <button class="story-filter-tab is-active" data-type="">전체</button>
+        <button class="story-filter-tab" data-type="리빙">리빙</button>
+        <button class="story-filter-tab" data-type="다이닝">다이닝</button>
+        <button class="story-filter-tab" data-type="침실">침실</button>
+        <button class="story-filter-tab" data-type="홈오피스">홈오피스</button>
+        <button class="story-filter-tab" data-type="상업공간">상업공간</button>
+      </div>
     </div>
   </section>
 
@@ -19,39 +22,6 @@
   ======================================================= -->
   <section class="story-grid" aria-label="포트폴리오">
     <div class="story-grid__inner" style="display:block;">
-
-      <!-- 드롭다운 필터 -->
-      <div class="story-filter" id="storyFilter">
-        <button class="story-filter__toggle" id="storyFilterToggle" aria-expanded="false" aria-controls="storyFilterPanel">
-          FILTER <span class="story-filter__count" id="storyFilterCount"></span>
-          <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.5">
-            <polyline points="1 1 5 5 1 9"/>
-          </svg>
-        </button>
-        <div class="story-filter__panel" id="storyFilterPanel" hidden>
-          <div class="story-filter__group">
-            <p class="story-filter__group-label">공간 유형</p>
-            <div class="story-filter__options">
-              <label class="story-filter__option"><input type="checkbox" data-group="type" value="리빙"><span>리빙</span></label>
-              <label class="story-filter__option"><input type="checkbox" data-group="type" value="다이닝"><span>다이닝</span></label>
-              <label class="story-filter__option"><input type="checkbox" data-group="type" value="침실"><span>침실</span></label>
-              <label class="story-filter__option"><input type="checkbox" data-group="type" value="홈오피스"><span>홈오피스</span></label>
-              <label class="story-filter__option"><input type="checkbox" data-group="type" value="상업공간"><span>상업공간</span></label>
-            </div>
-          </div>
-          <div class="story-filter__group">
-            <p class="story-filter__group-label">지역</p>
-            <div class="story-filter__options">
-              <label class="story-filter__option"><input type="checkbox" data-group="area" value="제주"><span>제주</span></label>
-              <label class="story-filter__option"><input type="checkbox" data-group="area" value="완주"><span>완주</span></label>
-              <label class="story-filter__option"><input type="checkbox" data-group="area" value="한남"><span>한남</span></label>
-              <label class="story-filter__option"><input type="checkbox" data-group="area" value="마포"><span>마포</span></label>
-              <label class="story-filter__option"><input type="checkbox" data-group="area" value="성수"><span>성수</span></label>
-              <label class="story-filter__option"><input type="checkbox" data-group="area" value="강릉"><span>강릉</span></label>
-            </div>
-          </div>
-        </div>
-      </div>
 
       <!-- 카드 그리드 -->
       <div class="story-grid__cards">

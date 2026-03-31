@@ -147,7 +147,7 @@ input[type="search"]::-ms-clear {
 }
 
 .nav__link {
-  font-size: var(--font-size-caption);
+  font-size: 0.8rem;
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-nav);
   text-transform: uppercase;
@@ -198,7 +198,7 @@ input[type="search"]::-ms-clear {
   height: 18px;
   line-height: 1;
   margin-top: 3px;
-  font-size: var(--font-size-caption);
+  font-size: 0.8rem;
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-nav);
   text-transform: uppercase;
@@ -257,7 +257,7 @@ input[type="search"]::-ms-clear {
 }
 
 .nav__drawer-link {
-  font-size: var(--font-size-small);
+  font-size: 0.8rem;
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-nav);
   text-transform: uppercase;
@@ -1540,7 +1540,7 @@ a.curating__hotspot-tooltip {
 }
 
 .footer__contact-list span {
-  letter-spacing: 0;
+  letter-spacing: 0.04em;
 }
 
 .footer__contact-list li span:first-child {
@@ -1622,7 +1622,7 @@ a.curating__hotspot-tooltip {
   row-gap: var(--spacing-xs);
   font-size: 11px;
   color: #ffffff;
-  letter-spacing: 0;
+  letter-spacing: 0.04em;
   line-height: 1.8;
 }
 
@@ -2962,4 +2962,104 @@ a.curating__hotspot-tooltip {
 
 body {
   top: 0 !important; /* 위젯이 body를 밀어내는 것 방지 */
+}
+
+
+/* ============================================================
+   MEGA MENU — SHOP 호버 드롭다운
+   ============================================================ */
+.nav__item--shop {
+  position: relative;
+}
+
+.nav__mega {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  min-width: 700px;
+  padding: var(--spacing-lg) var(--spacing-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 300;
+}
+
+.nav__item--shop:hover .nav__mega,
+.nav__mega:hover {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav__mega-col {
+  padding: 0 var(--spacing-md);
+  border-right: var(--border-width) solid var(--color-border-light);
+}
+
+.nav__mega-col:first-child { padding-left: 0; }
+.nav__mega-col:last-child { border-right: none; padding-right: 0; }
+
+.nav__mega-heading {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-caption);
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+  display: block;
+  text-decoration: none;
+}
+
+.nav__mega-heading:hover { opacity: 0.6; }
+
+.nav__mega-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.nav__mega-link {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-korean-sm);
+  color: rgba(26,26,26,0.6);
+  transition: color var(--transition-base);
+  text-decoration: none;
+}
+
+.nav__mega-link:hover { color: var(--color-text); }
+
+
+/* ============================================================
+   CURATING HOTSPOT TOOLTIP — 위쪽 방향으로 수정
+   ============================================================ */
+.curating__hotspot-tooltip {
+  top: auto;
+  bottom: calc(100% + 12px);
+}
+
+/* 말풍선 꼬리 — 아래를 가리키도록 수정 */
+.curating__hotspot-tooltip::after {
+  bottom: auto;
+  top: 100%;
+  border-bottom-color: transparent;
+  border-top-color: #ffffff;
+}
+
+/* 이미지 상단 핫스팟 예외 — 아래쪽으로 표시 */
+.curating__hs-wrap[data-pos="top"] .curating__hotspot-tooltip {
+  top: calc(100% + 12px);
+  bottom: auto;
+}
+
+.curating__hs-wrap[data-pos="top"] .curating__hotspot-tooltip::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: #ffffff;
 }

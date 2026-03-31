@@ -5,14 +5,44 @@
 (function () {
   'use strict';
 
-  // ── 카테고리 탭 ─────────────────────────────────────────
-  const tabBtns = document.querySelectorAll('.shop-tabs__btn');
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      tabBtns.forEach(b => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
+  // ── 카테고리 탭 / 컬렉션 체크박스 필터 ────────────────────
+  const allBtn  = document.querySelector('.shop-tabs__btn[data-cat="all"]');
+  const checks  = document.querySelectorAll('.shop-tabs__check');
+  const cards   = document.querySelectorAll('.shop-card');
+
+  if (checks.length) {
+    // 컬렉션 페이지: 체크박스 필터 모드
+    function applyFilter() {
+      const active = [...checks].filter(c => c.checked).map(c => c.dataset.cat);
+      if (active.length === 0) {
+        if (allBtn) allBtn.classList.add('is-active');
+        cards.forEach(card => { card.style.display = ''; });
+      } else {
+        if (allBtn) allBtn.classList.remove('is-active');
+        cards.forEach(card => {
+          card.style.display = active.includes(card.dataset.cat) ? '' : 'none';
+        });
+      }
+    }
+
+    checks.forEach(c => c.addEventListener('change', applyFilter));
+
+    if (allBtn) {
+      allBtn.addEventListener('click', () => {
+        checks.forEach(c => { c.checked = false; });
+        applyFilter();
+      });
+    }
+  } else {
+    // 기존 탭 버튼 모드
+    const tabBtns = document.querySelectorAll('.shop-tabs__btn');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+      });
     });
-  });
+  }
 
 
   // ── 필터 드로어 ──────────────────────────────────────────

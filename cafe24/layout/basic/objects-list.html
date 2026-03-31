@@ -1,0 +1,240 @@
+<!--@layout(/layout/basic/layout.html)-->
+<!--@css(/layout/basic/css/shop.css)-->
+<!--@js(/layout/basic/js/shop.js)-->
+
+  <!-- ======================================================
+       SHOP HEADER — 타이틀 + 카테고리 탭
+  ======================================================= -->
+  <div class="shop-header">
+    <div class="shop-header__inner">
+      <h2 class="shop-header__title">OBJECTS</h2>
+      <nav class="shop-tabs" aria-label="카테고리">
+        <ul class="shop-tabs__list">
+          <li><button class="shop-tabs__btn is-active" data-cat="all">ALL</button></li>
+          <li><label class="shop-tabs__label"><input type="checkbox" class="shop-tabs__check" data-cat="vase" /><span>Vase</span></label></li>
+          <li><label class="shop-tabs__label"><input type="checkbox" class="shop-tabs__check" data-cat="diffuser" /><span>Diffuser</span></label></li>
+          <li><label class="shop-tabs__label"><input type="checkbox" class="shop-tabs__check" data-cat="candle" /><span>Candle</span></label></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       PRODUCT GRID
+  ======================================================= -->
+  <div class="shop-grid-wrap">
+
+      <div class="shop-grid">
+
+        <article class="shop-card" data-cat="vase">
+          <a href="/layout/basic/product.html" class="shop-card__img-wrap">
+            <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-01.jpg" alt="루나 라운지 체어" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">루나 라운지 체어</p>
+            <p class="shop-card__price">1,290,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="vase">
+          <a href="/layout/basic/product.html" class="shop-card__img-wrap">
+            <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-02.jpg" alt="노르드 암체어" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">노르드 암체어</p>
+            <p class="shop-card__price">980,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="vase">
+          <a href="/layout/basic/product.html" class="shop-card__img-wrap">
+            <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-03.jpg" alt="핀 라운지 체어" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">핀 라운지 체어</p>
+            <p class="shop-card__price">1,150,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="vase">
+          <a href="/layout/basic/product.html" class="shop-card__img-wrap">
+            <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-rec-01.jpg" alt="베이직 리딩 체어" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">베이직 리딩 체어</p>
+            <p class="shop-card__price">720,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="diffuser">
+          <a href="/layout/basic/product.html" class="shop-card__img-wrap">
+            <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-rec-02.jpg" alt="폼 오토만" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">폼 오토만</p>
+            <p class="shop-card__price">430,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="diffuser">
+          <a href="/layout/basic/product.html" class="shop-card__img-wrap">
+            <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-rec-03.jpg" alt="오크 다이닝 체어" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">오크 다이닝 체어</p>
+            <p class="shop-card__price">560,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="diffuser">
+          <a href="/layout/basic/product.html" class="shop-card__img-wrap">
+            <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-rec-04.jpg" alt="월넛 사이드 테이블" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">월넛 사이드 테이블</p>
+            <p class="shop-card__price">680,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="diffuser">
+          <a href="/layout/basic/product.html" class="shop-card__img-wrap">
+            <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-detail-01.jpg" alt="세라믹 플로어 램프" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">세라믹 플로어 램프</p>
+            <p class="shop-card__price">890,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="candle">
+          <a href="/layout/basic/product.html" class="shop-card__img-wrap">
+            <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-detail-02.jpg" alt="페이퍼 펜던트 라이트" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">페이퍼 펜던트 라이트</p>
+            <p class="shop-card__price">340,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="candle">
+          <a href="/layout/basic/product.html" class="shop-card__img-wrap">
+            <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-01.jpg" alt="린넨 쿠션 세트" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">린넨 쿠션 세트</p>
+            <p class="shop-card__price">128,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="candle">
+          <a href="/layout/basic/product.html" class="shop-card__img-wrap">
+            <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-02.jpg" alt="울 블렌드 러그" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">울 블렌드 러그</p>
+            <p class="shop-card__price">480,000원</p>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="candle">
+          <a href="/layout/basic/product.html" class="shop-card__img-wrap">
+            <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-03.jpg" alt="스톤웨어 화병" class="shop-card__img" loading="lazy" />
+            <button class="shop-card__wish" aria-label="찜하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </a>
+          <div class="shop-card__info">
+            <p class="shop-card__brand">ZAZES</p>
+            <p class="shop-card__name">스톤웨어 화병</p>
+            <p class="shop-card__price">96,000원</p>
+          </div>
+        </article>
+
+      </div><!-- /shop-grid -->
+
+      <!-- 페이지네이션 -->
+      <nav class="shop-pagination" aria-label="페이지 탐색">
+        <button class="shop-pagination__btn shop-pagination__btn--prev" aria-label="이전 페이지" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <button class="shop-pagination__page is-active" aria-current="page">1</button>
+        <button class="shop-pagination__page">2</button>
+        <button class="shop-pagination__page">3</button>
+        <button class="shop-pagination__btn shop-pagination__btn--next" aria-label="다음 페이지">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </nav>
+
+  </div><!-- /shop-grid-wrap -->

@@ -174,66 +174,86 @@ drawer.querySelectorAll('.nav__drawer-link').forEach(link => {
 }());
 
 /* ----------------------------------------------------------
-   CURATING SLIDER (수동)
+   CURATING SLIDER (무한 우측 자동 슬라이드)
    ---------------------------------------------------------- */
 (function () {
   const curTrack   = document.querySelector('.curating__track');
   if (!curTrack) return;
 
-  const curTotal   = document.querySelectorAll('.curating__slide').length;
+  const origSlides = Array.from(curTrack.querySelectorAll('.curating__slide'));
+  const curTotal   = origSlides.length;
   const curCurrent = document.querySelector('.curating__current');
-  let curIdx = 0;
+  let curIdx  = 0;
+  let autoTimer;
 
-  function curGoTo(index) {
-    curIdx = (index + curTotal) % curTotal;
+  // 슬라이드 복제 (무한 루프용)
+  origSlides.forEach(s => curTrack.appendChild(s.cloneNode(true)));
+
+  // --- 핫스팟 초기화 (복제 후 전체 대상) ---
+  function initHotspots() {
+    document.querySelectorAll('.curating__hs-wrap').forEach(wrap => {
+      let leaveTimer;
+
+      const show = () => {
+        clearTimeout(leaveTimer);
+        document.querySelectorAll('.curating__hs-wrap').forEach(w => { if (w !== wrap) w.classList.remove('is-active'); });
+        wrap.classList.add('is-active');
+      };
+      const hide = () => { leaveTimer = setTimeout(() => wrap.classList.remove('is-active'), 150); };
+
+      wrap.addEventListener('mouseenter', show);
+      wrap.addEventListener('mouseleave', hide);
+
+      const tooltip = wrap.querySelector('.curating__hotspot-tooltip');
+      if (tooltip) {
+        tooltip.addEventListener('mouseenter', () => clearTimeout(leaveTimer));
+        tooltip.addEventListener('mouseleave', hide);
+      }
+
+      wrap.querySelector('.curating__hotspot').addEventListener('touchend', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isActive = wrap.classList.contains('is-active');
+        document.querySelectorAll('.curating__hs-wrap').forEach(w => w.classList.remove('is-active'));
+        if (!isActive) wrap.classList.add('is-active');
+      });
+    });
+  }
+  initHotspots();
+
+  // --- 슬라이드 이동 ---
+  function curGoTo(index, animate = true) {
+    if (!animate) curTrack.style.transition = 'none';
+    curIdx = index;
     curTrack.style.transform = `translateX(-${curIdx * 100}%)`;
-    curCurrent.textContent = String(curIdx + 1).padStart(2, '0');
+    curCurrent.textContent = String((curIdx % curTotal) + 1).padStart(2, '0');
+    if (!animate) requestAnimationFrame(() => requestAnimationFrame(() => { curTrack.style.transition = ''; }));
   }
 
-  document.querySelector('.curating__arrow--prev').addEventListener('click', () => curGoTo(curIdx - 1));
-  document.querySelector('.curating__arrow--next').addEventListener('click', () => curGoTo(curIdx + 1));
-
-  // 핫스팟: wrapper 단위로 mouseenter/leave + 딜레이 (dot→tooltip 이동 시 닫히지 않음)
-  document.querySelectorAll('.curating__hs-wrap').forEach(wrap => {
-    let leaveTimer;
-    const wraps = document.querySelectorAll('.curating__hs-wrap');
-
-    const show = () => {
-      clearTimeout(leaveTimer);
-      wraps.forEach(w => { if (w !== wrap) w.classList.remove('is-active'); });
-      wrap.classList.add('is-active');
-    };
-    const hide = () => {
-      leaveTimer = setTimeout(() => wrap.classList.remove('is-active'), 150);
-    };
-
-    wrap.addEventListener('mouseenter', show);
-    wrap.addEventListener('mouseleave', hide);
-
-    const tooltip = wrap.querySelector('.curating__hotspot-tooltip');
-    if (tooltip) {
-      tooltip.addEventListener('mouseenter', () => clearTimeout(leaveTimer));
-      tooltip.addEventListener('mouseleave', hide);
-    }
-
-    // 터치: 탭 토글
-    wrap.querySelector('.curating__hotspot').addEventListener('touchend', e => {
-      e.preventDefault();
-      e.stopPropagation();
-      const isActive = wrap.classList.contains('is-active');
-      wraps.forEach(w => w.classList.remove('is-active'));
-      if (!isActive) wrap.classList.add('is-active');
-    });
+  // 복제 구간 도달 시 조용히 리셋
+  curTrack.addEventListener('transitionend', () => {
+    if (curIdx >= curTotal) curGoTo(0, false);
   });
 
-  // 찜 버튼 토글
-  document.querySelectorAll('.tooltip__wish').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.preventDefault();
-      e.stopPropagation();
-      btn.classList.toggle('is-wished');
-      btn.setAttribute('aria-label', btn.classList.contains('is-wished') ? '찜 해제' : '찜하기');
-    });
+  // --- 자동 슬라이드 ---
+  function startAuto() { autoTimer = setInterval(() => curGoTo(curIdx + 1), 4500); }
+  function stopAuto()  { clearInterval(autoTimer); }
+  startAuto();
+
+  // --- 화살표 ---
+  const prevBtn = document.querySelector('.curating__arrow--prev');
+  const nextBtn = document.querySelector('.curating__arrow--next');
+  if (prevBtn) prevBtn.addEventListener('click', () => { stopAuto(); curGoTo(curIdx <= 0 ? curTotal - 1 : curIdx - 1); startAuto(); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { stopAuto(); curGoTo(curIdx + 1); startAuto(); });
+
+  // 찜 버튼 (이벤트 위임)
+  curTrack.addEventListener('click', e => {
+    const btn = e.target.closest('.tooltip__wish');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    btn.classList.toggle('is-wished');
+    btn.setAttribute('aria-label', btn.classList.contains('is-wished') ? '찜 해제' : '찜하기');
   });
 
   // 바깥 클릭 시 닫기
@@ -243,8 +263,8 @@ drawer.querySelectorAll('.nav__drawer-link').forEach(link => {
     }
   });
 
-  let curTouchX = 0;
-  let curTouchY = 0;
+  // 터치 스와이프
+  let curTouchX = 0, curTouchY = 0;
   curTrack.addEventListener('touchstart', e => {
     if (e.target.closest('.curating__hs-wrap')) return;
     curTouchX = e.touches[0].clientX;
@@ -255,7 +275,9 @@ drawer.querySelectorAll('.nav__drawer-link').forEach(link => {
     const diffX = curTouchX - e.changedTouches[0].clientX;
     const diffY = curTouchY - e.changedTouches[0].clientY;
     if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 10) {
+      stopAuto();
       curGoTo(diffX > 0 ? curIdx + 1 : curIdx - 1);
+      startAuto();
     }
   });
 }());
@@ -335,49 +357,23 @@ document.querySelectorAll('.card__wish').forEach(btn => {
 });
 
 /* ----------------------------------------------------------
-   STORY FILTER (story.html) — 드롭다운 멀티셀렉트 AND 필터
+   STORY FILTER (story.html) — 인라인 탭 필터
    ---------------------------------------------------------- */
 (function () {
-  const toggle    = document.getElementById('storyFilterToggle');
-  const panel     = document.getElementById('storyFilterPanel');
-  const countEl   = document.getElementById('storyFilterCount');
-  if (!toggle || !panel) return;
+  const tabs  = document.querySelectorAll('.story-filter-tab');
+  if (!tabs.length) return;
+  const cards = document.querySelectorAll('.story-card[data-type]');
 
-  const cards      = document.querySelectorAll('.story-card[data-type]');
-  const checkboxes = panel.querySelectorAll('input[type="checkbox"]');
-
-  // 패널 열기/닫기
-  toggle.addEventListener('click', () => {
-    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', !isOpen);
-    panel.hidden = isOpen;
-  });
-
-  // 바깥 클릭 시 닫기
-  document.addEventListener('click', e => {
-    if (!e.target.closest('#storyFilter')) {
-      toggle.setAttribute('aria-expanded', 'false');
-      panel.hidden = true;
-    }
-  });
-
-  // 필터 적용
-  function applyFilter() {
-    const checkedType = [...panel.querySelectorAll('input[data-group="type"]:checked')].map(c => c.value);
-    const checkedArea = [...panel.querySelectorAll('input[data-group="area"]:checked')].map(c => c.value);
-    const total = checkedType.length + checkedArea.length;
-
-    // 뱃지 업데이트
-    countEl.textContent = total > 0 ? total : '';
-
-    cards.forEach(card => {
-      const typeMatch = checkedType.length === 0 || checkedType.includes(card.dataset.type);
-      const areaMatch = checkedArea.length === 0 || checkedArea.includes(card.dataset.area);
-      card.classList.toggle('is-hidden', !(typeMatch && areaMatch));
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      const type = tab.dataset.type;
+      cards.forEach(card => {
+        card.classList.toggle('is-hidden', !!type && card.dataset.type !== type);
+      });
     });
-  }
-
-  checkboxes.forEach(cb => cb.addEventListener('change', applyFilter));
+  });
 }());
 
 /* ----------------------------------------------------------
