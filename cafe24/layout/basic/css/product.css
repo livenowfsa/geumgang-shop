@@ -18,7 +18,7 @@
   flex-wrap: wrap;
 }
 
-.pdp-breadcrumb__list li + li::before {
+.pdp-breadcrumb__list li+li::before {
   content: '/';
   color: var(--color-text);
   font-size: var(--font-size-caption);
@@ -35,7 +35,9 @@
   transition: color var(--transition-base);
 }
 
-.pdp-breadcrumb__link:hover { color: var(--color-text); }
+.pdp-breadcrumb__link:hover {
+  color: var(--color-text);
+}
 
 .pdp-breadcrumb__current {
   font-size: var(--font-size-caption);
@@ -53,7 +55,8 @@
   display: grid;
   grid-template-columns: 58fr 42fr;
   align-items: start;
-  margin-top: 80px;          /* 고정 헤더 높이만큼 밀어냄 */
+  margin-top: 80px;
+  /* 고정 헤더 높이만큼 밀어냄 */
   padding: 0 0 0 var(--spacing-section-x);
   height: calc(100vh - 80px);
   overflow: hidden;
@@ -64,20 +67,24 @@
    LEFT COLUMN — 이미지 세로 나열 (내부 스크롤)
    ============================================================ */
 .pdp-col-images {
-  display: flex;
-  flex-direction: column;
+  display: block;
   height: 100%;
   overflow-y: auto;
   scrollbar-width: none;
+  line-height: 0;
+  font-size: 0;
 }
 
-.pdp-col-images::-webkit-scrollbar { display: none; }
+.pdp-col-images::-webkit-scrollbar {
+  display: none;
+}
 
 .pdp-col-images__img {
   width: 100%;
   display: block;
+  margin: 0;
+  padding: 0;
   object-fit: cover;
-  flex-shrink: 0;
 }
 
 
@@ -91,7 +98,9 @@
   border-left: var(--border-width) solid var(--color-border-light);
 }
 
-.pdp-col-info::-webkit-scrollbar { display: none; }
+.pdp-col-info::-webkit-scrollbar {
+  display: none;
+}
 
 .pdp-info-sticky {
   padding: clamp(2rem, 3vw, 3rem) clamp(2rem, 3vw, 3.5rem);
@@ -102,22 +111,23 @@
    상품 기본 정보
    ============================================================ */
 .pdp-info__brand {
-  font-size: var(--font-size-caption);
+  font-size: var(--font-size-small);
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-section-title);
   color: var(--color-text);
   text-transform: uppercase;
   line-height: 1.1;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.4rem;
 }
 
 .pdp-info__name {
-  font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+  font-size: clamp(0.9rem, 1.4vw, 1.1rem);
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-heading);
   line-height: 1.1;
   color: var(--color-text);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.4rem;
+  margin-left: -0.08rem;
 }
 
 .pdp-info__price {
@@ -126,7 +136,7 @@
   letter-spacing: var(--letter-spacing-body);
   line-height: 1.1;
   color: var(--color-text);
-  margin-top: 0.3rem;
+  margin-top: 0.4rem;
   margin-bottom: 1.5rem;
 }
 
@@ -167,7 +177,10 @@
   border-radius: 0;
 }
 
-.pdp-option__select:focus { outline: none; border-color: var(--color-primary); }
+.pdp-option__select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
 
 
 /* ============================================================
@@ -203,7 +216,9 @@
   justify-content: center;
 }
 
-.pdp-qty__btn:hover { background: var(--color-border-light); }
+.pdp-qty__btn:hover {
+  background: var(--color-border-light);
+}
 
 .pdp-qty__val {
   width: 28px;
@@ -240,7 +255,10 @@
   border-color: var(--color-primary);
 }
 
-.pdp-buy-btn--primary:hover { background: #333; border-color: #333; }
+.pdp-buy-btn--primary:hover {
+  background: #333;
+  border-color: #333;
+}
 
 .pdp-buy-btn--cart {
   flex: 0 0 auto;
@@ -250,7 +268,9 @@
   border-color: var(--color-border);
 }
 
-.pdp-buy-btn--cart:hover { border-color: var(--color-primary); }
+.pdp-buy-btn--cart:hover {
+  border-color: var(--color-primary);
+}
 
 .pdp-buy-btn--wish {
   flex: 0 0 30px;
@@ -259,16 +279,24 @@
   border-color: var(--color-border);
 }
 
-.pdp-buy-btn--wish:hover { border-color: var(--color-primary); }
-.pdp-buy-btn--wish.is-wished { color: #e05; border-color: #e05; }
-.pdp-buy-btn--wish.is-wished svg { fill: #e05; }
+.pdp-buy-btn--wish:hover {
+  border-color: var(--color-primary);
+}
+
+.pdp-buy-btn--wish.is-wished {
+  color: #e05;
+  border-color: #e05;
+}
+
+.pdp-buy-btn--wish.is-wished svg {
+  fill: #e05;
+}
 
 
 /* ============================================================
    아코디언
    ============================================================ */
-.pdp-accordion {
-}
+.pdp-accordion {}
 
 .pdp-accordion__item {
   border-bottom: var(--border-width) solid var(--color-border-light);
@@ -293,7 +321,9 @@
   transition: opacity var(--transition-base);
 }
 
-.pdp-accordion__trigger:hover { opacity: 0.6; }
+.pdp-accordion__trigger:hover {
+  opacity: 0.6;
+}
 
 .pdp-accordion__icon {
   flex-shrink: 0;
@@ -362,6 +392,11 @@
 /* ============================================================
    SCENE INLINE (left column 내 공간 사진)
    ============================================================ */
+.pdp-scene-inline {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
 .pdp-scene-inline__img-wrap {
   width: 100%;
   aspect-ratio: 16 / 7;
@@ -402,7 +437,9 @@
   transition: opacity var(--transition-base);
 }
 
-.pdp-scene-inline__caption-link:hover { opacity: 0.6; }
+.pdp-scene-inline__caption-link:hover {
+  opacity: 0.6;
+}
 
 
 /* ============================================================
@@ -423,10 +460,12 @@
 }
 
 .pdp-rec__heading {
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: 0;
+  font-size: clamp(0.875rem, 1.4vw, 1.05rem);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-section-title);
+  text-transform: uppercase;
   color: var(--color-text);
+  text-align: left;
   margin-bottom: 1.75rem;
 }
 
@@ -436,7 +475,9 @@
   scrollbar-width: none;
 }
 
-.pdp-rec__track-wrap::-webkit-scrollbar { display: none; }
+.pdp-rec__track-wrap::-webkit-scrollbar {
+  display: none;
+}
 
 .pdp-rec__track {
   display: flex;
@@ -449,11 +490,14 @@
   flex-shrink: 0;
 }
 
-.pdp-rec__card .card__img-wrap {
-  position: relative;
+.pdp-rec__img-wrap {
+  width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: var(--color-border-light);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--color-border-light);
 }
 
 .pdp-rec__card .card__body {
