@@ -470,16 +470,31 @@
 }
 
 @media (max-width: 768px) {
+  .shop-header {
+    margin-top: 52px;
+    padding: var(--spacing-sm) var(--spacing-section-x) 0;
+  }
   .shop-header__title {
     display: none;
   }
 
-  .shop-tabs__btn { margin-right: 1rem; }
+  .shop-tabs__list {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .shop-tabs__btn { margin-right: 0.75rem; font-size: 11px; }
+  .shop-tabs__label { font-size: 11px; padding: 0.4rem 1rem 0.4rem 0; }
 
+  .shop-bar {
+    padding: var(--spacing-sm) var(--spacing-section-x) 0.5rem;
+  }
   .shop-bar__filter-btn { display: none; }
 
   .shop-filter-panel { display: none !important; }
 
+  .shop-grid-wrap {
+    padding: var(--spacing-sm) var(--spacing-section-x) var(--spacing-xl);
+  }
   .shop-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--spacing-md) 0.75rem;

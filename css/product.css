@@ -597,9 +597,10 @@
   /* 1단 전환: 이미지 → 정보 순서 */
   .pdp-layout {
     grid-template-columns: 1fr;
-    margin-top: 80px;
+    margin-top: 52px;
     height: auto;
     overflow: visible;
+    padding: 0;
   }
 
   .pdp-col-images {
@@ -627,12 +628,12 @@
     padding: 0.75rem var(--spacing-section-x);
   }
 
-  /* 프로그레스 바 */
+  /* 프로그레스 바 — 이미지에 맞닿게 */
   .pdp-img-progress {
     display: block;
     height: 2px;
     background: var(--color-border-light);
-    margin: 0.5rem var(--spacing-section-x) 0;
+    margin: 0;
   }
 
   .pdp-img-progress__bar {

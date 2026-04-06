@@ -238,7 +238,7 @@ input[type="search"]::-ms-clear {
    ============================================================ */
 .nav__drawer {
   position: fixed;
-  top: 80px; left: 0; right: 0;
+  top: 64px; left: 0; right: 0;
   background: #ffffff;
   border-bottom: var(--border-width) solid var(--color-border);
   padding: var(--spacing-lg) var(--spacing-section-x);
@@ -271,10 +271,31 @@ input[type="search"]::-ms-clear {
 
 .nav__drawer-link:hover { opacity: 0.5; }
 
+.nav__drawer-sub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) 0 0 var(--spacing-sm);
+}
+
+.nav__drawer-sub-link {
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-nav);
+  color: var(--color-text);
+  opacity: 0.65;
+  transition: opacity var(--transition-base);
+}
+
+.nav__drawer-sub-link:hover { opacity: 1; }
+
 /* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+  }
   .nav__inner {
     height: 52px;
     padding: 0 var(--spacing-section-x);
@@ -296,6 +317,10 @@ input[type="search"]::-ms-clear {
   }
   .nav__hamburger span {
     width: 18px;
+  }
+  .nav__drawer {
+    top: 52px;
+    padding: var(--spacing-md) var(--spacing-section-x);
   }
 
   /* 모바일 섹션 타이틀: 크기 축소 + 간격 축소 */
@@ -469,8 +494,8 @@ input[type="search"]::-ms-clear {
 
 /* 모바일 */
 @media (max-width: 768px) {
-  .hero { height: 42vh; min-height: unset; margin-top: 52px; }
-  .hero__slide { height: 42vh; }
+  .hero { height: auto; min-height: 400px; margin-top: 52px; }
+  .hero__slide { height: 400px; }
   .hero__slide::after {
     background: linear-gradient(
       to bottom,
@@ -479,7 +504,8 @@ input[type="search"]::-ms-clear {
       rgba(0, 0, 0, 0.0) 100%
     );
   }
-  .hero__title { letter-spacing: var(--letter-spacing-heading); font-size: clamp(1.5rem, 3vw, 2.2rem); }
+  .hero__title { letter-spacing: var(--letter-spacing-heading); font-size: 1.75rem !important; }
+  .hero__sub { font-size: var(--font-size-caption) !important; }
   .hero__arrow { display: none; }
   .hero__overlay {
     left: 50%;
@@ -1344,13 +1370,22 @@ a.curating__hotspot-tooltip {
   .curating__slide:first-child { visibility: visible; pointer-events: auto; }
   .curating__slide.is-current { visibility: visible; pointer-events: auto; }
 
-  /* 툴팁 방향: 핫스팟 위치에 따라 자동 */
+  /* 툴팁 방향: 핫스팟 위치에 따라 자동 + 축소 */
   .curating__hotspot-tooltip {
-    width: 180px;
+    width: 100px;
     left: auto;
     right: 0;
     transform: none;
+    padding-bottom: 8px;
   }
+  .curating__hotspot-tooltip .tooltip__brand { font-size: 7px; padding: 0 6px; margin-bottom: 2px; }
+  .curating__hotspot-tooltip .tooltip__name { font-size: 9px; padding: 0 6px; margin-bottom: 2px; line-height: 1.2; }
+  .curating__hotspot-tooltip .tooltip__price { font-size: 9px; padding: 0 6px; margin-bottom: 3px; }
+  .curating__hotspot-tooltip .tooltip__cta { font-size: 8px; padding: 0 6px; }
+  .curating__hotspot-tooltip .tooltip__img { margin-bottom: 4px; }
+  .curating__hotspot-tooltip .tooltip__wish { top: 3px; right: 3px; }
+  .curating__hotspot-tooltip .tooltip__wish svg { width: 9px; height: 9px; }
+  .curating__hotspot-dot { width: 24px; height: 24px; font-size: 12px; }
   .curating__hotspot-tooltip::after {
     left: auto;
     right: 18px;
@@ -1365,7 +1400,7 @@ a.curating__hotspot-tooltip {
     right: auto;
   }
   .curating__hotspot-tooltip {
-    width: 180px;
+    width: 120px;
     left: 0;
     transform: none;
   }
@@ -1810,6 +1845,10 @@ a.curating__hotspot-tooltip {
 @media (max-width: 768px) {
   .footer__top {
     grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+  .footer__about-desc {
+    margin-bottom: 0;
   }
   /* ABOUT US: 타이틀 + 아래 Brand · Story */
   .footer__aboutus-title {
@@ -1820,13 +1859,13 @@ a.curating__hotspot-tooltip {
     gap: var(--spacing-sm);
   }
 
-  /* CONTACT: 타이틀 + 아래 정보 한 줄 */
+  /* CONTACT: 타이틀 + 아래 세로 나열 */
   .footer__contact-title {
     margin-bottom: 4px;
   }
   .footer__contact-list {
-    flex-direction: row;
-    gap: var(--spacing-sm);
+    flex-direction: column;
+    gap: 2px;
   }
   .footer__sns-icons {
     margin-top: 4px;
@@ -1844,6 +1883,10 @@ a.curating__hotspot-tooltip {
   .footer__biz-line {
     white-space: normal;
     word-break: keep-all;
+  }
+  .footer__biz {
+    font-size: 9px;
+    line-height: 1.6;
   }
 }
 
@@ -2178,6 +2221,18 @@ a.curating__hotspot-tooltip {
 }
 
 /* 반응형 */
+@media (max-width: 768px) {
+  .story-header {
+    padding: calc(52px + clamp(1.5rem, 3vw, 2.5rem)) var(--spacing-section-x) var(--spacing-md);
+  }
+  .story-header__title {
+    font-size: var(--font-size-h2);
+  }
+  .story-grid {
+    padding: var(--spacing-md) var(--spacing-section-x) var(--spacing-xl);
+  }
+}
+
 @media (max-width: 640px) {
   .story-grid__cards {
     grid-template-columns: 1fr;
@@ -2373,7 +2428,7 @@ a.curating__hotspot-tooltip {
 /* 첨부파일 업로드 */
 .contact-form__label-opt {
   font-size: 11px;
-  color: rgba(26, 20, 14, 0.4);
+  color: #1a1a1a;
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-body);
   text-transform: none;
@@ -2409,18 +2464,18 @@ a.curating__hotspot-tooltip {
 }
 
 .contact-form__file-icon {
-  color: rgba(26, 20, 14, 0.35);
+  color: #1a1a1a;
 }
 
 .contact-form__file-text {
   font-size: 0.8125rem;
-  color: rgba(26, 20, 14, 0.55);
+  color: #1a1a1a;
   letter-spacing: var(--letter-spacing-korean-sm);
 }
 
 .contact-form__file-hint {
   font-size: 11px;
-  color: rgba(26, 20, 14, 0.3);
+  color: #1a1a1a;
   letter-spacing: 0.08em;
 }
 
@@ -2471,6 +2526,25 @@ a.curating__hotspot-tooltip {
     border-right: none;
     border-bottom: var(--border-width) solid var(--color-border-light);
     padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-page__left {
+    display: none;
+  }
+  .contact-page__right {
+    padding: var(--spacing-md) var(--spacing-section-x);
+  }
+  .contact-form__footer {
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+  }
+  .contact-form__submit,
+  .contact-form__cancel {
+    flex: 1;
+    padding: 0.75rem 0;
+    text-align: center;
   }
 }
 
@@ -2638,14 +2712,48 @@ a.curating__hotspot-tooltip {
 
 /* 반응형 */
 @media (max-width: 768px) {
-  .about-hero { height: 50vh; margin-top: 52px; }
+  .about-hero {
+    height: 50vh;
+    margin-top: 52px;
+    margin-left: var(--spacing-section-x);
+    margin-right: var(--spacing-section-x);
+  }
+  .about-hero__text {
+    font-size: 1.1rem;
+  }
+  .about-hero__text--en {
+    font-size: 0.6rem;
+  }
+  .about-body {
+    padding: clamp(2rem, 5vw, 3rem) var(--spacing-section-x);
+  }
+  .about-body__title {
+    font-size: 0.85rem;
+    margin-bottom: var(--spacing-md);
+  }
+  .about-body__text {
+    gap: var(--spacing-sm);
+  }
+  .about-body__text p {
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+  .about-grid {
+    padding: 0 var(--spacing-section-x) clamp(2rem, 5vw, 3rem);
+  }
   .about-grid__inner {
     grid-template-columns: 1fr;
-    gap: var(--spacing-xl);
+    gap: var(--spacing-md);
   }
   .about-grid__img {
     aspect-ratio: 4 / 3;
   }
+  .about-grid__caption {
+    padding: var(--spacing-xs) 0;
+  }
+  .about-grid__num { font-size: 9px; }
+  .about-grid__name { font-size: 10px; }
+  .about-grid__desc { font-size: 9px; line-height: 1.4; }
 }
 
 /* ============================================================
@@ -2932,6 +3040,25 @@ a.curating__hotspot-tooltip {
   .cart-table-wrap {
     overflow-x: auto;
   }
+}
+
+/* ============================================================
+   COMING SOON (준비중)
+   ============================================================ */
+.coming-soon {
+  padding-top: 64px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-background);
+}
+
+.coming-soon__text {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-korean-sm);
+  color: var(--color-text);
 }
 
 /* ============================================================
