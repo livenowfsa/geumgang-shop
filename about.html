@@ -82,7 +82,8 @@
         </ul>
       </nav>
 
-      <div class="nav__actions">
+      <!-- 우: 데스크톱 전용 -->
+      <div class="nav__actions nav__actions--desktop">
         <a href="login.html" class="nav__login">LOGIN</a>
         <button class="nav__icon-btn" aria-label="검색">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -105,9 +106,30 @@
         </button>
       </div>
 
-      <button class="nav__hamburger" aria-label="메뉴 열기" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <!-- 우: 모바일 전용 (검색 · 장바구니 · 마이페이지 · 햄버거) -->
+      <div class="nav__actions nav__actions--mobile">
+        <button class="nav__icon-btn" aria-label="검색">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/>
+          </svg>
+        </button>
+        <a href="cart.html" class="nav__icon-btn" aria-label="장바구니">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </a>
+        <a href="login.html" class="nav__icon-btn" aria-label="마이페이지">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </a>
+        <button class="nav__hamburger" aria-label="메뉴 열기" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
 
       <!-- 검색바 오버레이 -->
       <div class="nav__search-bar" aria-hidden="true"><div class="nav__search-inner">
@@ -137,87 +159,64 @@
   </div>
 
   <!-- ======================================================
-       ABOUT HERO
+       상단: 풀와이드 히어로 이미지 + 하단 중앙 문구
   ======================================================= -->
-  <section class="about-page-hero" style="background-image: url('images/about-main.jpg');">
-    <div class="about-page-hero__overlay"></div>
-    <div class="about-page-hero__content">
-      <h1 class="about-page-hero__title">공간을 이루는<br>모든 것의 연결</h1>
-      <p class="about-page-hero__desc">자연 소재의 본질적인 아름다움과 시간이 지나도<br>변하지 않는 가치로 공간을 완성합니다.</p>
-      <p class="about-page-hero__desc about-page-hero__desc--en">We complete spaces with the essential beauty of natural materials<br>and values that endure over time.</p>
-    </div>
-    <p class="about-page-hero__about-us">ABOUT US</p>
-  </section>
-
-  <!-- ======================================================
-       MANIFESTO
-  ======================================================= -->
-  <section class="about-page-manifesto">
-    <div class="about-page-manifesto__inner">
-
-      <div class="about-page-manifesto__left">
-        <p class="about-page-manifesto__label">OUR PHILOSOPHY</p>
-        <h2 class="about-page-manifesto__lead">
-          공간은 가구와 소재,<br>그리고 구조가<br>어우러질 때<br>비로소 하나의 결을<br>이룹니다.
-        </h2>
-      </div>
-
-      <div class="about-page-manifesto__right">
-        <p class="about-page-manifesto__body">
-          흩어져 있던 요소들이 자연스럽게 이어지는 순간, 공간은 단순한 형태를 넘어 보이지 않는 흐름이 머무는 곳에서 고유한 분위기를 만들어갑니다.
-        </p>
-        <p class="about-page-manifesto__body">
-          자재스는 가구에서 시작해 공간을 이루는 다양한 자재에 이르기까지, 모든 요소가 끊기지 않고 이어지는 흐름을 담아내며, 그 안에서 완성되는 공간을 느껴보시길 바랍니다.
-        </p>
-      </div>
-
+  <section class="about-hero">
+    <div class="about-hero__img" style="background-image: url('images/about-main.jpg');"></div>
+    <div class="about-hero__overlay"></div>
+    <div class="about-hero__caption">
+      <p class="about-hero__text">공간을 이루는 모든 것의 연결</p>
+      <p class="about-hero__text--en">We complete spaces with the essential beauty<br>of natural materials and values that endure over time.</p>
     </div>
   </section>
 
   <!-- ======================================================
-       BRAND VALUES
+       중단: ABOUT US 타이틀 + 본문
   ======================================================= -->
-  <section class="about-page-values">
-    <div class="about-page-values__inner">
-
-      <div class="about-page-values__item">
-        <span class="about-page-values__num">01</span>
-        <h3 class="about-page-values__title">MATERIAL</h3>
-        <p class="about-page-values__desc">자연 소재가 지닌 본질적인 아름다움을 존중합니다. 나무의 결, 돌의 무게감, 패브릭의 질감이 공간에 생명을 불어넣습니다.</p>
+  <section class="about-body">
+    <div class="about-body__inner">
+      <h2 class="about-body__title">ABOUT US</h2>
+      <div class="about-body__text">
+        <p>공간은 가구와 소재, 그리고 구조가 어우러질 때 비로소 하나의 결을 이룹니다.</p>
+        <p>흩어져 있던 요소들이 자연스럽게 이어지는 순간, 공간은 단순한 형태를 넘어 보이지 않는<br>흐름이 머무는 곳에서 고유한 분위기를 만들어갑니다.</p>
+        <p>자재스는 가구에서 시작해 공간을 이루는 다양한 자재에 이르기까지, 모든 요소가 끊기지 않고<br>이어지는 흐름을 담아내며, 그 안에서 완성되는 공간을 느껴보시길 바랍니다.</p>
       </div>
-
-      <div class="about-page-values__item">
-        <span class="about-page-values__num">02</span>
-        <h3 class="about-page-values__title">SPACE</h3>
-        <p class="about-page-values__desc">가구를 넘어 공간 전체의 흐름을 설계합니다. 하나의 가구가 놓이는 순간, 공간의 이야기가 시작됩니다.</p>
-      </div>
-
-      <div class="about-page-values__item">
-        <span class="about-page-values__num">03</span>
-        <h3 class="about-page-values__title">TIME</h3>
-        <p class="about-page-values__desc">시간이 지나도 변하지 않는 견고함과 아름다움을 추구합니다. 오래 사용할수록 깊어지는 것들을 만듭니다.</p>
-      </div>
-
     </div>
   </section>
 
   <!-- ======================================================
-       IMAGE STRIP
+       하단: 이미지 3열 그리드 + 각 이미지 하단 문구
   ======================================================= -->
-  <div class="about-page-strip">
-    <div class="about-page-strip__img" data-bg="images/curating-living.jpg"></div>
-    <div class="about-page-strip__img" data-bg="images/curating-dining.jpg"></div>
-    <div class="about-page-strip__img" data-bg="images/curating-bedroom.jpg"></div>
-  </div>
+  <section class="about-grid">
+    <div class="about-grid__inner">
 
-  <!-- ======================================================
-       CTA
-  ======================================================= -->
-  <section class="about-page-cta">
-    <div class="about-page-cta__inner">
-      <p class="about-page-cta__label">GET IN TOUCH</p>
-      <h2 class="about-page-cta__heading">당신의 공간을<br>함께 만들어가겠습니다.</h2>
-      <a href="contact.html" class="about-page-cta__btn">문의하기</a>
+      <div class="about-grid__item">
+        <div class="about-grid__img" data-bg="images/curating-living.jpg"></div>
+        <div class="about-grid__caption">
+          <span class="about-grid__num">01</span>
+          <h3 class="about-grid__name">MATERIAL</h3>
+          <p class="about-grid__desc">자연 소재가 지닌 본질적인 아름다움을 존중합니다.<br>나무의 결, 돌의 무게감, 패브릭의 질감이 공간에 생명을 불어넣습니다.</p>
+        </div>
+      </div>
+
+      <div class="about-grid__item">
+        <div class="about-grid__img" data-bg="images/curating-dining.jpg"></div>
+        <div class="about-grid__caption">
+          <span class="about-grid__num">02</span>
+          <h3 class="about-grid__name">SPACE</h3>
+          <p class="about-grid__desc">가구를 넘어 공간 전체의 흐름을 설계합니다.<br>하나의 가구가 놓이는 순간, 공간의 이야기가 시작됩니다.</p>
+        </div>
+      </div>
+
+      <div class="about-grid__item">
+        <div class="about-grid__img" data-bg="images/curating-bedroom.jpg"></div>
+        <div class="about-grid__caption">
+          <span class="about-grid__num">03</span>
+          <h3 class="about-grid__name">TIME</h3>
+          <p class="about-grid__desc">시간이 지나도 변하지 않는 견고함과 아름다움을 추구합니다.<br>오래 사용할수록 깊어지는 것들을 만듭니다.</p>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -236,15 +235,22 @@
             오랜 시간이 지나도 변하지 않는 견고함.<br>
             당신의 공간을 위한 단 하나의 가구.
           </p>
-          <a href="story.html" class="footer__about-link">ABOUT →</a>
+        </div>
+
+        <div class="footer__aboutus">
+          <p class="footer__aboutus-title">ABOUT US</p>
+          <ul class="footer__aboutus-list">
+            <li><a href="about.html" class="footer__aboutus-link">Brand</a></li>
+            <li><a href="story.html" class="footer__aboutus-link">Story</a></li>
+          </ul>
         </div>
 
         <div class="footer__contact">
           <p class="footer__contact-title">CONTACT</p>
           <ul class="footer__contact-list">
-            <li><span>Tel</span><span>02-000-0000</span></li>
-            <li><span>Email</span><span>hello@zazes.kr</span></li>
-            <li><span>Hours</span><span>월–토 10:00–19:00 (일 휴무)</span></li>
+            <li>T. 02.000.0000</li>
+            <li>E. hello@zazes.kr</li>
+            <li>Mon-Fri 10:00-17:00</li>
           </ul>
           <div class="footer__sns-icons">
             <a href="#" class="footer__sns-link" aria-label="Instagram">
@@ -266,8 +272,8 @@
           <p class="footer__info-title">INFO</p>
           <ul class="footer__info-list">
             <li><a href="#" class="footer__info-link">이용약관</a></li>
-            <li><a href="#" class="footer__info-link">개인정보처리방침</a></li>
             <li><a href="#" class="footer__info-link">이용안내</a></li>
+            <li><a href="#" class="footer__info-link">개인정보처리방침</a></li>
           </ul>
         </div>
 
@@ -275,15 +281,15 @@
 
       <div class="footer__bottom">
         <div class="footer__biz">
-          <span>상호명: 주식회사 ZAZES</span>
-          <span>대표자: 홍길동</span>
-          <span>사업자등록번호: 000-00-00000</span>
-          <span>통신판매업신고: 제2025-서울강남-0000호</span>
-          <span>주소: 서울특별시 강남구 도산대로 000, ZAZES빌딩 3F</span>
-          <span>대표전화: 02-000-0000</span>
-          <span>이메일: hello@zazes.kr</span>
+          <span>상호 주식회사 ZAZES(자재스)</span>
+          <span>대표 홍길동</span>
+          <span>사업자등록번호 000-00-00000</span>
+          <span>통신판매업신고 제2025-서울강남-0000호</span><br>
+          <span>주소 서울특별시 강남구 도산대로 000, ZAZES Building 3F</span>
+          <span>대표전화 02-000-0000</span>
+          <span>이메일 hello@zazes.kr</span>
+          <span>© 2026 ZAZES. All rights reserved.</span>
         </div>
-        <p class="footer__copy">© 2026 ZAZES. All rights reserved.</p>
       </div>
 
     </div>

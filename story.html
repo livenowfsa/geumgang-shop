@@ -85,8 +85,8 @@
         </ul>
       </nav>
 
-      <!-- 우: 아이콘 + 언어 -->
-      <div class="nav__actions">
+      <!-- 우: 데스크톱 전용 -->
+      <div class="nav__actions nav__actions--desktop">
         <a href="login.html" class="nav__login">LOGIN</a>
         <button class="nav__icon-btn" aria-label="검색">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -109,10 +109,30 @@
         </button>
       </div>
 
-      <!-- 햄버거 (모바일) -->
-      <button class="nav__hamburger" aria-label="메뉴 열기" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <!-- 우: 모바일 전용 (검색 · 장바구니 · 마이페이지 · 햄버거) -->
+      <div class="nav__actions nav__actions--mobile">
+        <button class="nav__icon-btn" aria-label="검색">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/>
+          </svg>
+        </button>
+        <a href="cart.html" class="nav__icon-btn" aria-label="장바구니">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </a>
+        <a href="login.html" class="nav__icon-btn" aria-label="마이페이지">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </a>
+        <button class="nav__hamburger" aria-label="메뉴 열기" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
 
       <!-- 검색바 오버레이 -->
       <div class="nav__search-bar" aria-hidden="true"><div class="nav__search-inner">
@@ -147,7 +167,7 @@
   ======================================================= -->
   <section class="story-header">
     <div class="story-header__inner">
-      <h1 class="story-header__title">ZAZES가<br>만들어온 공간들</h1>
+      <h1 class="story-header__title">PORTFOLIO</h1>
       <div class="story-filter-tabs">
         <button class="story-filter-tab is-active" data-type="">전체</button>
         <button class="story-filter-tab" data-type="리빙">리빙</button>
@@ -172,7 +192,7 @@
           <div class="story-card__img-wrap">
             <div class="story-card__img" data-bg="images/curating-living.jpg"></div>
             <div class="story-card__hover">
-              <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
+              <span class="story-card__hover-text">금강 PORTFOLIO 보기</span>
               <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
                 <polyline points="15 3 21 3 21 9"/>
@@ -190,7 +210,7 @@
           <div class="story-card__img-wrap">
             <div class="story-card__img" data-bg="images/cat-furniture.jpg"></div>
             <div class="story-card__hover">
-              <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
+              <span class="story-card__hover-text">금강 PORTFOLIO 보기</span>
               <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
                 <polyline points="15 3 21 3 21 9"/>
@@ -208,7 +228,7 @@
           <div class="story-card__img-wrap">
             <div class="story-card__img" data-bg="images/curating-dining.jpg"></div>
             <div class="story-card__hover">
-              <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
+              <span class="story-card__hover-text">금강 PORTFOLIO 보기</span>
               <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
                 <polyline points="15 3 21 3 21 9"/>
@@ -226,7 +246,7 @@
           <div class="story-card__img-wrap">
             <div class="story-card__img" data-bg="images/curating-bedroom.jpg"></div>
             <div class="story-card__hover">
-              <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
+              <span class="story-card__hover-text">금강 PORTFOLIO 보기</span>
               <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
                 <polyline points="15 3 21 3 21 9"/>
@@ -244,7 +264,7 @@
           <div class="story-card__img-wrap">
             <div class="story-card__img" data-bg="images/hero-02.jpg"></div>
             <div class="story-card__hover">
-              <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
+              <span class="story-card__hover-text">금강 PORTFOLIO 보기</span>
               <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
                 <polyline points="15 3 21 3 21 9"/>
@@ -262,7 +282,7 @@
           <div class="story-card__img-wrap">
             <div class="story-card__img" data-bg="images/cat-lighting.jpg"></div>
             <div class="story-card__hover">
-              <span class="story-card__hover-text">ZAZES Portfolio 보기</span>
+              <span class="story-card__hover-text">금강 PORTFOLIO 보기</span>
               <svg class="story-card__hover-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
                 <polyline points="15 3 21 3 21 9"/>
@@ -285,17 +305,71 @@
   ======================================================= -->
   <footer class="footer">
     <div class="footer__inner">
-      <div class="footer__brand">ZAZES</div>
-      <div class="footer__biz">
-        <span>상호명: 주식회사 ZAZES</span>
-        <span>대표자: 홍길동</span>
-        <span>사업자등록번호: 000-00-00000</span>
-        <span>통신판매업신고: 제2025-서울강남-0000호</span>
-        <span>주소: 서울특별시 강남구 도산대로 000, ZAZES빌딩 3F</span>
-        <span>대표전화: 02-000-0000</span>
-        <span>이메일: hello@zazes.kr</span>
+
+      <div class="footer__top">
+        <div class="footer__about">
+          <div class="footer__brand">ZAZES</div>
+          <p class="footer__about-desc">
+            자연 소재의 본질적인 아름다움과<br>
+            오랜 시간이 지나도 변하지 않는 견고함.<br>
+            당신의 공간을 위한 단 하나의 가구.
+          </p>
+        </div>
+
+        <div class="footer__aboutus">
+          <p class="footer__aboutus-title">ABOUT US</p>
+          <ul class="footer__aboutus-list">
+            <li><a href="about.html" class="footer__aboutus-link">Brand</a></li>
+            <li><a href="story.html" class="footer__aboutus-link">Story</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__contact">
+          <p class="footer__contact-title">CONTACT</p>
+          <ul class="footer__contact-list">
+            <li>T. 02.000.0000</li>
+            <li>E. hello@zazes.kr</li>
+            <li>Mon-Fri 10:00-17:00</li>
+          </ul>
+          <div class="footer__sns-icons">
+            <a href="#" class="footer__sns-link" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="#" class="footer__sns-link" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__info">
+          <p class="footer__info-title">INFO</p>
+          <ul class="footer__info-list">
+            <li><a href="#" class="footer__info-link">이용약관</a></li>
+            <li><a href="#" class="footer__info-link">이용안내</a></li>
+            <li><a href="#" class="footer__info-link">개인정보처리방침</a></li>
+          </ul>
+        </div>
       </div>
-      <p class="footer__copy">© 2026 ZAZES. All rights reserved.</p>
+
+      <div class="footer__bottom">
+        <div class="footer__biz">
+          <span>상호 주식회사 ZAZES(자재스)</span>
+          <span>대표 홍길동</span>
+          <span>사업자등록번호 000-00-00000</span>
+          <span>통신판매업신고 제2025-서울강남-0000호</span><br>
+          <span>주소 서울특별시 강남구 도산대로 000, ZAZES Building 3F</span>
+          <span>대표전화 02-000-0000</span>
+          <span>이메일 hello@zazes.kr</span>
+          <span>© 2026 ZAZES. All rights reserved.</span>
+        </div>
+      </div>
+
     </div>
   </footer>
 

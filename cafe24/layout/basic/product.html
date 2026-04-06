@@ -1,5 +1,5 @@
 <!--@layout(/layout/basic/layout.html)-->
-<!--@js(/layout/basic/js/product.js)-->
+<!--@css(/layout/basic/css/product.css)-->
 
 <!-- ======================================================
        PDP LAYOUT — 좌우 2단
@@ -9,25 +9,32 @@
 
     <!-- ── 좌: 이미지 컬럼 ── -->
     <div class="pdp-col-images">
+      <div class="pdp-col-images__track">
 
-      <!-- 제품 이미지 (메인 3장) -->
-      <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-01.jpg" alt="루나 라운지 체어 이미지 1" class="pdp-col-images__img" loading="eager" />
-      <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-02.jpg" alt="루나 라운지 체어 이미지 2" class="pdp-col-images__img" loading="lazy" />
-      <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-03.jpg" alt="루나 라운지 체어 이미지 3" class="pdp-col-images__img" loading="lazy" />
+        <!-- 제품 이미지 (메인 3장) -->
+        <img src="/web/upload/images/product-01.jpg" alt="루나 라운지 체어 이미지 1" class="pdp-col-images__img" loading="eager" />
+        <img src="/web/upload/images/product-02.jpg" alt="루나 라운지 체어 이미지 2" class="pdp-col-images__img" loading="lazy" />
+        <img src="/web/upload/images/product-03.jpg" alt="루나 라운지 체어 이미지 3" class="pdp-col-images__img" loading="lazy" />
 
-      <!-- 상세 이미지 -->
-      <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-detail-01.jpg" alt="상품 상세 이미지 1" class="pdp-col-images__img" loading="lazy" />
-      <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-detail-02.jpg" alt="상품 상세 이미지 2" class="pdp-col-images__img" loading="lazy" />
+        <!-- 상세 이미지 -->
+        <img src="/web/upload/images/product-detail-01.jpg" alt="상품 상세 이미지 1" class="pdp-col-images__img" loading="lazy" />
+        <img src="/web/upload/images/product-detail-02.jpg" alt="상품 상세 이미지 2" class="pdp-col-images__img" loading="lazy" />
 
-      <!-- 공간 사진 (가로형, 마지막) -->
-      <div class="pdp-scene-inline">
-        <div class="pdp-scene-inline__caption">
-          <p class="pdp-scene-inline__caption-text">이 제품이 실제 적용된 공간</p>
-          <a href="#" class="pdp-scene-inline__caption-link" target="_blank">공간 스토리 보기 →</a>
-        </div>
-        <div class="pdp-scene-inline__img-wrap">
-          <img src="https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-scene.jpg" alt="루나 라운지 체어 공간 적용 이미지" class="pdp-scene-inline__img" loading="lazy" />
-        </div>
+        <!-- 공간 이미지 -->
+        <img src="/web/upload/images/product-scene.jpg" alt="실제 적용된 공간 1" class="pdp-col-images__img pdp-col-images__img--scene" loading="lazy" />
+        <img src="/web/upload/images/product-scene.jpg" alt="실제 적용된 공간 2" class="pdp-col-images__img pdp-col-images__img--scene" loading="lazy" />
+        <img src="/web/upload/images/product-scene.jpg" alt="실제 적용된 공간 3" class="pdp-col-images__img pdp-col-images__img--scene" loading="lazy" />
+
+      </div>
+
+      <!-- 프로그레스 바 (모바일) -->
+      <div class="pdp-img-progress" aria-hidden="true">
+        <div class="pdp-img-progress__bar"></div>
+      </div>
+
+      <div class="pdp-scene-caption">
+        <span class="pdp-scene-caption__label">실제 적용된 공간</span>
+        <a href="#" class="pdp-scene-caption__link" target="_blank">공간 자세히 보기</a>
       </div>
 
     </div><!-- /pdp-col-images -->
@@ -40,30 +47,35 @@
         <h2 class="pdp-info__name">루나 라운지 체어</h2>
         <p class="pdp-info__price">1,290,000원</p>
 
-        <!-- 색상 옵션 -->
+        <!-- 색상 선택 (select 드롭다운) -->
         <div class="pdp-option">
-          <label class="pdp-option__label" for="color-select">COLOR</label>
           <select class="pdp-option__select" id="color-select">
+            <option value="" disabled selected>색상 선택</option>
             <option value="오트밀">오트밀</option>
             <option value="차콜">차콜</option>
             <option value="테라코타">테라코타</option>
           </select>
         </div>
 
-        <!-- 수량 + 구매 버튼 (한 줄) -->
+        <!-- 수량 + 구매 버튼 -->
         <div class="pdp-buy-row">
           <div class="pdp-qty__ctrl">
-            <button class="pdp-qty__btn" id="qty-minus" aria-label="수량 줄이기">−</button>
-            <span class="pdp-qty__val" id="qty-val" aria-live="polite">1</span>
-            <button class="pdp-qty__btn" id="qty-plus" aria-label="수량 늘리기">+</button>
+            <span class="pdp-qty__label">수량</span>
+            <div class="pdp-qty__wrap">
+              <button class="pdp-qty__btn" id="qty-minus" aria-label="수량 줄이기">−</button>
+              <span class="pdp-qty__val" id="qty-val" aria-live="polite">1</span>
+              <button class="pdp-qty__btn" id="qty-plus" aria-label="수량 늘리기">+</button>
+            </div>
           </div>
-          <button class="pdp-buy-btn pdp-buy-btn--primary" type="button">구매하기</button>
-          <button class="pdp-buy-btn pdp-buy-btn--cart" type="button">장바구니</button>
-          <button class="pdp-buy-btn pdp-buy-btn--wish" type="button" aria-label="찜하기">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-            </svg>
-          </button>
+          <div class="pdp-buy-buttons">
+            <button class="pdp-buy-btn pdp-buy-btn--primary" type="button">구매하기</button>
+            <button class="pdp-buy-btn pdp-buy-btn--cart" type="button">장바구니</button>
+            <button class="pdp-buy-btn pdp-buy-btn--wish" type="button" aria-label="찜하기">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <!-- 아코디언 정보 -->
@@ -139,6 +151,7 @@
             </div>
           </div>
 
+
         </div><!-- /pdp-accordion -->
 
       </div><!-- /pdp-info-sticky -->
@@ -157,28 +170,28 @@
           <div class="pdp-rec__track">
 
             <article class="card pdp-rec__card">
-              <div class="pdp-rec__img-wrap" style="background-image:url('https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-rec-01.jpg')"></div>
+              <div class="pdp-rec__img-wrap" style="background-image:url('/web/upload/images/product-rec-01.jpg')"></div>
               <div class="card__body">
                 <p class="card__name">노르드 암체어</p>
               </div>
             </article>
 
             <article class="card pdp-rec__card">
-              <div class="pdp-rec__img-wrap" style="background-image:url('https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-rec-02.jpg')"></div>
+              <div class="pdp-rec__img-wrap" style="background-image:url('/web/upload/images/product-rec-02.jpg')"></div>
               <div class="card__body">
                 <p class="card__name">베이직 리딩 체어</p>
               </div>
             </article>
 
             <article class="card pdp-rec__card">
-              <div class="pdp-rec__img-wrap" style="background-image:url('https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-rec-03.jpg')"></div>
+              <div class="pdp-rec__img-wrap" style="background-image:url('/web/upload/images/product-rec-03.jpg')"></div>
               <div class="card__body">
                 <p class="card__name">핀 라운지 체어</p>
               </div>
             </article>
 
             <article class="card pdp-rec__card">
-              <div class="pdp-rec__img-wrap" style="background-image:url('https://ecimg.cafe24img.com/pg2489b06181677072/oliveves/web/upload/images/product-rec-04.jpg')"></div>
+              <div class="pdp-rec__img-wrap" style="background-image:url('/web/upload/images/product-rec-04.jpg')"></div>
               <div class="card__body">
                 <p class="card__name">폼 오토만</p>
               </div>
@@ -189,3 +202,5 @@
       </div>
     </div>
   </section>
+
+<!--@js(/layout/basic/js/product.js)-->

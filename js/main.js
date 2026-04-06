@@ -180,17 +180,20 @@ drawer.querySelectorAll('.nav__drawer-link').forEach(link => {
   const curTrack   = document.querySelector('.curating__track');
   if (!curTrack) return;
 
-  const origSlides = Array.from(curTrack.querySelectorAll('.curating__slide'));
-  const curTotal   = origSlides.length;
+  const slides     = Array.from(curTrack.querySelectorAll('.curating__slide'));
+  const curTotal   = slides.length;
   const curCurrent = document.querySelector('.curating__current');
   let curIdx  = 0;
-  let autoTimer;
+  let isAnimating = false;
 
-  // 슬라이드 복제 (무한 루프용)
-  origSlides.forEach(s => curTrack.appendChild(s.cloneNode(true)));
-
-  // --- 핫스팟 초기화 (복제 후 전체 대상) ---
+  // --- 핫스팟 초기화 ---
   function initHotspots() {
+    // 모바일: 핫스팟 X위치에 따라 툴팁 좌/우 정렬
+    document.querySelectorAll('.curating__hs-wrap').forEach(wrap => {
+      const x = parseFloat(wrap.style.getPropertyValue('--hs-x')) || 50;
+      if (x < 50) wrap.setAttribute('data-tip-dir', 'left');
+    });
+
     document.querySelectorAll('.curating__hs-wrap').forEach(wrap => {
       let leaveTimer;
 
@@ -221,30 +224,31 @@ drawer.querySelectorAll('.nav__drawer-link').forEach(link => {
   }
   initHotspots();
 
-  // --- 슬라이드 이동 ---
-  function curGoTo(index, animate = true) {
-    if (!animate) curTrack.style.transition = 'none';
-    curIdx = index;
+  // --- 슬라이드 이동 (복제 없이 래핑) ---
+  function curGoTo(index) {
+    if (isAnimating) return;
+    const prevIdx = curIdx;
+    curIdx = ((index % curTotal) + curTotal) % curTotal;
+    // 이동 전: 이전+다음 슬라이드 모두 보이게
+    slides[prevIdx].classList.add('is-current');
+    slides[curIdx].classList.add('is-current');
     curTrack.style.transform = `translateX(-${curIdx * 100}%)`;
-    curCurrent.textContent = String((curIdx % curTotal) + 1).padStart(2, '0');
-    if (!animate) requestAnimationFrame(() => requestAnimationFrame(() => { curTrack.style.transition = ''; }));
+    curCurrent.textContent = String(curIdx + 1).padStart(2, '0');
+    isAnimating = true;
   }
+  slides[0].classList.add('is-current');
 
-  // 복제 구간 도달 시 조용히 리셋
   curTrack.addEventListener('transitionend', () => {
-    if (curIdx >= curTotal) curGoTo(0, false);
+    // 이동 완료 후: 현재 슬라이드만 남기기
+    slides.forEach((s, i) => s.classList.toggle('is-current', i === curIdx));
+    isAnimating = false;
   });
-
-  // --- 자동 슬라이드 ---
-  function startAuto() { autoTimer = setInterval(() => curGoTo(curIdx + 1), 4500); }
-  function stopAuto()  { clearInterval(autoTimer); }
-  startAuto();
 
   // --- 화살표 ---
   const prevBtn = document.querySelector('.curating__arrow--prev');
   const nextBtn = document.querySelector('.curating__arrow--next');
-  if (prevBtn) prevBtn.addEventListener('click', () => { stopAuto(); curGoTo(curIdx <= 0 ? curTotal - 1 : curIdx - 1); startAuto(); });
-  if (nextBtn) nextBtn.addEventListener('click', () => { stopAuto(); curGoTo(curIdx + 1); startAuto(); });
+  if (prevBtn) prevBtn.addEventListener('click', () => { curGoTo(curIdx - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { curGoTo(curIdx + 1); });
 
   // 찜 버튼 (이벤트 위임)
   curTrack.addEventListener('click', e => {
@@ -275,9 +279,7 @@ drawer.querySelectorAll('.nav__drawer-link').forEach(link => {
     const diffX = curTouchX - e.changedTouches[0].clientX;
     const diffY = curTouchY - e.changedTouches[0].clientY;
     if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 10) {
-      stopAuto();
       curGoTo(diffX > 0 ? curIdx + 1 : curIdx - 1);
-      startAuto();
     }
   });
 }());

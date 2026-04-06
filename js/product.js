@@ -97,4 +97,41 @@
     });
   });
 
+  /* ----------------------------------------------------------
+     모바일 이미지 슬라이더 + 프로그레스 바
+  ---------------------------------------------------------- */
+  const isMobile = () => window.innerWidth <= 768;
+
+  const pdpTrack = document.querySelector('.pdp-col-images__track');
+  const progressBar = document.querySelector('.pdp-img-progress__bar');
+
+  if (pdpTrack && progressBar) {
+    const imgs = pdpTrack.querySelectorAll('.pdp-col-images__img');
+    const total = imgs.length;
+    let pdpIdx = 0;
+    let touchStartX = 0;
+
+    function updateSlider() {
+      pdpTrack.style.transform = `translateX(-${pdpIdx * 100}%)`;
+      progressBar.style.width = `${((pdpIdx + 1) / total) * 100}%`;
+    }
+
+    // 초기 상태
+    updateSlider();
+
+    pdpTrack.addEventListener('touchstart', e => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    pdpTrack.addEventListener('touchend', e => {
+      if (!isMobile()) return;
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 30) {
+        if (diff > 0 && pdpIdx < total - 1) pdpIdx++;
+        else if (diff < 0 && pdpIdx > 0) pdpIdx--;
+        updateSlider();
+      }
+    });
+  }
+
 })();
