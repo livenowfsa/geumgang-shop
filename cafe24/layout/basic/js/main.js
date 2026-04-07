@@ -51,11 +51,11 @@ window.addEventListener('scroll', () => {
    ---------------------------------------------------------- */
 (function () {
   const nav        = document.querySelector('.nav');
-  const searchBtn  = document.querySelector('.nav__icon-btn[aria-label="검색"]');
+  const searchBtns = document.querySelectorAll('.nav__icon-btn[aria-label="검색"]');
   const searchBar  = document.querySelector('.nav__search-bar');
   const searchInput = document.querySelector('.nav__search-input');
   const searchClose = document.querySelector('.nav__search-close');
-  if (!searchBtn || !searchBar) return;
+  if (!searchBtns.length || !searchBar) return;
 
   function openSearch() {
     nav.classList.add('is-search');
@@ -70,7 +70,7 @@ window.addEventListener('scroll', () => {
     searchInput.value = '';
   }
 
-  searchBtn.addEventListener('click', e => { e.stopPropagation(); openSearch(); });
+  searchBtns.forEach(btn => btn.addEventListener('click', e => { e.stopPropagation(); openSearch(); }));
   searchClose.addEventListener('click', closeSearch);
 
   document.addEventListener('keydown', e => {
