@@ -596,14 +596,18 @@
 
   /* 1단 전환: 이미지 → 정보 순서 */
   .pdp-layout {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     margin-top: 52px;
     height: auto;
     overflow: visible;
     padding: 0;
   }
 
+  /* ── 모바일 이미지 슬라이더 ── */
   .pdp-col-images {
+    order: 1;
+    width: 100%;
     height: auto;
     overflow: hidden;
     position: relative;
@@ -611,6 +615,8 @@
 
   .pdp-col-images__track {
     display: flex;
+    flex-direction: row;
+    gap: 0;
     transition: transform 400ms ease;
     will-change: transform;
   }
@@ -618,17 +624,20 @@
   .pdp-col-images__img {
     flex: 0 0 100%;
     width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
   }
 
   .pdp-col-images__img--scene {
-    aspect-ratio: auto;
+    aspect-ratio: 3 / 4;
   }
 
+  /* 씬 캡션 모바일에서 숨김 */
   .pdp-scene-caption {
-    padding: 0.75rem var(--spacing-section-x);
+    display: none;
   }
 
-  /* 프로그레스 바 — 이미지에 맞닿게 */
+  /* 프로그레스 바 — 이미지 바로 아래 */
   .pdp-img-progress {
     display: block;
     height: 2px;
@@ -642,7 +651,11 @@
     transition: width 400ms ease;
   }
 
+  /* ── 모바일 정보 영역 ── */
   .pdp-col-info {
+    order: 2;
+    width: 100%;
+    position: static;
     height: auto;
     overflow-y: visible;
     border-left: none;
@@ -665,7 +678,19 @@
     width: 5.5rem;
   }
 
+  /* 추천 상품 모바일 */
+  .pdp-rec {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: var(--spacing-section-x);
+    padding-right: var(--spacing-section-x);
+  }
+
+  .pdp-rec__track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .pdp-rec__card {
-    width: clamp(120px, 50vw, 160px);
+    width: auto;
   }
 }

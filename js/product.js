@@ -100,8 +100,6 @@
   /* ----------------------------------------------------------
      모바일 이미지 슬라이더 + 프로그레스 바
   ---------------------------------------------------------- */
-  const isMobile = () => window.innerWidth <= 768;
-
   const pdpTrack = document.querySelector('.pdp-col-images__track');
   const progressBar = document.querySelector('.pdp-img-progress__bar');
 
@@ -110,6 +108,7 @@
     const total = imgs.length;
     let pdpIdx = 0;
     let touchStartX = 0;
+    let touchStartY = 0;
 
     function updateSlider() {
       pdpTrack.style.transform = `translateX(-${pdpIdx * 100}%)`;
@@ -121,14 +120,16 @@
 
     pdpTrack.addEventListener('touchstart', e => {
       touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
     }, { passive: true });
 
     pdpTrack.addEventListener('touchend', e => {
-      if (!isMobile()) return;
-      const diff = touchStartX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 30) {
-        if (diff > 0 && pdpIdx < total - 1) pdpIdx++;
-        else if (diff < 0 && pdpIdx > 0) pdpIdx--;
+      const diffX = touchStartX - e.changedTouches[0].clientX;
+      const diffY = touchStartY - e.changedTouches[0].clientY;
+      // 수평 스와이프가 수직보다 클 때만 처리
+      if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 30) {
+        if (diffX > 0 && pdpIdx < total - 1) pdpIdx++;
+        else if (diffX < 0 && pdpIdx > 0) pdpIdx--;
         updateSlider();
       }
     });
