@@ -631,6 +631,9 @@
 
   .pdp-col-images__track {
     display: flex;
+    flex-direction: row;
+    gap: 0;
+    overflow: hidden;
     transition: transform 400ms ease;
     will-change: transform;
   }
@@ -638,13 +641,33 @@
   .pdp-col-images__track .pdp-col-images__img {
     flex: 0 0 100%;
     width: 100%;
+    aspect-ratio: 4 / 4;
+    object-fit: cover;
+  }
+
+  /* 상세 이미지: 정보 아래 세로 나열 */
+  .pdp-col-detail {
+    order: 3;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pdp-col-detail .pdp-col-images__img {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
   }
 
   .pdp-col-images__img--scene {
     aspect-ratio: 3 / 4;
   }
 
+  /* 씬 캡션 모바일 노출 */
   .pdp-scene-caption {
+    display: grid;
     padding: 0.75rem var(--spacing-section-x);
   }
 
@@ -687,6 +710,24 @@
 
   .pdp-spec__table th {
     width: 5.5rem;
+  }
+
+  /* 추천 상품 모바일 — 2×2 꽉 참 */
+  .pdp-rec {
+    display: block;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: var(--spacing-section-x);
+    padding-right: var(--spacing-section-x);
+  }
+
+  .pdp-rec__inner {
+    grid-column: unset;
+  }
+
+  .pdp-rec__track {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
   }
 
   .pdp-rec__card {
