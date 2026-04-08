@@ -2554,7 +2554,7 @@ a.curating__hotspot-tooltip {
 }
 
 .contact-form__submit {
-  padding: 0.875rem 2.5rem;
+  padding: 0.875rem 4rem;
   background: transparent;
   color: var(--color-text);
   font-size: 0.8125rem;
@@ -2630,8 +2630,9 @@ a.curating__hotspot-tooltip {
 .about-hero {
   position: relative;
   width: 100%;
-  height: 80vh;
+  height: 65vh;
   min-height: 480px;
+  max-height: 640px;
   margin-top: 64px;
   overflow: hidden;
 }
@@ -2667,7 +2668,7 @@ a.curating__hotspot-tooltip {
 }
 
 .about-hero__text {
-  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(1.5rem, 3vw, 3rem);
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-heading);
   line-height: var(--line-height-heading);
@@ -2675,7 +2676,7 @@ a.curating__hotspot-tooltip {
 }
 
 .about-hero__text--en {
-  font-size: clamp(0.75rem, 1vw, 0.875rem);
+  font-size: clamp(0.75rem, 1.1vw, 1.1rem);
   font-weight: 100;
   letter-spacing: 0.06em;
   line-height: 1.6;
@@ -2689,13 +2690,13 @@ a.curating__hotspot-tooltip {
 }
 
 .about-body__inner {
-  max-width: 680px;
+  max-width: 740px;
   margin: 0 auto;
   text-align: center;
 }
 
 .about-body__title {
-  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-size: clamp(1.125rem, 2vw, 1.75rem);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-section-title);
   text-transform: uppercase;
@@ -2710,7 +2711,7 @@ a.curating__hotspot-tooltip {
 }
 
 .about-body__text p {
-  font-size: var(--font-size-body);
+  font-size: clamp(1rem, 1.1vw, 1.15rem);
   font-weight: var(--font-weight-regular);
   line-height: 2;
   letter-spacing: var(--letter-spacing-korean-sm);
