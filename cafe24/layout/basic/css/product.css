@@ -53,7 +53,7 @@
    ============================================================ */
 .pdp-layout {
   display: grid;
-  grid-template-columns: 1fr 626px 380px;
+  grid-template-columns: 1fr 640px 420px 1fr;
   column-gap: clamp(1.5rem, 3vw, 3rem);
   align-items: start;
   margin-top: 64px;
@@ -146,7 +146,7 @@
    RIGHT COLUMN — 내부 스크롤 가능, 좌측에만 패딩
    ============================================================ */
 .pdp-col-info {
-  grid-column: 3;
+  grid-column: 3 / 4;
   grid-row: 1 / span 2;
   position: sticky;
   top: 64px;
@@ -160,7 +160,7 @@
 }
 
 .pdp-info-sticky {
-  padding: clamp(4rem, 6vw, 6rem) clamp(1.5rem, 2vw, 2rem);
+  padding: clamp(4rem, 6vw, 6rem) clamp(1.75rem, 2.5vw, 2.5rem);
 }
 
 
@@ -178,7 +178,7 @@
 }
 
 .pdp-info__name {
-  font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-heading);
   line-height: 1.1;
@@ -188,7 +188,7 @@
 }
 
 .pdp-info__price {
-  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-body);
   line-height: 1.1;
@@ -211,7 +211,7 @@
 
 .pdp-option__select {
   width: 100%;
-  height: 30px;
+  height: 34px;
   padding: 0 0.625rem;
   border: var(--border-width) solid var(--color-border);
   background: transparent;
@@ -252,7 +252,7 @@
 .pdp-qty__ctrl {
   display: inline-flex;
   align-items: center;
-  height: 30px;
+  height: 34px;
   border: var(--border-width) solid var(--color-border);
   flex-shrink: 0;
   width: fit-content;
@@ -268,8 +268,8 @@
 }
 
 .pdp-qty__btn {
-  width: 26px;
-  height: 30px;
+  width: 28px;
+  height: 34px;
   background: transparent;
   border: none;
   font-family: var(--font-family-sans);
@@ -295,12 +295,12 @@
   color: var(--color-text);
   border-left: var(--border-width) solid var(--color-border);
   border-right: var(--border-width) solid var(--color-border);
-  line-height: 30px;
+  line-height: 34px;
   user-select: none;
 }
 
 .pdp-buy-btn {
-  height: 30px;
+  height: 34px;
   border-radius: var(--button-radius);
   font-family: var(--font-family-sans);
   font-size: var(--font-size-caption);
@@ -338,7 +338,7 @@
 }
 
 .pdp-buy-btn--wish {
-  flex: 0 0 30px;
+  flex: 0 0 34px;
   background: transparent;
   color: var(--color-text);
   border-color: var(--color-border);
@@ -513,7 +513,7 @@
    ============================================================ */
 .pdp-rec {
   display: grid;
-  grid-template-columns: 1fr 626px 380px;
+  grid-template-columns: 1fr 640px 420px 1fr;
   column-gap: clamp(1.5rem, 3vw, 3rem);
   padding: clamp(2rem, 3vw, 3rem) 0 0;
 }
@@ -627,6 +627,7 @@
     height: auto;
     overflow: visible;
     position: relative;
+    padding: 0 var(--spacing-section-x);
   }
 
   .pdp-col-images__track {
@@ -652,6 +653,7 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
+    padding: 0 var(--spacing-section-x);
   }
 
   .pdp-col-detail .pdp-col-images__img {
@@ -668,7 +670,18 @@
   /* 씬 캡션 모바일 노출 */
   .pdp-scene-caption {
     display: grid;
-    padding: 0.75rem var(--spacing-section-x);
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0.75rem 0;
+  }
+
+  .pdp-scene-caption__label {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .pdp-scene-caption__link {
+    grid-column: 2;
   }
 
   /* 프로그레스 바 — 이미지 바로 아래 */
@@ -723,6 +736,10 @@
 
   .pdp-rec__inner {
     grid-column: unset;
+  }
+
+  .pdp-rec__heading {
+    margin-bottom: 1rem;
   }
 
   .pdp-rec__track {
