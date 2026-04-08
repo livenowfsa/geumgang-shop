@@ -8,6 +8,7 @@
 
       <!-- 좌: 연락처 정보 -->
       <div class="contact-page__left">
+        <h1 class="contact-page__title">CONTACT</h1>
         <div class="contact-page__info">
           <p class="contact-page__brand">ZAZES</p>
           <hr class="contact-page__divider">
@@ -27,7 +28,7 @@
             <label class="contact-form__label" for="inquiry-type">문의 유형</label>
             <div class="contact-form__select-wrap">
               <select class="contact-form__select" id="inquiry-type" name="inquiry_type" required>
-                <option value="" disabled selected>선택해주세요</option>
+                <option value="" disabled selected>문의 유형을 선택해 주세요</option>
                 <option value="product">제품 문의</option>
                 <option value="showroom">쇼룸 방문 예약</option>
                 <option value="interior">인테리어 컨설팅</option>
@@ -40,34 +41,30 @@
 
           <div class="contact-form__row">
             <div class="contact-form__field">
-              <label class="contact-form__label" for="subject">제목</label>
               <input class="contact-form__input" type="text" id="subject" name="subject"
-                     placeholder="문의 제목을 입력해 주세요." required />
+                     placeholder="제목" required />
             </div>
             <div class="contact-form__field">
-              <label class="contact-form__label" for="name">작성자</label>
               <input class="contact-form__input" type="text" id="name" name="name"
-                     placeholder="홍길동" required autocomplete="name" />
+                     placeholder="작성자" required autocomplete="name" />
             </div>
           </div>
 
           <div class="contact-form__row">
             <div class="contact-form__field">
-              <label class="contact-form__label" for="phone">연락처</label>
               <input class="contact-form__input" type="tel" id="phone" name="phone"
-                     placeholder="010-0000-0000" required autocomplete="tel" />
+                     placeholder="연락처" required autocomplete="tel" />
             </div>
             <div class="contact-form__field">
-              <label class="contact-form__label" for="email">이메일</label>
               <input class="contact-form__input" type="email" id="email" name="email"
-                     placeholder="hello@email.com" autocomplete="email" />
+                     placeholder="이메일" autocomplete="email" />
             </div>
           </div>
 
           <div class="contact-form__field">
             <label class="contact-form__label" for="message">문의 내용</label>
             <textarea class="contact-form__textarea contact-form__textarea--lg" id="message" name="message"
-                      placeholder="문의하실 내용을 자유롭게 작성해 주세요." required></textarea>
+                      placeholder="문의하실 내용을 자유롭게 작성해 주세요" required></textarea>
           </div>
 
           <div class="contact-form__field">

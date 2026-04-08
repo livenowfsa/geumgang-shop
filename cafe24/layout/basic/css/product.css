@@ -53,7 +53,7 @@
    ============================================================ */
 .pdp-layout {
   display: grid;
-  grid-template-columns: 240px 1fr 380px;
+  grid-template-columns: 1fr 626px 380px;
   column-gap: clamp(1.5rem, 3vw, 3rem);
   align-items: start;
   margin-top: 64px;
@@ -65,6 +65,7 @@
    ============================================================ */
 .pdp-col-images {
   grid-column: 2;
+  grid-row: 1;
   line-height: 0;
   font-size: 0;
 }
@@ -75,6 +76,7 @@
 
 .pdp-col-images__img {
   width: 100%;
+  aspect-ratio: 4 / 5;
   display: block;
   margin: 0;
   padding: 0;
@@ -85,6 +87,17 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+/* 상세 이미지 — PC: 이미지 컬럼(2)에 세로 나열 */
+.pdp-col-detail {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 0;
+  font-size: 0;
 }
 
 .pdp-col-images__img--scene {
@@ -134,6 +147,7 @@
    ============================================================ */
 .pdp-col-info {
   grid-column: 3;
+  grid-row: 1 / span 2;
   position: sticky;
   top: 64px;
   height: calc(100vh - 64px);
@@ -498,9 +512,10 @@
    추천 상품
    ============================================================ */
 .pdp-rec {
+  display: grid;
+  grid-template-columns: 1fr 626px 380px;
+  column-gap: clamp(1.5rem, 3vw, 3rem);
   padding: clamp(2rem, 3vw, 3rem) 0 0;
-  margin-left: calc(240px + clamp(1.5rem, 3vw, 3rem));
-  margin-right: calc(380px + clamp(1.5rem, 3vw, 3rem));
 }
 
 .pdp-rec:last-of-type {
@@ -508,6 +523,7 @@
 }
 
 .pdp-rec__inner {
+  grid-column: 2;
   display: flex;
   flex-direction: column;
 }
@@ -596,39 +612,66 @@
 
   /* 1단 전환: 이미지 → 정보 순서 */
   .pdp-layout {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     margin-top: 52px;
     height: auto;
     overflow: visible;
     padding: 0;
   }
 
+  /* ── 모바일 이미지 슬라이더 ── */
   .pdp-col-images {
+    order: 1;
+    width: 100%;
     height: auto;
-    overflow: hidden;
+    overflow: visible;
     position: relative;
   }
 
   .pdp-col-images__track {
     display: flex;
+    flex-direction: row;
+    gap: 0;
+    overflow: hidden;
     transition: transform 400ms ease;
     will-change: transform;
   }
 
-  .pdp-col-images__img {
+  .pdp-col-images__track .pdp-col-images__img {
     flex: 0 0 100%;
     width: 100%;
+    aspect-ratio: 4 / 4;
+    object-fit: cover;
+  }
+
+  /* 상세 이미지: 정보 아래 세로 나열 */
+  .pdp-col-detail {
+    order: 3;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pdp-col-detail .pdp-col-images__img {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
   }
 
   .pdp-col-images__img--scene {
-    aspect-ratio: auto;
+    aspect-ratio: 3 / 4;
   }
 
+  /* 씬 캡션 모바일 노출 */
   .pdp-scene-caption {
+    display: grid;
     padding: 0.75rem var(--spacing-section-x);
   }
 
-  /* 프로그레스 바 — 이미지에 맞닿게 */
+  /* 프로그레스 바 — 이미지 바로 아래 */
   .pdp-img-progress {
     display: block;
     height: 2px;
@@ -642,7 +685,11 @@
     transition: width 400ms ease;
   }
 
+  /* ── 모바일 정보 영역 ── */
   .pdp-col-info {
+    order: 2;
+    width: 100%;
+    position: static;
     height: auto;
     overflow-y: visible;
     border-left: none;
@@ -665,7 +712,25 @@
     width: 5.5rem;
   }
 
+  /* 추천 상품 모바일 — 2×2 꽉 참 */
+  .pdp-rec {
+    display: block;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: var(--spacing-section-x);
+    padding-right: var(--spacing-section-x);
+  }
+
+  .pdp-rec__inner {
+    grid-column: unset;
+  }
+
+  .pdp-rec__track {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
   .pdp-rec__card {
-    width: clamp(120px, 50vw, 160px);
+    width: auto;
   }
 }

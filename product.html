@@ -173,24 +173,12 @@
   ======================================================= -->
   <div class="pdp-layout">
 
-    <!-- ── 좌: 이미지 컬럼 ── -->
+    <!-- ── 좌: 이미지 컬럼 (메인 슬라이더) ── -->
     <div class="pdp-col-images">
       <div class="pdp-col-images__track">
-
-        <!-- 제품 이미지 (메인 3장) -->
         <img src="images/product-01.jpg" alt="루나 라운지 체어 이미지 1" class="pdp-col-images__img" loading="eager" />
         <img src="images/product-02.jpg" alt="루나 라운지 체어 이미지 2" class="pdp-col-images__img" loading="lazy" />
         <img src="images/product-03.jpg" alt="루나 라운지 체어 이미지 3" class="pdp-col-images__img" loading="lazy" />
-
-        <!-- 상세 이미지 -->
-        <img src="images/product-detail-01.jpg" alt="상품 상세 이미지 1" class="pdp-col-images__img" loading="lazy" />
-        <img src="images/product-detail-02.jpg" alt="상품 상세 이미지 2" class="pdp-col-images__img" loading="lazy" />
-
-        <!-- 공간 이미지 -->
-        <img src="images/product-scene.jpg" alt="실제 적용된 공간 1" class="pdp-col-images__img pdp-col-images__img--scene" loading="lazy" />
-        <img src="images/product-scene.jpg" alt="실제 적용된 공간 2" class="pdp-col-images__img pdp-col-images__img--scene" loading="lazy" />
-        <img src="images/product-scene.jpg" alt="실제 적용된 공간 3" class="pdp-col-images__img pdp-col-images__img--scene" loading="lazy" />
-
       </div>
 
       <!-- 프로그레스 바 (모바일) -->
@@ -198,12 +186,21 @@
         <div class="pdp-img-progress__bar"></div>
       </div>
 
+    </div><!-- /pdp-col-images -->
+
+    <!-- ── 상세/공간 이미지 (PC: 좌측 세로 나열 / 모바일: 정보 아래 세로 나열) ── -->
+    <div class="pdp-col-detail">
+      <img src="images/product-detail-01.jpg" alt="상품 상세 이미지 1" class="pdp-col-images__img" loading="lazy" />
+      <img src="images/product-detail-02.jpg" alt="상품 상세 이미지 2" class="pdp-col-images__img" loading="lazy" />
+      <img src="images/product-scene.jpg" alt="실제 적용된 공간 1" class="pdp-col-images__img pdp-col-images__img--scene" loading="lazy" />
+      <img src="images/product-scene.jpg" alt="실제 적용된 공간 2" class="pdp-col-images__img pdp-col-images__img--scene" loading="lazy" />
+      <img src="images/product-scene.jpg" alt="실제 적용된 공간 3" class="pdp-col-images__img pdp-col-images__img--scene" loading="lazy" />
+
       <div class="pdp-scene-caption">
         <span class="pdp-scene-caption__label">실제 적용된 공간</span>
         <a href="#" class="pdp-scene-caption__link" target="_blank">공간 자세히 보기</a>
       </div>
-
-    </div><!-- /pdp-col-images -->
+    </div><!-- /pdp-col-detail -->
 
     <!-- ── 우: sticky 정보 컬럼 ── -->
     <div class="pdp-col-info">
