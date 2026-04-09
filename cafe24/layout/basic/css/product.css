@@ -654,11 +654,11 @@
   /* ── 모바일 이미지 슬라이더 ── */
   .pdp-col-images {
     order: 1;
-    width: 100%;
     height: auto;
     overflow: hidden;
     position: relative;
-    padding: 0 var(--spacing-section-x);
+    margin: 0 var(--spacing-section-x);
+    padding: 0;
   }
 
   .pdp-col-images__track {
