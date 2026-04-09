@@ -707,8 +707,8 @@
     object-fit: cover;
   }
 
-  .pdp-col-images__img--scene {
-    aspect-ratio: 3 / 4;
+  .pdp-col-detail .pdp-col-images__img--scene {
+    aspect-ratio: 16 / 9;
   }
 
   /* 씬 캡션 모바일 노출 */
