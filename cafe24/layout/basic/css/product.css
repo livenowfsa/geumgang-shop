@@ -65,13 +65,15 @@
 
 
 /* ============================================================
-   LEFT COLUMN — 이미지 세로 나열 (내부 스크롤)
+   LEFT COLUMN — 1:1 슬라이더 + 썸네일 네비게이션
    ============================================================ */
 .pdp-col-images {
   grid-column: 1;
   grid-row: 1;
   line-height: 0;
   font-size: 0;
+  overflow: hidden;
+  position: relative;
 }
 
 .pdp-col-images::-webkit-scrollbar {
@@ -80,23 +82,55 @@
 
 .pdp-col-images__img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   display: block;
   margin: 0;
   padding: 0;
   object-fit: cover;
+  flex: 0 0 100%;
 }
 
 .pdp-col-images__track {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  flex-direction: row;
+  gap: 0;
+  transition: transform 400ms ease;
+  will-change: transform;
+}
+
+/* 이미지 카운터 (좌측 하단) */
+.pdp-img-counter {
+  position: absolute;
+  left: 1.25rem;
+  bottom: calc(1.25rem + 2px);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-body);
+  color: #1a1a1a;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* PC: 프로그레스 바 표시 */
+.pdp-img-progress {
+  display: block;
+  height: 2px;
+  background: var(--color-border-light);
+  margin: 0;
+}
+
+.pdp-img-progress__bar {
+  height: 100%;
+  background: var(--color-text);
+  transition: width 400ms ease;
 }
 
 /* 상세 이미지 — PC: 이미지 컬럼(2)에 세로 나열 */
 .pdp-col-detail {
   grid-column: 1;
   grid-row: 2;
+  margin-top: 32px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -106,11 +140,6 @@
 
 .pdp-col-images__img--scene {
   aspect-ratio: 16 / 9;
-}
-
-/* PC: 프로그레스 바 숨김 */
-.pdp-img-progress {
-  display: none;
 }
 
 .pdp-scene-caption {
@@ -661,21 +690,6 @@
     padding: 0;
   }
 
-  .pdp-col-images__track {
-    display: flex;
-    flex-direction: row;
-    gap: 0;
-    transition: transform 400ms ease;
-    will-change: transform;
-  }
-
-  .pdp-col-images__track .pdp-col-images__img {
-    flex: 0 0 100%;
-    width: 100%;
-    aspect-ratio: 4 / 4;
-    object-fit: cover;
-  }
-
   /* 상세 이미지: 정보 아래 세로 나열 */
   .pdp-col-detail {
     order: 3;
@@ -712,20 +726,6 @@
 
   .pdp-scene-caption__link {
     grid-column: 2;
-  }
-
-  /* 프로그레스 바 — 이미지 바로 아래 */
-  .pdp-img-progress {
-    display: block;
-    height: 2px;
-    background: var(--color-border-light);
-    margin: 0;
-  }
-
-  .pdp-img-progress__bar {
-    height: 100%;
-    background: var(--color-text);
-    transition: width 400ms ease;
   }
 
   /* ── 모바일 정보 영역 ── */

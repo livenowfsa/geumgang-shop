@@ -98,25 +98,33 @@
   });
 
   /* ----------------------------------------------------------
-     모바일 이미지 슬라이더 + 프로그레스 바
+     이미지 슬라이더 + 프로그레스 바 (PC 마우스 드래그 + 모바일 터치)
   ---------------------------------------------------------- */
   const pdpTrack = document.querySelector('.pdp-col-images__track');
   const progressBar = document.querySelector('.pdp-img-progress__bar');
+  const imgCounter = document.querySelector('.pdp-img-counter');
 
-  if (pdpTrack && progressBar) {
+  if (pdpTrack) {
     const imgs = pdpTrack.querySelectorAll('.pdp-col-images__img');
     const total = imgs.length;
     let pdpIdx = 0;
-    let touchStartX = 0;
-    let touchStartY = 0;
 
     function updateSlider() {
       pdpTrack.style.transform = `translateX(-${pdpIdx * 100}%)`;
-      progressBar.style.width = `${((pdpIdx + 1) / total) * 100}%`;
+      if (progressBar) {
+        progressBar.style.width = `${((pdpIdx + 1) / total) * 100}%`;
+      }
+      if (imgCounter) {
+        imgCounter.textContent = `${pdpIdx + 1} / ${total}`;
+      }
     }
 
     // 초기 상태
     updateSlider();
+
+    // 터치 스와이프 (모바일)
+    let touchStartX = 0;
+    let touchStartY = 0;
 
     pdpTrack.addEventListener('touchstart', e => {
       touchStartX = e.touches[0].clientX;
@@ -126,13 +134,42 @@
     pdpTrack.addEventListener('touchend', e => {
       const diffX = touchStartX - e.changedTouches[0].clientX;
       const diffY = touchStartY - e.changedTouches[0].clientY;
-      // 수평 스와이프가 수직보다 클 때만 처리
       if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 30) {
         if (diffX > 0 && pdpIdx < total - 1) pdpIdx++;
         else if (diffX < 0 && pdpIdx > 0) pdpIdx--;
         updateSlider();
       }
     });
+
+    // 마우스 드래그 (PC)
+    let mouseDown = false;
+    let mouseStartX = 0;
+
+    pdpTrack.addEventListener('mousedown', e => {
+      mouseDown = true;
+      mouseStartX = e.clientX;
+      pdpTrack.style.cursor = 'grabbing';
+      e.preventDefault();
+    });
+
+    pdpTrack.addEventListener('mousemove', e => {
+      if (!mouseDown) return;
+      e.preventDefault();
+    });
+
+    document.addEventListener('mouseup', e => {
+      if (!mouseDown) return;
+      mouseDown = false;
+      pdpTrack.style.cursor = 'grab';
+      const diffX = mouseStartX - e.clientX;
+      if (Math.abs(diffX) > 30) {
+        if (diffX > 0 && pdpIdx < total - 1) pdpIdx++;
+        else if (diffX < 0 && pdpIdx > 0) pdpIdx--;
+        updateSlider();
+      }
+    });
+
+    pdpTrack.style.cursor = 'grab';
   }
 
 })();
