@@ -976,7 +976,7 @@ input[type="search"]::-ms-clear {
 .category__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: 12px;
 }
 
 /* 카테고리 카드 */
@@ -1031,13 +1031,16 @@ input[type="search"]::-ms-clear {
 
 /* 반응형 */
 @media (max-width: 1024px) {
-  .category__grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 640px) {
   .category__grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--spacing-sm);
+    gap: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .category__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
   .cat-card__overlay {
     padding: 10px var(--spacing-sm);
